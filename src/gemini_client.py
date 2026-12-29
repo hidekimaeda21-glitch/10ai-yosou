@@ -8,6 +8,7 @@ import random
 import re
 import time
 from abc import ABC, abstractmethod
+from itertools import combinations
 from pathlib import Path
 from typing import Any, Callable
 
@@ -551,43 +552,72 @@ class MockGeminiClient(BaseGeminiClient):
                 "conflict_points": ["馬場・展開派とオッズ期待値派で軸馬の評価が不一致"],
             }
 
-        top1 = int(horses[0]["horse_no"])
-        top2 = int(horses[1]["horse_no"]) if len(horses) > 1 else top1
-        top3 = int(horses[2]["horse_no"]) if len(horses) > 2 else top1
-        top4 = int(horses[3]["horse_no"]) if len(horses) > 3 else top3
+        top_horses = horses[:5]
+        top_nos = [int(h["horse_no"]) for h in top_horses]
+        top1 = top_nos[0]
+        opponents = top_nos[1:]
 
-        bets = [
-            {
-                "bet_type": "単勝",
-                "horses": [top1],
-                "combination": f"{top1}",
-                "amount": 600,
-                "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う",
-            },
-            {
-                "bet_type": "馬連",
-                "horses": sorted([top1, top2]),
-                "combination": f"{min(top1, top2)}-{max(top1, top2)}",
-                "amount": 600,
-                "rationale": "時計・展開の両面で上位評価の本線組み合わせ",
-            },
-            {
-                "bet_type": "ワイド",
-                "horses": sorted([top1, top3]),
-                "combination": f"{min(top1, top3)}-{max(top1, top3)}",
-                "amount": 500,
-                "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味",
-            },
-        ]
-        if len(horses) >= 4 and race_no in (11, 12):
-            tri = sorted([top1, top2, top4])
+        bets: list[dict[str, Any]] = []
+
+        # 【守り：ワイド 2点・計800円】 ◎から○・▲へ流す2点（オッズ差>=2.0なら500/300に傾斜）
+        wide_opps = opponents[:2]
+        if len(wide_opps) == 2:
+            o2 = top_horses[1].get("win_odds")
+            o3 = top_horses[2].get("win_odds")
+            if o2 is not None and o3 is not None and float(o3) - float(o2) >= 2.0:
+                wide_amounts = [500, 300]
+            else:
+                wide_amounts = [400, 400]
+            wide_labels = ["対抗○との厚めワイドで基礎回収を確保", "単穴▲とのワイドで中穴決着もカバー"]
+            for opp, amt, label in zip(wide_opps, wide_amounts, wide_labels):
+                pair = sorted([top1, opp])
+                bets.append(
+                    {
+                        "bet_type": "ワイド",
+                        "horses": pair,
+                        "combination": f"{pair[0]}-{pair[1]}",
+                        "amount": amt,
+                        "rationale": label,
+                    }
+                )
+        elif len(wide_opps) == 1:
+            pair = sorted([top1, wide_opps[0]])
+            bets.append(
+                {
+                    "bet_type": "ワイド",
+                    "horses": pair,
+                    "combination": f"{pair[0]}-{pair[1]}",
+                    "amount": 800,
+                    "rationale": "対抗○との厚めワイドで基礎回収を確保",
+                }
+            )
+
+        # 【本線：馬連 3点・計600円】 ◎から○・▲・△への軸流し3点（各200円）
+        uma_opps = opponents[:3]
+        uma_marks = ["○", "▲", "△"]
+        for opp, m in zip(uma_opps, uma_marks):
+            pair = sorted([top1, opp])
+            bets.append(
+                {
+                    "bet_type": "馬連",
+                    "horses": pair,
+                    "combination": f"{pair[0]}-{pair[1]}",
+                    "amount": 200,
+                    "rationale": f"本線馬連流し（◎-{m}）で回収力と安定感を両立",
+                }
+            )
+
+        # 【高配当狙い：3連複 6点・計600円】 ◎1頭軸→○・▲・△・☆流し6点（各100円）
+        mark_by_no = {no: sym for no, sym in zip(top_nos, ["◎", "○", "▲", "△", "☆"])}
+        for a, b in combinations(opponents[:4], 2):
+            tri = sorted([top1, a, b])
             bets.append(
                 {
                     "bet_type": "3連複",
                     "horses": tri,
                     "combination": "-".join(str(x) for x in tri),
-                    "amount": 300,
-                    "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ",
+                    "amount": 100,
+                    "rationale": f"◎1頭軸3連複流し（相手{mark_by_no.get(a, '')}・{mark_by_no.get(b, '')}）で高配当をカバー",
                 }
             )
 
@@ -600,13 +630,13 @@ class MockGeminiClient(BaseGeminiClient):
             "total_stake": total_stake,
             "summary": (
                 f"過去成績・馬場・展開の各AIが◎{top1}番を高評価で一致。\n"
-                f"対抗○{top2}番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n"
-                f"映像再現AIが前走の不利から巻き返しを示唆した▲{top3}番を相手に加え妙味を確保。\n"
-                "単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。"
+                f"印をつけた上位5頭（◎○▲△☆）を活かし、単勝や1点買いを廃して3層流し構成を採用。\n"
+                "守り＝ワイド2点（計800円）、本線＝馬連軸流し3点（計600円）、"
+                "高配当狙い＝3連複1頭軸流し6点（計600円）の計11点・2,000円で購入（BUY）する。"
             ),
             "consensus_points": [
                 f"◎{top1}番が複数の専門領域で上位評価",
-                f"○{top2}番の安定感に対する高評価が一致",
+                f"○{opponents[0] if opponents else top1}番の安定感に対する高評価が一致",
             ],
             "conflict_points": [
                 "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"

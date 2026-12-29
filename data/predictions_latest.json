@@ -2,7 +2,7 @@
   "race_date": "20270109",
   "phase": "morning",
   "is_sample": true,
-  "updated_at": "2026-12-29T20:09:58+09:00",
+  "updated_at": "2026-12-29T20:22:10+09:00",
   "races": [
     {
       "race": {
@@ -518,7 +518,7 @@
         ]
       },
       "phase": "morning",
-      "generated_at": "2026-12-29T20:09:58+09:00",
+      "generated_at": "2026-12-29T20:22:09+09:00",
       "specialist_reports": [
         {
           "agent_id": "track_weather",
@@ -881,23 +881,14 @@
         },
         "recommended_bets": [
           {
-            "bet_type": "単勝",
-            "horses": [
-              1
-            ],
-            "combination": "1",
-            "amount": 600,
-            "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う"
-          },
-          {
-            "bet_type": "馬連",
+            "bet_type": "ワイド",
             "horses": [
               1,
               5
             ],
             "combination": "1-5",
-            "amount": 600,
-            "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
+            "amount": 400,
+            "rationale": "対抗○との厚めワイドで基礎回収を確保"
           },
           {
             "bet_type": "ワイド",
@@ -906,12 +897,108 @@
               2
             ],
             "combination": "1-2",
-            "amount": 500,
-            "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味"
+            "amount": 400,
+            "rationale": "単穴▲とのワイドで中穴決着もカバー"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              5
+            ],
+            "combination": "1-5",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-○）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              2
+            ],
+            "combination": "1-2",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-▲）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              4
+            ],
+            "combination": "1-4",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-△）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              5
+            ],
+            "combination": "1-2-5",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・▲）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              4,
+              5
+            ],
+            "combination": "1-4-5",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              5,
+              8
+            ],
+            "combination": "1-5-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              4
+            ],
+            "combination": "1-2-4",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              8
+            ],
+            "combination": "1-2-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              4,
+              8
+            ],
+            "combination": "1-4-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手△・☆）で高配当をカバー"
           }
         ],
-        "total_stake": 1700,
-        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+        "total_stake": 2000,
+        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n印をつけた上位5頭（◎○▲△☆）を活かし、単勝や1点買いを廃して3層流し構成を採用。\n守り＝ワイド2点（計800円）、本線＝馬連軸流し3点（計600円）、高配当狙い＝3連複1頭軸流し6点（計600円）の計11点・2,000円で購入（BUY）する。",
         "consensus_points": [
           "◎1番が複数の専門領域で上位評価",
           "○5番の安定感に対する高評価が一致"
@@ -1435,7 +1522,7 @@
         ]
       },
       "phase": "morning",
-      "generated_at": "2026-12-29T20:09:58+09:00",
+      "generated_at": "2026-12-29T20:22:09+09:00",
       "specialist_reports": [
         {
           "agent_id": "track_weather",
@@ -2321,7 +2408,7 @@
         ]
       },
       "phase": "morning",
-      "generated_at": "2026-12-29T20:09:58+09:00",
+      "generated_at": "2026-12-29T20:22:09+09:00",
       "specialist_reports": [
         {
           "agent_id": "track_weather",
@@ -2684,23 +2771,14 @@
         },
         "recommended_bets": [
           {
-            "bet_type": "単勝",
-            "horses": [
-              1
-            ],
-            "combination": "1",
-            "amount": 600,
-            "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う"
-          },
-          {
-            "bet_type": "馬連",
+            "bet_type": "ワイド",
             "horses": [
               1,
               5
             ],
             "combination": "1-5",
-            "amount": 600,
-            "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
+            "amount": 400,
+            "rationale": "対抗○との厚めワイドで基礎回収を確保"
           },
           {
             "bet_type": "ワイド",
@@ -2709,8 +2787,49 @@
               2
             ],
             "combination": "1-2",
-            "amount": 500,
-            "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味"
+            "amount": 400,
+            "rationale": "単穴▲とのワイドで中穴決着もカバー"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              5
+            ],
+            "combination": "1-5",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-○）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              2
+            ],
+            "combination": "1-2",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-▲）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              4
+            ],
+            "combination": "1-4",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-△）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              5
+            ],
+            "combination": "1-2-5",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・▲）で高配当をカバー"
           },
           {
             "bet_type": "3連複",
@@ -2720,12 +2839,56 @@
               5
             ],
             "combination": "1-4-5",
-            "amount": 300,
-            "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ"
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              5,
+              8
+            ],
+            "combination": "1-5-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              4
+            ],
+            "combination": "1-2-4",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              8
+            ],
+            "combination": "1-2-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              4,
+              8
+            ],
+            "combination": "1-4-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手△・☆）で高配当をカバー"
           }
         ],
         "total_stake": 2000,
-        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n印をつけた上位5頭（◎○▲△☆）を活かし、単勝や1点買いを廃して3層流し構成を採用。\n守り＝ワイド2点（計800円）、本線＝馬連軸流し3点（計600円）、高配当狙い＝3連複1頭軸流し6点（計600円）の計11点・2,000円で購入（BUY）する。",
         "consensus_points": [
           "◎1番が複数の専門領域で上位評価",
           "○5番の安定感に対する高評価が一致"
@@ -3249,7 +3412,7 @@
         ]
       },
       "phase": "morning",
-      "generated_at": "2026-12-29T20:09:58+09:00",
+      "generated_at": "2026-12-29T20:22:10+09:00",
       "specialist_reports": [
         {
           "agent_id": "track_weather",
@@ -3612,23 +3775,14 @@
         },
         "recommended_bets": [
           {
-            "bet_type": "単勝",
-            "horses": [
-              1
-            ],
-            "combination": "1",
-            "amount": 600,
-            "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う"
-          },
-          {
-            "bet_type": "馬連",
+            "bet_type": "ワイド",
             "horses": [
               1,
               5
             ],
             "combination": "1-5",
-            "amount": 600,
-            "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
+            "amount": 400,
+            "rationale": "対抗○との厚めワイドで基礎回収を確保"
           },
           {
             "bet_type": "ワイド",
@@ -3637,8 +3791,49 @@
               2
             ],
             "combination": "1-2",
-            "amount": 500,
-            "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味"
+            "amount": 400,
+            "rationale": "単穴▲とのワイドで中穴決着もカバー"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              5
+            ],
+            "combination": "1-5",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-○）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              2
+            ],
+            "combination": "1-2",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-▲）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              4
+            ],
+            "combination": "1-4",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-△）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              5
+            ],
+            "combination": "1-2-5",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・▲）で高配当をカバー"
           },
           {
             "bet_type": "3連複",
@@ -3648,12 +3843,56 @@
               5
             ],
             "combination": "1-4-5",
-            "amount": 300,
-            "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ"
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              5,
+              8
+            ],
+            "combination": "1-5-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              4
+            ],
+            "combination": "1-2-4",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              8
+            ],
+            "combination": "1-2-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              4,
+              8
+            ],
+            "combination": "1-4-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手△・☆）で高配当をカバー"
           }
         ],
         "total_stake": 2000,
-        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n印をつけた上位5頭（◎○▲△☆）を活かし、単勝や1点買いを廃して3層流し構成を採用。\n守り＝ワイド2点（計800円）、本線＝馬連軸流し3点（計600円）、高配当狙い＝3連複1頭軸流し6点（計600円）の計11点・2,000円で購入（BUY）する。",
         "consensus_points": [
           "◎1番が複数の専門領域で上位評価",
           "○5番の安定感に対する高評価が一致"
@@ -4177,7 +4416,7 @@
         ]
       },
       "phase": "morning",
-      "generated_at": "2026-12-29T20:09:58+09:00",
+      "generated_at": "2026-12-29T20:22:10+09:00",
       "specialist_reports": [
         {
           "agent_id": "track_weather",
@@ -4540,23 +4779,14 @@
         },
         "recommended_bets": [
           {
-            "bet_type": "単勝",
-            "horses": [
-              1
-            ],
-            "combination": "1",
-            "amount": 600,
-            "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う"
-          },
-          {
-            "bet_type": "馬連",
+            "bet_type": "ワイド",
             "horses": [
               1,
               5
             ],
             "combination": "1-5",
-            "amount": 600,
-            "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
+            "amount": 400,
+            "rationale": "対抗○との厚めワイドで基礎回収を確保"
           },
           {
             "bet_type": "ワイド",
@@ -4565,12 +4795,108 @@
               2
             ],
             "combination": "1-2",
-            "amount": 500,
-            "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味"
+            "amount": 400,
+            "rationale": "単穴▲とのワイドで中穴決着もカバー"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              5
+            ],
+            "combination": "1-5",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-○）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              2
+            ],
+            "combination": "1-2",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-▲）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              4
+            ],
+            "combination": "1-4",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-△）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              5
+            ],
+            "combination": "1-2-5",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・▲）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              4,
+              5
+            ],
+            "combination": "1-4-5",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              5,
+              8
+            ],
+            "combination": "1-5-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              4
+            ],
+            "combination": "1-2-4",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              8
+            ],
+            "combination": "1-2-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              4,
+              8
+            ],
+            "combination": "1-4-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手△・☆）で高配当をカバー"
           }
         ],
-        "total_stake": 1700,
-        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+        "total_stake": 2000,
+        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n印をつけた上位5頭（◎○▲△☆）を活かし、単勝や1点買いを廃して3層流し構成を採用。\n守り＝ワイド2点（計800円）、本線＝馬連軸流し3点（計600円）、高配当狙い＝3連複1頭軸流し6点（計600円）の計11点・2,000円で購入（BUY）する。",
         "consensus_points": [
           "◎1番が複数の専門領域で上位評価",
           "○5番の安定感に対する高評価が一致"
@@ -5094,7 +5420,7 @@
         ]
       },
       "phase": "morning",
-      "generated_at": "2026-12-29T20:09:58+09:00",
+      "generated_at": "2026-12-29T20:22:10+09:00",
       "specialist_reports": [
         {
           "agent_id": "track_weather",
@@ -5980,7 +6306,7 @@
         ]
       },
       "phase": "morning",
-      "generated_at": "2026-12-29T20:09:58+09:00",
+      "generated_at": "2026-12-29T20:22:10+09:00",
       "specialist_reports": [
         {
           "agent_id": "track_weather",
@@ -6343,23 +6669,14 @@
         },
         "recommended_bets": [
           {
-            "bet_type": "単勝",
-            "horses": [
-              1
-            ],
-            "combination": "1",
-            "amount": 600,
-            "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う"
-          },
-          {
-            "bet_type": "馬連",
+            "bet_type": "ワイド",
             "horses": [
               1,
               5
             ],
             "combination": "1-5",
-            "amount": 600,
-            "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
+            "amount": 400,
+            "rationale": "対抗○との厚めワイドで基礎回収を確保"
           },
           {
             "bet_type": "ワイド",
@@ -6368,8 +6685,49 @@
               2
             ],
             "combination": "1-2",
-            "amount": 500,
-            "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味"
+            "amount": 400,
+            "rationale": "単穴▲とのワイドで中穴決着もカバー"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              5
+            ],
+            "combination": "1-5",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-○）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              2
+            ],
+            "combination": "1-2",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-▲）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              4
+            ],
+            "combination": "1-4",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-△）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              5
+            ],
+            "combination": "1-2-5",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・▲）で高配当をカバー"
           },
           {
             "bet_type": "3連複",
@@ -6379,12 +6737,56 @@
               5
             ],
             "combination": "1-4-5",
-            "amount": 300,
-            "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ"
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              5,
+              8
+            ],
+            "combination": "1-5-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              4
+            ],
+            "combination": "1-2-4",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              8
+            ],
+            "combination": "1-2-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              4,
+              8
+            ],
+            "combination": "1-4-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手△・☆）で高配当をカバー"
           }
         ],
         "total_stake": 2000,
-        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n印をつけた上位5頭（◎○▲△☆）を活かし、単勝や1点買いを廃して3層流し構成を採用。\n守り＝ワイド2点（計800円）、本線＝馬連軸流し3点（計600円）、高配当狙い＝3連複1頭軸流し6点（計600円）の計11点・2,000円で購入（BUY）する。",
         "consensus_points": [
           "◎1番が複数の専門領域で上位評価",
           "○5番の安定感に対する高評価が一致"
@@ -6908,7 +7310,7 @@
         ]
       },
       "phase": "morning",
-      "generated_at": "2026-12-29T20:09:58+09:00",
+      "generated_at": "2026-12-29T20:22:10+09:00",
       "specialist_reports": [
         {
           "agent_id": "track_weather",
@@ -7271,23 +7673,14 @@
         },
         "recommended_bets": [
           {
-            "bet_type": "単勝",
-            "horses": [
-              1
-            ],
-            "combination": "1",
-            "amount": 600,
-            "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う"
-          },
-          {
-            "bet_type": "馬連",
+            "bet_type": "ワイド",
             "horses": [
               1,
               5
             ],
             "combination": "1-5",
-            "amount": 600,
-            "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
+            "amount": 400,
+            "rationale": "対抗○との厚めワイドで基礎回収を確保"
           },
           {
             "bet_type": "ワイド",
@@ -7296,8 +7689,49 @@
               2
             ],
             "combination": "1-2",
-            "amount": 500,
-            "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味"
+            "amount": 400,
+            "rationale": "単穴▲とのワイドで中穴決着もカバー"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              5
+            ],
+            "combination": "1-5",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-○）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              2
+            ],
+            "combination": "1-2",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-▲）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "馬連",
+            "horses": [
+              1,
+              4
+            ],
+            "combination": "1-4",
+            "amount": 200,
+            "rationale": "本線馬連流し（◎-△）で回収力と安定感を両立"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              5
+            ],
+            "combination": "1-2-5",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・▲）で高配当をカバー"
           },
           {
             "bet_type": "3連複",
@@ -7307,12 +7741,56 @@
               5
             ],
             "combination": "1-4-5",
-            "amount": 300,
-            "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ"
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              5,
+              8
+            ],
+            "combination": "1-5-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手○・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              4
+            ],
+            "combination": "1-2-4",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・△）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              2,
+              8
+            ],
+            "combination": "1-2-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手▲・☆）で高配当をカバー"
+          },
+          {
+            "bet_type": "3連複",
+            "horses": [
+              1,
+              4,
+              8
+            ],
+            "combination": "1-4-8",
+            "amount": 100,
+            "rationale": "◎1頭軸3連複流し（相手△・☆）で高配当をカバー"
           }
         ],
         "total_stake": 2000,
-        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+        "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n印をつけた上位5頭（◎○▲△☆）を活かし、単勝や1点買いを廃して3層流し構成を採用。\n守り＝ワイド2点（計800円）、本線＝馬連軸流し3点（計600円）、高配当狙い＝3連複1頭軸流し6点（計600円）の計11点・2,000円で購入（BUY）する。",
         "consensus_points": [
           "◎1番が複数の専門領域で上位評価",
           "○5番の安定感に対する高評価が一致"

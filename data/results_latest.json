@@ -1,7 +1,7 @@
 {
   "race_date": "20270109",
   "is_sample": true,
-  "updated_at": "2026-12-29T20:09:59+09:00",
+  "updated_at": "2026-12-29T20:22:11+09:00",
   "results": [
     {
       "race_id": "202706010109",
@@ -1524,22 +1524,28 @@
       "race_no": 9,
       "race_name": "黒竹賞",
       "decision": "BUY",
-      "total_stake": 1700,
-      "total_return": 3890,
-      "profit": 2190,
+      "total_stake": 2000,
+      "total_return": 7220,
+      "profit": 5220,
       "is_hit": true,
       "hit_tickets": [
         {
-          "bet_type": "単勝",
-          "combination": "1",
-          "amount": 600,
-          "return": 2040
-        },
-        {
           "bet_type": "ワイド",
           "combination": "1-2",
-          "amount": 500,
-          "return": 1850
+          "amount": 400,
+          "return": 1480
+        },
+        {
+          "bet_type": "馬連",
+          "combination": "1-2",
+          "amount": 200,
+          "return": 2560
+        },
+        {
+          "bet_type": "3連複",
+          "combination": "1-2-4",
+          "amount": 100,
+          "return": 3180
         }
       ],
       "refunded_stake": 0,
@@ -1656,21 +1662,15 @@
       "race_name": "フェアリーS (GIII)",
       "decision": "BUY",
       "total_stake": 2000,
-      "total_return": 4960,
-      "profit": 2960,
+      "total_return": 2480,
+      "profit": 480,
       "is_hit": true,
       "hit_tickets": [
         {
-          "bet_type": "単勝",
-          "combination": "1",
-          "amount": 600,
-          "return": 1860
-        },
-        {
           "bet_type": "ワイド",
           "combination": "1-2",
-          "amount": 500,
-          "return": 3100
+          "amount": 400,
+          "return": 2480
         }
       ],
       "refunded_stake": 0,
@@ -1726,15 +1726,27 @@
       "race_name": "4歳上2勝クラス",
       "decision": "BUY",
       "total_stake": 2000,
-      "total_return": 6450,
-      "profit": 4450,
+      "total_return": 16040,
+      "profit": 14040,
       "is_hit": true,
       "hit_tickets": [
         {
           "bet_type": "ワイド",
+          "combination": "1-5",
+          "amount": 400,
+          "return": 4480
+        },
+        {
+          "bet_type": "ワイド",
           "combination": "1-2",
-          "amount": 500,
-          "return": 6450
+          "amount": 400,
+          "return": 5160
+        },
+        {
+          "bet_type": "3連複",
+          "combination": "1-2-5",
+          "amount": 100,
+          "return": 6400
         }
       ],
       "refunded_stake": 0,
@@ -1791,9 +1803,9 @@
       "race_no": 9,
       "race_name": "五条坂特別",
       "decision": "BUY",
-      "total_stake": 1700,
+      "total_stake": 2000,
       "total_return": 0,
-      "profit": -1700,
+      "profit": -2000,
       "is_hit": false,
       "hit_tickets": [],
       "refunded_stake": 0,
@@ -1909,15 +1921,21 @@
       "race_name": "淀短距離S (L)",
       "decision": "BUY",
       "total_stake": 2000,
-      "total_return": 1700,
-      "profit": -300,
+      "total_return": 3720,
+      "profit": 1720,
       "is_hit": true,
       "hit_tickets": [
         {
           "bet_type": "ワイド",
           "combination": "1-2",
-          "amount": 500,
-          "return": 1700
+          "amount": 400,
+          "return": 1360
+        },
+        {
+          "bet_type": "馬連",
+          "combination": "1-2",
+          "amount": 200,
+          "return": 2360
         }
       ],
       "refunded_stake": 0,

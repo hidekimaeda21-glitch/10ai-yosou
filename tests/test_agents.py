@@ -114,15 +114,47 @@ def test_chair_prompt_contains_skip_rubric_and_betting_guidelines() -> None:
     assert "70点未満" in prompt
     assert "max_top1_agreement <= 2" in prompt
     assert "減点対象外" in prompt
-    assert "2,000円前後" in prompt
+    assert "単勝の購入は廃止" in prompt
+    assert "合計11点" in prompt
+    assert "2,000円" in prompt
     assert "3,000円" in prompt
-    assert "ワイド（1〜2点・計600〜800円）" in prompt
+    assert "ワイド 2点・計800円" in prompt
     assert "ワイド3点以上の薄利多点買いは厳禁" in prompt
-    assert "馬連（2〜3点・計600〜800円）" in prompt
-    assert "3連複（4〜6点・計400〜600円）" in prompt
-    assert "フォーメーション" in prompt
+    assert "馬連 3点・計600円" in prompt
+    assert "3連複 6点・計600円" in prompt
     assert "トリガミ" in prompt
     assert "各100円" in prompt
+
+
+def test_mock_chair_outputs_11_ticket_2000_yen_hybrid_nagashi() -> None:
+    race = build_single_sample_race()
+    client = MockGeminiClient()
+    pred = run_race_meeting(race, client, default_learning_memory(), phase="morning")
+    chair = pred.chair_decision
+    assert chair.decision == "BUY"
+
+    bets = chair.recommended_bets
+    assert len(bets) == 11
+    assert chair.total_stake == 2000
+    assert sum(b.amount for b in bets) == 2000
+
+    wide_bets = [b for b in bets if b.bet_type == "ワイド"]
+    uma_bets = [b for b in bets if b.bet_type == "馬連"]
+    trio_bets = [b for b in bets if b.bet_type == "3連複"]
+    win_bets = [b for b in bets if b.bet_type == "単勝"]
+
+    assert len(wide_bets) == 2 and sum(b.amount for b in wide_bets) == 800
+    assert len(uma_bets) == 3 and sum(b.amount for b in uma_bets) == 600
+    assert len(trio_bets) == 6 and sum(b.amount for b in trio_bets) == 600
+    assert len(win_bets) == 0
+
+    unique_keys = {(b.bet_type, b.combination) for b in bets}
+    assert len(unique_keys) == 11
+
+    honmei_no = chair.marks["◎"]["horse_no"]
+    assert all(honmei_no in b.horses for b in bets)
+    assert all(b.amount == 100 for b in trio_bets)
+    assert all(b.amount == 200 for b in uma_bets)
 
 
 def test_chair_payload_includes_consensus_metrics() -> None:
