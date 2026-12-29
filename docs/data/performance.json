@@ -1,121 +1,38 @@
 {
-  "updated_at": "2026-12-29T20:22:11+09:00",
+  "updated_at": "2026-12-30T02:28:24+09:00",
   "is_sample": true,
   "target_hit_rate": 30.0,
   "target_roi": 120.0,
   "total_races": 8,
   "buy_races": 6,
   "skip_races": 2,
-  "hit_races": 4,
-  "hit_rate": 66.7,
-  "total_stake": 12000,
-  "total_return": 29460,
-  "profit": 17460,
-  "roi": 245.5,
+  "hit_races": 0,
+  "hit_rate": 0.0,
+  "total_stake": 11400,
+  "total_return": 0,
+  "profit": -11400,
+  "roi": 0.0,
   "win5_stats": {
-    "total_days": 1,
+    "total_days": 0,
     "compact_hits": 0,
     "select16_hits": 0,
     "standard_hits": 0,
     "wide_hits": 0,
-    "total_stake": 12800,
+    "total_stake": 0,
     "total_return": 0,
     "roi": 0.0
   },
   "daily_history": [
     {
-      "race_date": "20270109",
+      "race_date": "20261230",
       "total_races": 8,
       "buy_races": 6,
       "skip_races": 2,
-      "hit_races": 4,
-      "stake": 12000,
-      "return": 29460,
-      "profit": 17460,
-      "win5": {
-        "race_date": "20270109",
-        "payout": 1842600,
-        "winning_horses": [
-          {
-            "leg_no": 1,
-            "race_id": "202706010109",
-            "venue": "中山",
-            "race_no": 9,
-            "horse_no": 1,
-            "horse_name": "アルタイルクロス"
-          },
-          {
-            "leg_no": 2,
-            "race_id": "202708010110",
-            "venue": "京都",
-            "race_no": 10,
-            "horse_no": 4,
-            "horse_name": "アルタイルクロス"
-          },
-          {
-            "leg_no": 3,
-            "race_id": "202706010110",
-            "venue": "中山",
-            "race_no": 10,
-            "horse_no": 2,
-            "horse_name": "カランドゥーラ"
-          },
-          {
-            "leg_no": 4,
-            "race_id": "202708010111",
-            "venue": "京都",
-            "race_no": 11,
-            "horse_no": 2,
-            "horse_name": "ネビュラレイン"
-          },
-          {
-            "leg_no": 5,
-            "race_id": "202706010111",
-            "venue": "中山",
-            "race_no": 11,
-            "horse_no": 1,
-            "horse_name": "カランドゥーラ"
-          }
-        ],
-        "plans": [
-          {
-            "plan_id": "compact",
-            "name": "少点数プラン",
-            "cost": 800,
-            "matched_legs": 2,
-            "is_hit": false,
-            "return": 0,
-            "profit": -800
-          },
-          {
-            "plan_id": "select16",
-            "name": "厳選16点プラン",
-            "cost": 1600,
-            "matched_legs": 2,
-            "is_hit": false,
-            "return": 0,
-            "profit": -1600
-          },
-          {
-            "plan_id": "standard",
-            "name": "標準プラン",
-            "cost": 3200,
-            "matched_legs": 2,
-            "is_hit": false,
-            "return": 0,
-            "profit": -3200
-          },
-          {
-            "plan_id": "wide",
-            "name": "広めプラン",
-            "cost": 7200,
-            "matched_legs": 2,
-            "is_hit": false,
-            "return": 0,
-            "profit": -7200
-          }
-        ]
-      }
+      "hit_races": 0,
+      "stake": 11400,
+      "return": 0,
+      "profit": -11400,
+      "win5": null
     }
   ]
 }

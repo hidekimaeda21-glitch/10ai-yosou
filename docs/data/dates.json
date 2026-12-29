@@ -16,7 +16,7 @@
       "race_date": "20261230",
       "phase": "eve",
       "race_count": 8,
-      "has_results": false,
+      "has_results": true,
       "has_win5": true,
       "is_sample": true
     }

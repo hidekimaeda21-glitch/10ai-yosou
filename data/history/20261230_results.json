@@ -1,0 +1,2268 @@
+{
+  "race_date": "20261230",
+  "is_sample": true,
+  "updated_at": "2026-12-30T02:28:24+09:00",
+  "results": [
+    {
+      "race_id": "202606010109",
+      "race_date": "20261230",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "招福S",
+      "finishing_order": [
+        {
+          "rank": 1,
+          "horse_no": 3,
+          "horse_name": "アスクデビューモア",
+          "time": "1:53.1",
+          "passing_order": "11-11-2-1",
+          "last_3f": 38.1,
+          "odds": 11.0,
+          "popularity": 5
+        },
+        {
+          "rank": 2,
+          "horse_no": 4,
+          "horse_name": "ゴールドアローン",
+          "time": "1:53.4",
+          "passing_order": "6-6-7-6",
+          "last_3f": 38.0,
+          "odds": 22.6,
+          "popularity": 8
+        },
+        {
+          "rank": 3,
+          "horse_no": 10,
+          "horse_name": "バギーウィップ",
+          "time": "1:53.5",
+          "passing_order": "5-5-5-3",
+          "last_3f": 38.4,
+          "odds": 2.6,
+          "popularity": 1
+        },
+        {
+          "rank": 4,
+          "horse_no": 2,
+          "horse_name": "デコラシオン",
+          "time": "1:53.7",
+          "passing_order": "3-4-5-3",
+          "last_3f": 38.5,
+          "odds": 3.3,
+          "popularity": 2
+        },
+        {
+          "rank": 5,
+          "horse_no": 6,
+          "horse_name": "ギーロカスタル",
+          "time": "1:53.8",
+          "passing_order": "8-8-7-6",
+          "last_3f": 38.4,
+          "odds": 131.1,
+          "popularity": 11
+        },
+        {
+          "rank": 6,
+          "horse_no": 11,
+          "horse_name": "リバートゥルー",
+          "time": "1:53.9",
+          "passing_order": "8-8-10-10",
+          "last_3f": 38.3,
+          "odds": 6.5,
+          "popularity": 3
+        },
+        {
+          "rank": 7,
+          "horse_no": 7,
+          "horse_name": "タンゴバイラリン",
+          "time": "1:54.0",
+          "passing_order": "7-7-7-6",
+          "last_3f": 38.7,
+          "odds": 16.5,
+          "popularity": 6
+        },
+        {
+          "rank": 8,
+          "horse_no": 8,
+          "horse_name": "カネトシブルーム",
+          "time": "1:55.6",
+          "passing_order": "2-2-2-9",
+          "last_3f": 40.6,
+          "odds": 115.7,
+          "popularity": 9
+        },
+        {
+          "rank": 9,
+          "horse_no": 5,
+          "horse_name": "ウィステリアリヴァ",
+          "time": "1:55.6",
+          "passing_order": "1-1-1-2",
+          "last_3f": 40.7,
+          "odds": 6.6,
+          "popularity": 4
+        },
+        {
+          "rank": 10,
+          "horse_no": 1,
+          "horse_name": "グランツアーテム",
+          "time": "1:55.6",
+          "passing_order": "10-8-11-11",
+          "last_3f": 39.8,
+          "odds": 127.3,
+          "popularity": 10
+        },
+        {
+          "rank": 11,
+          "horse_no": 9,
+          "horse_name": "アンジュフィールド",
+          "time": "1:56.2",
+          "passing_order": "3-3-2-3",
+          "last_3f": 41.2,
+          "odds": 17.4,
+          "popularity": 7
+        }
+      ],
+      "scratched_horses": [],
+      "lap_times": [],
+      "payouts": {
+        "単勝": [
+          {
+            "horses": [
+              3
+            ],
+            "payout": 1100
+          }
+        ],
+        "複勝": [
+          {
+            "horses": [
+              3
+            ],
+            "payout": 280
+          },
+          {
+            "horses": [
+              4
+            ],
+            "payout": 380
+          },
+          {
+            "horses": [
+              10
+            ],
+            "payout": 170
+          }
+        ],
+        "馬連": [
+          {
+            "horses": [
+              3,
+              4
+            ],
+            "payout": 7760
+          }
+        ],
+        "ワイド": [
+          {
+            "horses": [
+              3,
+              4
+            ],
+            "payout": 1810
+          },
+          {
+            "horses": [
+              3,
+              10
+            ],
+            "payout": 640
+          },
+          {
+            "horses": [
+              4,
+              10
+            ],
+            "payout": 970
+          }
+        ],
+        "馬単": [
+          {
+            "horses": [
+              3,
+              4
+            ],
+            "payout": 15570
+          }
+        ],
+        "3連複": [
+          {
+            "horses": [
+              3,
+              4,
+              10
+            ],
+            "payout": 7130
+          }
+        ],
+        "3連単": [
+          {
+            "horses": [
+              3,
+              4,
+              10
+            ],
+            "payout": 93530
+          }
+        ]
+      }
+    },
+    {
+      "race_id": "202606010110",
+      "race_date": "20261230",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "ジュニアC",
+      "finishing_order": [
+        {
+          "rank": 1,
+          "horse_no": 4,
+          "horse_name": "リゾートアイランド",
+          "time": "1:34.8",
+          "passing_order": "3-3-3",
+          "last_3f": 34.9,
+          "odds": 2.3,
+          "popularity": 1
+        },
+        {
+          "rank": 2,
+          "horse_no": 5,
+          "horse_name": "サレジオ",
+          "time": "1:34.8",
+          "passing_order": "6-6-4",
+          "last_3f": 34.4,
+          "odds": 3.3,
+          "popularity": 2
+        },
+        {
+          "rank": 3,
+          "horse_no": 7,
+          "horse_name": "ジーティーシンドウ",
+          "time": "1:34.8",
+          "passing_order": "2-2-2",
+          "last_3f": 35.1,
+          "odds": 3.8,
+          "popularity": 3
+        },
+        {
+          "rank": 4,
+          "horse_no": 6,
+          "horse_name": "グランセレスト",
+          "time": "1:34.8",
+          "passing_order": "1-1-1",
+          "last_3f": 35.2,
+          "odds": 31.1,
+          "popularity": 6
+        },
+        {
+          "rank": 5,
+          "horse_no": 1,
+          "horse_name": "コスモギガンティア",
+          "time": "1:35.0",
+          "passing_order": "8-8-8",
+          "last_3f": 33.9,
+          "odds": 45.0,
+          "popularity": 7
+        },
+        {
+          "rank": 6,
+          "horse_no": 8,
+          "horse_name": "オーライカモン",
+          "time": "1:35.1",
+          "passing_order": "3-3-4",
+          "last_3f": 35.1,
+          "odds": 15.3,
+          "popularity": 5
+        },
+        {
+          "rank": 7,
+          "horse_no": 2,
+          "horse_name": "マーゴットブロー",
+          "time": "1:35.2",
+          "passing_order": "5-5-6",
+          "last_3f": 35.0,
+          "odds": 7.1,
+          "popularity": 4
+        },
+        {
+          "rank": 8,
+          "horse_no": 3,
+          "horse_name": "フレンドモナコ",
+          "time": "1:35.4",
+          "passing_order": "6-6-7",
+          "last_3f": 35.0,
+          "odds": 97.1,
+          "popularity": 8
+        }
+      ],
+      "scratched_horses": [],
+      "lap_times": [],
+      "payouts": {
+        "単勝": [
+          {
+            "horses": [
+              4
+            ],
+            "payout": 230
+          }
+        ],
+        "複勝": [
+          {
+            "horses": [
+              4
+            ],
+            "payout": 110
+          },
+          {
+            "horses": [
+              5
+            ],
+            "payout": 110
+          },
+          {
+            "horses": [
+              7
+            ],
+            "payout": 110
+          }
+        ],
+        "馬連": [
+          {
+            "horses": [
+              4,
+              5
+            ],
+            "payout": 360
+          }
+        ],
+        "ワイド": [
+          {
+            "horses": [
+              4,
+              5
+            ],
+            "payout": 150
+          },
+          {
+            "horses": [
+              4,
+              7
+            ],
+            "payout": 170
+          },
+          {
+            "horses": [
+              5,
+              7
+            ],
+            "payout": 250
+          }
+        ],
+        "馬単": [
+          {
+            "horses": [
+              4,
+              5
+            ],
+            "payout": 670
+          }
+        ],
+        "3連複": [
+          {
+            "horses": [
+              4,
+              5,
+              7
+            ],
+            "payout": 390
+          }
+        ],
+        "3連単": [
+          {
+            "horses": [
+              4,
+              5,
+              7
+            ],
+            "payout": 1650
+          }
+        ]
+      }
+    },
+    {
+      "race_id": "202606010111",
+      "race_date": "20261230",
+      "venue": "中山",
+      "race_no": 11,
+      "race_name": "中山金杯",
+      "finishing_order": [
+        {
+          "rank": 1,
+          "horse_no": 11,
+          "horse_name": "カラマティアノス",
+          "time": "2:00.3",
+          "passing_order": "4-4-3-2",
+          "last_3f": 34.4,
+          "odds": 14.8,
+          "popularity": 7
+        },
+        {
+          "rank": 2,
+          "horse_no": 2,
+          "horse_name": "アンゴラブラック",
+          "time": "2:00.3",
+          "passing_order": "5-6-7-5",
+          "last_3f": 34.1,
+          "odds": 3.2,
+          "popularity": 1
+        },
+        {
+          "rank": 3,
+          "horse_no": 8,
+          "horse_name": "グランディア",
+          "time": "2:00.3",
+          "passing_order": "8-9-9-9",
+          "last_3f": 34.0,
+          "odds": 7.8,
+          "popularity": 4
+        },
+        {
+          "rank": 4,
+          "horse_no": 3,
+          "horse_name": "カネラフィーナ",
+          "time": "2:00.6",
+          "passing_order": "8-9-9-9",
+          "last_3f": 34.2,
+          "odds": 4.6,
+          "popularity": 2
+        },
+        {
+          "rank": 5,
+          "horse_no": 5,
+          "horse_name": "ピースワンデュック",
+          "time": "2:00.6",
+          "passing_order": "1-1-1-1",
+          "last_3f": 35.0,
+          "odds": 11.0,
+          "popularity": 5
+        },
+        {
+          "rank": 6,
+          "horse_no": 14,
+          "horse_name": "リカンカブール",
+          "time": "2:00.6",
+          "passing_order": "2-2-2-2",
+          "last_3f": 34.9,
+          "odds": 39.1,
+          "popularity": 12
+        },
+        {
+          "rank": 7,
+          "horse_no": 10,
+          "horse_name": "リフレーミング",
+          "time": "2:00.6",
+          "passing_order": "13-12-11-9",
+          "last_3f": 34.0,
+          "odds": 98.9,
+          "popularity": 14
+        },
+        {
+          "rank": 8,
+          "horse_no": 12,
+          "horse_name": "マイネルモーント",
+          "time": "2:00.7",
+          "passing_order": "5-5-5-4",
+          "last_3f": 34.7,
+          "odds": 25.7,
+          "popularity": 11
+        },
+        {
+          "rank": 9,
+          "horse_no": 4,
+          "horse_name": "ブランデーロック",
+          "time": "2:00.9",
+          "passing_order": "12-12-13-12",
+          "last_3f": 34.2,
+          "odds": 95.9,
+          "popularity": 13
+        },
+        {
+          "rank": 10,
+          "horse_no": 9,
+          "horse_name": "マイネルオーシャン",
+          "time": "2:00.9",
+          "passing_order": "11-11-11-12",
+          "last_3f": 34.3,
+          "odds": 18.4,
+          "popularity": 8
+        },
+        {
+          "rank": 11,
+          "horse_no": 7,
+          "horse_name": "ウエストナウ",
+          "time": "2:00.9",
+          "passing_order": "8-6-5-7",
+          "last_3f": 34.8,
+          "odds": 25.6,
+          "popularity": 10
+        },
+        {
+          "rank": 12,
+          "horse_no": 1,
+          "horse_name": "ケイアイセナ",
+          "time": "2:01.0",
+          "passing_order": "2-2-3-5",
+          "last_3f": 35.2,
+          "odds": 6.7,
+          "popularity": 3
+        },
+        {
+          "rank": 13,
+          "horse_no": 13,
+          "horse_name": "シリウスコルト",
+          "time": "2:01.0",
+          "passing_order": "7-8-7-7",
+          "last_3f": 34.8,
+          "odds": 13.6,
+          "popularity": 6
+        },
+        {
+          "rank": 14,
+          "horse_no": 6,
+          "horse_name": "ニシノエージェント",
+          "time": "2:01.1",
+          "passing_order": "13-12-14-14",
+          "last_3f": 34.3,
+          "odds": 22.3,
+          "popularity": 9
+        }
+      ],
+      "scratched_horses": [],
+      "lap_times": [],
+      "payouts": {
+        "単勝": [
+          {
+            "horses": [
+              11
+            ],
+            "payout": 1480
+          }
+        ],
+        "複勝": [
+          {
+            "horses": [
+              11
+            ],
+            "payout": 370
+          },
+          {
+            "horses": [
+              2
+            ],
+            "payout": 150
+          },
+          {
+            "horses": [
+              8
+            ],
+            "payout": 230
+          }
+        ],
+        "馬連": [
+          {
+            "horses": [
+              2,
+              11
+            ],
+            "payout": 2590
+          }
+        ],
+        "ワイド": [
+          {
+            "horses": [
+              2,
+              11
+            ],
+            "payout": 760
+          },
+          {
+            "horses": [
+              8,
+              11
+            ],
+            "payout": 1690
+          },
+          {
+            "horses": [
+              2,
+              8
+            ],
+            "payout": 530
+          }
+        ],
+        "馬単": [
+          {
+            "horses": [
+              11,
+              2
+            ],
+            "payout": 7650
+          }
+        ],
+        "3連複": [
+          {
+            "horses": [
+              2,
+              8,
+              11
+            ],
+            "payout": 5960
+          }
+        ],
+        "3連単": [
+          {
+            "horses": [
+              11,
+              2,
+              8
+            ],
+            "payout": 45660
+          }
+        ]
+      }
+    },
+    {
+      "race_id": "202606010112",
+      "race_date": "20261230",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "4歳以上2勝クラス",
+      "finishing_order": [
+        {
+          "rank": 1,
+          "horse_no": 13,
+          "horse_name": "スリーピース",
+          "time": "1:11.0",
+          "passing_order": "2-2",
+          "last_3f": 36.2,
+          "odds": 8.2,
+          "popularity": 6
+        },
+        {
+          "rank": 2,
+          "horse_no": 3,
+          "horse_name": "ジャスパーソレイユ",
+          "time": "1:11.2",
+          "passing_order": "1-1",
+          "last_3f": 36.5,
+          "odds": 4.6,
+          "popularity": 2
+        },
+        {
+          "rank": 3,
+          "horse_no": 16,
+          "horse_name": "ショウナンハクウン",
+          "time": "1:11.4",
+          "passing_order": "3-3",
+          "last_3f": 36.4,
+          "odds": 4.2,
+          "popularity": 1
+        },
+        {
+          "rank": 4,
+          "horse_no": 4,
+          "horse_name": "タイセイピューマ",
+          "time": "1:11.5",
+          "passing_order": "7-6",
+          "last_3f": 36.2,
+          "odds": 15.7,
+          "popularity": 7
+        },
+        {
+          "rank": 5,
+          "horse_no": 5,
+          "horse_name": "ケープアグラス",
+          "time": "1:11.6",
+          "passing_order": "4-4",
+          "last_3f": 36.5,
+          "odds": 54.8,
+          "popularity": 10
+        },
+        {
+          "rank": 6,
+          "horse_no": 15,
+          "horse_name": "ラーナローザ",
+          "time": "1:11.7",
+          "passing_order": "7-8",
+          "last_3f": 36.4,
+          "odds": 7.3,
+          "popularity": 5
+        },
+        {
+          "rank": 7,
+          "horse_no": 2,
+          "horse_name": "テセラリアン",
+          "time": "1:11.7",
+          "passing_order": "4-4",
+          "last_3f": 36.6,
+          "odds": 6.6,
+          "popularity": 4
+        },
+        {
+          "rank": 8,
+          "horse_no": 8,
+          "horse_name": "ヴィクトリーロード",
+          "time": "1:11.9",
+          "passing_order": "10-10",
+          "last_3f": 36.3,
+          "odds": 66.9,
+          "popularity": 11
+        },
+        {
+          "rank": 9,
+          "horse_no": 11,
+          "horse_name": "ヴェルトラウム",
+          "time": "1:12.0",
+          "passing_order": "12-12",
+          "last_3f": 36.3,
+          "odds": 91.8,
+          "popularity": 13
+        },
+        {
+          "rank": 10,
+          "horse_no": 9,
+          "horse_name": "モリノセピア",
+          "time": "1:12.1",
+          "passing_order": "10-10",
+          "last_3f": 36.5,
+          "odds": 5.4,
+          "popularity": 3
+        },
+        {
+          "rank": 11,
+          "horse_no": 7,
+          "horse_name": "クラリティスケール",
+          "time": "1:12.3",
+          "passing_order": "13-13",
+          "last_3f": 36.2,
+          "odds": 76.2,
+          "popularity": 12
+        },
+        {
+          "rank": 12,
+          "horse_no": 6,
+          "horse_name": "ヒストリアイ",
+          "time": "1:12.7",
+          "passing_order": "13-14",
+          "last_3f": 36.6,
+          "odds": 26.1,
+          "popularity": 8
+        },
+        {
+          "rank": 13,
+          "horse_no": 1,
+          "horse_name": "バンブトンプロ",
+          "time": "1:12.8",
+          "passing_order": "7-6",
+          "last_3f": 37.5,
+          "odds": 246.3,
+          "popularity": 16
+        },
+        {
+          "rank": 14,
+          "horse_no": 14,
+          "horse_name": "ロッカバイベイビー",
+          "time": "1:13.2",
+          "passing_order": "6-8",
+          "last_3f": 38.0,
+          "odds": 29.3,
+          "popularity": 9
+        },
+        {
+          "rank": 15,
+          "horse_no": 10,
+          "horse_name": "コスタデラルス",
+          "time": "1:13.4",
+          "passing_order": "15-15",
+          "last_3f": 37.2,
+          "odds": 184.5,
+          "popularity": 14
+        },
+        {
+          "rank": 16,
+          "horse_no": 12,
+          "horse_name": "グリーンライズ",
+          "time": "1:13.8",
+          "passing_order": "16-16",
+          "last_3f": 36.9,
+          "odds": 223.1,
+          "popularity": 15
+        }
+      ],
+      "scratched_horses": [],
+      "lap_times": [],
+      "payouts": {
+        "単勝": [
+          {
+            "horses": [
+              13
+            ],
+            "payout": 820
+          }
+        ],
+        "複勝": [
+          {
+            "horses": [
+              13
+            ],
+            "payout": 210
+          },
+          {
+            "horses": [
+              3
+            ],
+            "payout": 170
+          },
+          {
+            "horses": [
+              16
+            ],
+            "payout": 150
+          }
+        ],
+        "馬連": [
+          {
+            "horses": [
+              3,
+              13
+            ],
+            "payout": 1810
+          }
+        ],
+        "ワイド": [
+          {
+            "horses": [
+              3,
+              13
+            ],
+            "payout": 580
+          },
+          {
+            "horses": [
+              13,
+              16
+            ],
+            "payout": 500
+          },
+          {
+            "horses": [
+              3,
+              16
+            ],
+            "payout": 410
+          }
+        ],
+        "馬単": [
+          {
+            "horses": [
+              13,
+              3
+            ],
+            "payout": 4020
+          }
+        ],
+        "3連複": [
+          {
+            "horses": [
+              3,
+              13,
+              16
+            ],
+            "payout": 2400
+          }
+        ],
+        "3連単": [
+          {
+            "horses": [
+              13,
+              3,
+              16
+            ],
+            "payout": 15620
+          }
+        ]
+      }
+    },
+    {
+      "race_id": "202608010109",
+      "race_date": "20261230",
+      "venue": "京都",
+      "race_no": 9,
+      "race_name": "天ケ瀬特別",
+      "finishing_order": [
+        {
+          "rank": 1,
+          "horse_no": 9,
+          "horse_name": "グランドプラージュ",
+          "time": "1:52.4",
+          "passing_order": "8-8-7-7",
+          "last_3f": 35.9,
+          "odds": 1.3,
+          "popularity": 1
+        },
+        {
+          "rank": 2,
+          "horse_no": 11,
+          "horse_name": "マナエトレ",
+          "time": "1:53.0",
+          "passing_order": "2-2-2-2",
+          "last_3f": 37.2,
+          "odds": 44.8,
+          "popularity": 8
+        },
+        {
+          "rank": 3,
+          "horse_no": 13,
+          "horse_name": "ドゥラエテルノ",
+          "time": "1:53.0",
+          "passing_order": "10-10-9-8",
+          "last_3f": 36.2,
+          "odds": 7.3,
+          "popularity": 2
+        },
+        {
+          "rank": 4,
+          "horse_no": 10,
+          "horse_name": "スーパージョック",
+          "time": "1:53.1",
+          "passing_order": "1-1-1-1",
+          "last_3f": 37.7,
+          "odds": 8.9,
+          "popularity": 3
+        },
+        {
+          "rank": 5,
+          "horse_no": 3,
+          "horse_name": "ブルックリンダンス",
+          "time": "1:53.3",
+          "passing_order": "4-5-5-4",
+          "last_3f": 37.1,
+          "odds": 17.9,
+          "popularity": 5
+        },
+        {
+          "rank": 6,
+          "horse_no": 6,
+          "horse_name": "マッスルバック",
+          "time": "1:53.6",
+          "passing_order": "2-3-3-3",
+          "last_3f": 37.6,
+          "odds": 78.6,
+          "popularity": 10
+        },
+        {
+          "rank": 7,
+          "horse_no": 12,
+          "horse_name": "キングオブフジ",
+          "time": "1:53.6",
+          "passing_order": "6-5-5-4",
+          "last_3f": 37.3,
+          "odds": 118.6,
+          "popularity": 11
+        },
+        {
+          "rank": 8,
+          "horse_no": 8,
+          "horse_name": "ショウサンジョージ",
+          "time": "1:53.8",
+          "passing_order": "12-12-12-11",
+          "last_3f": 36.6,
+          "odds": 38.7,
+          "popularity": 7
+        },
+        {
+          "rank": 9,
+          "horse_no": 1,
+          "horse_name": "クリノフィガロ",
+          "time": "1:54.0",
+          "passing_order": "8-8-9-8",
+          "last_3f": 37.3,
+          "odds": 17.1,
+          "popularity": 4
+        },
+        {
+          "rank": 10,
+          "horse_no": 2,
+          "horse_name": "ジュンラトゥール",
+          "time": "1:54.5",
+          "passing_order": "10-11-11-12",
+          "last_3f": 37.4,
+          "odds": 66.2,
+          "popularity": 9
+        },
+        {
+          "rank": 11,
+          "horse_no": 4,
+          "horse_name": "サトノシュトラーセ",
+          "time": "1:54.6",
+          "passing_order": "4-3-3-4",
+          "last_3f": 38.6,
+          "odds": 23.9,
+          "popularity": 6
+        },
+        {
+          "rank": 12,
+          "horse_no": 5,
+          "horse_name": "ワンダフルトゥデイ",
+          "time": "1:54.9",
+          "passing_order": "6-7-7-8",
+          "last_3f": 38.4,
+          "odds": 175.8,
+          "popularity": 12
+        },
+        {
+          "rank": 13,
+          "horse_no": 7,
+          "horse_name": "イーサンアイ",
+          "time": "1:54.9",
+          "passing_order": "12-12-13-13",
+          "last_3f": 37.5,
+          "odds": 234.3,
+          "popularity": 13
+        }
+      ],
+      "scratched_horses": [],
+      "lap_times": [],
+      "payouts": {
+        "単勝": [
+          {
+            "horses": [
+              9
+            ],
+            "payout": 130
+          }
+        ],
+        "複勝": [
+          {
+            "horses": [
+              9
+            ],
+            "payout": 110
+          },
+          {
+            "horses": [
+              11
+            ],
+            "payout": 600
+          },
+          {
+            "horses": [
+              13
+            ],
+            "payout": 170
+          }
+        ],
+        "馬連": [
+          {
+            "horses": [
+              9,
+              11
+            ],
+            "payout": 2770
+          }
+        ],
+        "ワイド": [
+          {
+            "horses": [
+              9,
+              11
+            ],
+            "payout": 930
+          },
+          {
+            "horses": [
+              9,
+              13
+            ],
+            "payout": 250
+          },
+          {
+            "horses": [
+              11,
+              13
+            ],
+            "payout": 2340
+          }
+        ],
+        "馬単": [
+          {
+            "horses": [
+              9,
+              11
+            ],
+            "payout": 2940
+          }
+        ],
+        "3連複": [
+          {
+            "horses": [
+              9,
+              11,
+              13
+            ],
+            "payout": 3930
+          }
+        ],
+        "3連単": [
+          {
+            "horses": [
+              9,
+              11,
+              13
+            ],
+            "payout": 13700
+          }
+        ]
+      }
+    },
+    {
+      "race_id": "202608010110",
+      "race_date": "20261230",
+      "venue": "京都",
+      "race_no": 10,
+      "race_name": "寿S",
+      "finishing_order": [
+        {
+          "rank": 1,
+          "horse_no": 2,
+          "horse_name": "タガノデュード",
+          "time": "2:01.1",
+          "passing_order": "6-5-4-3",
+          "last_3f": 33.6,
+          "odds": 3.1,
+          "popularity": 2
+        },
+        {
+          "rank": 2,
+          "horse_no": 9,
+          "horse_name": "ウイントレメンデス",
+          "time": "2:01.1",
+          "passing_order": "7-7-2-2",
+          "last_3f": 33.9,
+          "odds": 2.8,
+          "popularity": 1
+        },
+        {
+          "rank": 3,
+          "horse_no": 7,
+          "horse_name": "フクノブルーレイク",
+          "time": "2:01.2",
+          "passing_order": "2-3-4-3",
+          "last_3f": 33.6,
+          "odds": 13.9,
+          "popularity": 6
+        },
+        {
+          "rank": 4,
+          "horse_no": 1,
+          "horse_name": "クレバーテースト",
+          "time": "2:01.4",
+          "passing_order": "1-1-1-1",
+          "last_3f": 34.3,
+          "odds": 10.8,
+          "popularity": 4
+        },
+        {
+          "rank": 5,
+          "horse_no": 5,
+          "horse_name": "メイショウゲキリン",
+          "time": "2:01.4",
+          "passing_order": "4-3-4-3",
+          "last_3f": 33.9,
+          "odds": 20.4,
+          "popularity": 7
+        },
+        {
+          "rank": 6,
+          "horse_no": 8,
+          "horse_name": "バッデレイト",
+          "time": "2:01.6",
+          "passing_order": "5-5-7-7",
+          "last_3f": 33.9,
+          "odds": 3.7,
+          "popularity": 3
+        },
+        {
+          "rank": 7,
+          "horse_no": 6,
+          "horse_name": "リッケンバッカー",
+          "time": "2:01.6",
+          "passing_order": "9-7-7-7",
+          "last_3f": 33.9,
+          "odds": 66.6,
+          "popularity": 8
+        },
+        {
+          "rank": 8,
+          "horse_no": 3,
+          "horse_name": "コスモフロイデ",
+          "time": "2:01.6",
+          "passing_order": "2-2-2-3",
+          "last_3f": 34.3,
+          "odds": 127.2,
+          "popularity": 9
+        },
+        {
+          "rank": 9,
+          "horse_no": 4,
+          "horse_name": "インザモーメント",
+          "time": "2:01.8",
+          "passing_order": "7-7-7-7",
+          "last_3f": 34.1,
+          "odds": 13.7,
+          "popularity": 5
+        }
+      ],
+      "scratched_horses": [],
+      "lap_times": [],
+      "payouts": {
+        "単勝": [
+          {
+            "horses": [
+              2
+            ],
+            "payout": 310
+          }
+        ],
+        "複勝": [
+          {
+            "horses": [
+              2
+            ],
+            "payout": 130
+          },
+          {
+            "horses": [
+              9
+            ],
+            "payout": 110
+          },
+          {
+            "horses": [
+              7
+            ],
+            "payout": 230
+          }
+        ],
+        "馬連": [
+          {
+            "horses": [
+              2,
+              9
+            ],
+            "payout": 460
+          }
+        ],
+        "ワイド": [
+          {
+            "horses": [
+              2,
+              9
+            ],
+            "payout": 210
+          },
+          {
+            "horses": [
+              2,
+              7
+            ],
+            "payout": 510
+          },
+          {
+            "horses": [
+              7,
+              9
+            ],
+            "payout": 520
+          }
+        ],
+        "馬単": [
+          {
+            "horses": [
+              2,
+              9
+            ],
+            "payout": 1130
+          }
+        ],
+        "3連複": [
+          {
+            "horses": [
+              2,
+              7,
+              9
+            ],
+            "payout": 1570
+          }
+        ],
+        "3連単": [
+          {
+            "horses": [
+              2,
+              9,
+              7
+            ],
+            "payout": 6480
+          }
+        ]
+      }
+    },
+    {
+      "race_id": "202608010111",
+      "race_date": "20261230",
+      "venue": "京都",
+      "race_no": 11,
+      "race_name": "京都金杯",
+      "finishing_order": [
+        {
+          "rank": 1,
+          "horse_no": 15,
+          "horse_name": "ブエナオンダ",
+          "time": "1:33.7",
+          "passing_order": "5-5",
+          "last_3f": 33.8,
+          "odds": 7.8,
+          "popularity": 4
+        },
+        {
+          "rank": 2,
+          "horse_no": 11,
+          "horse_name": "ファーヴェント",
+          "time": "1:33.7",
+          "passing_order": "3-3",
+          "last_3f": 34.0,
+          "odds": 11.3,
+          "popularity": 5
+        },
+        {
+          "rank": 3,
+          "horse_no": 10,
+          "horse_name": "ショウナンアデイブ",
+          "time": "1:33.7",
+          "passing_order": "3-4",
+          "last_3f": 33.9,
+          "odds": 137.7,
+          "popularity": 18
+        },
+        {
+          "rank": 4,
+          "horse_no": 9,
+          "horse_name": "トロヴァトーレ",
+          "time": "1:33.9",
+          "passing_order": "14-15",
+          "last_3f": 33.2,
+          "odds": 11.6,
+          "popularity": 6
+        },
+        {
+          "rank": 5,
+          "horse_no": 1,
+          "horse_name": "ランスオブカオス",
+          "time": "1:33.9",
+          "passing_order": "8-8",
+          "last_3f": 33.7,
+          "odds": 2.4,
+          "popularity": 1
+        },
+        {
+          "rank": 6,
+          "horse_no": 6,
+          "horse_name": "ヤンキーバローズ",
+          "time": "1:34.0",
+          "passing_order": "8-8",
+          "last_3f": 33.8,
+          "odds": 15.7,
+          "popularity": 7
+        },
+        {
+          "rank": 7,
+          "horse_no": 16,
+          "horse_name": "クルゼイロドスル",
+          "time": "1:34.0",
+          "passing_order": "14-12",
+          "last_3f": 33.3,
+          "odds": 25.7,
+          "popularity": 9
+        },
+        {
+          "rank": 8,
+          "horse_no": 17,
+          "horse_name": "ラケマーダ",
+          "time": "1:34.1",
+          "passing_order": "7-7",
+          "last_3f": 34.0,
+          "odds": 113.9,
+          "popularity": 17
+        },
+        {
+          "rank": 9,
+          "horse_no": 3,
+          "horse_name": "キープカルム",
+          "time": "1:34.1",
+          "passing_order": "5-5",
+          "last_3f": 34.1,
+          "odds": 7.8,
+          "popularity": 3
+        },
+        {
+          "rank": 10,
+          "horse_no": 4,
+          "horse_name": "マサノカナリア",
+          "time": "1:34.1",
+          "passing_order": "2-2",
+          "last_3f": 34.6,
+          "odds": 42.0,
+          "popularity": 11
+        },
+        {
+          "rank": 11,
+          "horse_no": 7,
+          "horse_name": "マテンロウオリオン",
+          "time": "1:34.2",
+          "passing_order": "11-10",
+          "last_3f": 33.8,
+          "odds": 77.4,
+          "popularity": 14
+        },
+        {
+          "rank": 12,
+          "horse_no": 2,
+          "horse_name": "キョウエイブリッサ",
+          "time": "1:34.2",
+          "passing_order": "11-12",
+          "last_3f": 33.8,
+          "odds": 25.0,
+          "popularity": 8
+        },
+        {
+          "rank": 13,
+          "horse_no": 12,
+          "horse_name": "ホウオウラスカーズ",
+          "time": "1:34.2",
+          "passing_order": "10-10",
+          "last_3f": 33.9,
+          "odds": 79.6,
+          "popularity": 15
+        },
+        {
+          "rank": 14,
+          "horse_no": 5,
+          "horse_name": "コレペティトール",
+          "time": "1:34.4",
+          "passing_order": "14-15",
+          "last_3f": 33.7,
+          "odds": 111.3,
+          "popularity": 16
+        },
+        {
+          "rank": 15,
+          "horse_no": 8,
+          "horse_name": "ヤマニンサンパ",
+          "time": "1:34.5",
+          "passing_order": "17-17",
+          "last_3f": 33.6,
+          "odds": 48.7,
+          "popularity": 12
+        },
+        {
+          "rank": 16,
+          "horse_no": 14,
+          "horse_name": "シンフォーエバー",
+          "time": "1:34.6",
+          "passing_order": "1-1",
+          "last_3f": 35.5,
+          "odds": 38.9,
+          "popularity": 10
+        },
+        {
+          "rank": 17,
+          "horse_no": 13,
+          "horse_name": "ガイアメンテ",
+          "time": "1:34.7",
+          "passing_order": "11-12",
+          "last_3f": 34.2,
+          "odds": 7.5,
+          "popularity": 2
+        },
+        {
+          "rank": 18,
+          "horse_no": 18,
+          "horse_name": "エアファンディタ",
+          "time": "1:34.9",
+          "passing_order": "18-18",
+          "last_3f": 33.8,
+          "odds": 55.9,
+          "popularity": 13
+        }
+      ],
+      "scratched_horses": [],
+      "lap_times": [],
+      "payouts": {
+        "単勝": [
+          {
+            "horses": [
+              15
+            ],
+            "payout": 780
+          }
+        ],
+        "複勝": [
+          {
+            "horses": [
+              15
+            ],
+            "payout": 260
+          },
+          {
+            "horses": [
+              11
+            ],
+            "payout": 420
+          },
+          {
+            "horses": [
+              10
+            ],
+            "payout": 2710
+          }
+        ],
+        "馬連": [
+          {
+            "horses": [
+              11,
+              15
+            ],
+            "payout": 5310
+          }
+        ],
+        "ワイド": [
+          {
+            "horses": [
+              11,
+              15
+            ],
+            "payout": 1870
+          },
+          {
+            "horses": [
+              10,
+              15
+            ],
+            "payout": 12150
+          },
+          {
+            "horses": [
+              10,
+              11
+            ],
+            "payout": 25080
+          }
+        ],
+        "馬単": [
+          {
+            "horses": [
+              15,
+              11
+            ],
+            "payout": 9200
+          }
+        ],
+        "3連複": [
+          {
+            "horses": [
+              10,
+              11,
+              15
+            ],
+            "payout": 243770
+          }
+        ],
+        "3連単": [
+          {
+            "horses": [
+              15,
+              11,
+              10
+            ],
+            "payout": 1096640
+          }
+        ]
+      }
+    },
+    {
+      "race_id": "202608010112",
+      "race_date": "20261230",
+      "venue": "京都",
+      "race_no": 12,
+      "race_name": "4歳以上2勝クラス",
+      "finishing_order": [
+        {
+          "rank": 1,
+          "horse_no": 10,
+          "horse_name": "ララマセラシオン",
+          "time": "1:22.0",
+          "passing_order": "8-7",
+          "last_3f": 33.2,
+          "odds": 31.4,
+          "popularity": 10
+        },
+        {
+          "rank": 2,
+          "horse_no": 12,
+          "horse_name": "ブルクトーア",
+          "time": "1:22.0",
+          "passing_order": "2-2",
+          "last_3f": 34.2,
+          "odds": 3.9,
+          "popularity": 1
+        },
+        {
+          "rank": 3,
+          "horse_no": 6,
+          "horse_name": "メイショウカイト",
+          "time": "1:22.0",
+          "passing_order": "10-10",
+          "last_3f": 32.8,
+          "odds": 4.6,
+          "popularity": 2
+        },
+        {
+          "rank": 4,
+          "horse_no": 8,
+          "horse_name": "アドマイヤジェイ",
+          "time": "1:22.0",
+          "passing_order": "6-5",
+          "last_3f": 33.5,
+          "odds": 5.7,
+          "popularity": 3
+        },
+        {
+          "rank": 5,
+          "horse_no": 11,
+          "horse_name": "クイーンズデイ",
+          "time": "1:22.1",
+          "passing_order": "3-3",
+          "last_3f": 34.0,
+          "odds": 12.1,
+          "popularity": 6
+        },
+        {
+          "rank": 6,
+          "horse_no": 5,
+          "horse_name": "クイックバイオ",
+          "time": "1:22.3",
+          "passing_order": "5-5",
+          "last_3f": 33.9,
+          "odds": 40.1,
+          "popularity": 12
+        },
+        {
+          "rank": 7,
+          "horse_no": 9,
+          "horse_name": "スイミーユニバンス",
+          "time": "1:22.3",
+          "passing_order": "9-8",
+          "last_3f": 33.2,
+          "odds": 24.9,
+          "popularity": 9
+        },
+        {
+          "rank": 8,
+          "horse_no": 1,
+          "horse_name": "タイキヴァンクール",
+          "time": "1:22.4",
+          "passing_order": "3-3",
+          "last_3f": 34.3,
+          "odds": 6.0,
+          "popularity": 4
+        },
+        {
+          "rank": 9,
+          "horse_no": 2,
+          "horse_name": "ネーブルオレンジ",
+          "time": "1:22.5",
+          "passing_order": "1-1",
+          "last_3f": 34.8,
+          "odds": 15.1,
+          "popularity": 8
+        },
+        {
+          "rank": 10,
+          "horse_no": 3,
+          "horse_name": "サダメ",
+          "time": "1:22.9",
+          "passing_order": "11-11",
+          "last_3f": 33.3,
+          "odds": 10.3,
+          "popularity": 5
+        },
+        {
+          "rank": 11,
+          "horse_no": 7,
+          "horse_name": "シホノペルフェット",
+          "time": "1:23.1",
+          "passing_order": "7-8",
+          "last_3f": 34.3,
+          "odds": 13.8,
+          "popularity": 7
+        },
+        {
+          "rank": 12,
+          "horse_no": 4,
+          "horse_name": "ホウオウサンデー",
+          "time": "1:23.2",
+          "passing_order": "12-12",
+          "last_3f": 33.3,
+          "odds": 34.9,
+          "popularity": 11
+        }
+      ],
+      "scratched_horses": [],
+      "lap_times": [],
+      "payouts": {
+        "単勝": [
+          {
+            "horses": [
+              10
+            ],
+            "payout": 3140
+          }
+        ],
+        "複勝": [
+          {
+            "horses": [
+              10
+            ],
+            "payout": 630
+          },
+          {
+            "horses": [
+              12
+            ],
+            "payout": 170
+          },
+          {
+            "horses": [
+              6
+            ],
+            "payout": 160
+          }
+        ],
+        "馬連": [
+          {
+            "horses": [
+              10,
+              12
+            ],
+            "payout": 5360
+          }
+        ],
+        "ワイド": [
+          {
+            "horses": [
+              10,
+              12
+            ],
+            "payout": 1810
+          },
+          {
+            "horses": [
+              6,
+              10
+            ],
+            "payout": 2420
+          },
+          {
+            "horses": [
+              6,
+              12
+            ],
+            "payout": 490
+          }
+        ],
+        "馬単": [
+          {
+            "horses": [
+              10,
+              12
+            ],
+            "payout": 14130
+          }
+        ],
+        "3連複": [
+          {
+            "horses": [
+              6,
+              10,
+              12
+            ],
+            "payout": 8920
+          }
+        ],
+        "3連単": [
+          {
+            "horses": [
+              10,
+              12,
+              6
+            ],
+            "payout": 67840
+          }
+        ]
+      }
+    }
+  ],
+  "settlements": [
+    {
+      "race_id": "202606010109",
+      "race_date": "20261230",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "黒竹賞",
+      "decision": "BUY",
+      "total_stake": 1700,
+      "total_return": 0,
+      "profit": -1700,
+      "is_hit": false,
+      "hit_tickets": [],
+      "refunded_stake": 0,
+      "refunded_tickets": [],
+      "finishing_top3": [
+        {
+          "rank": 1,
+          "horse_no": 3,
+          "horse_name": "アスクデビューモア",
+          "time": "1:53.1",
+          "passing_order": "11-11-2-1",
+          "last_3f": 38.1,
+          "odds": 11.0,
+          "popularity": 5
+        },
+        {
+          "rank": 2,
+          "horse_no": 4,
+          "horse_name": "ゴールドアローン",
+          "time": "1:53.4",
+          "passing_order": "6-6-7-6",
+          "last_3f": 38.0,
+          "odds": 22.6,
+          "popularity": 8
+        },
+        {
+          "rank": 3,
+          "horse_no": 10,
+          "horse_name": "バギーウィップ",
+          "time": "1:53.5",
+          "passing_order": "5-5-5-3",
+          "last_3f": 38.4,
+          "odds": 2.6,
+          "popularity": 1
+        }
+      ],
+      "reflection_summary": "本命馬が凡走し、伏兵馬の台頭を捉えきれず不的中。人気馬の評価を過信した。",
+      "hit_agents": [
+        "馬場・天候AI",
+        "過去成績・タイムAI",
+        "血統AI",
+        "展開・ペースAI",
+        "騎手・調教師AI",
+        "コース・枠順AI",
+        "調教・馬体AI",
+        "オッズ・期待値AI",
+        "レース映像再現AI"
+      ]
+    },
+    {
+      "race_id": "202606010110",
+      "race_date": "20261230",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "迎春ステークス",
+      "decision": "SKIP",
+      "total_stake": 0,
+      "total_return": 0,
+      "profit": 0,
+      "is_hit": false,
+      "hit_tickets": [],
+      "refunded_stake": 0,
+      "refunded_tickets": [],
+      "finishing_top3": [
+        {
+          "rank": 1,
+          "horse_no": 4,
+          "horse_name": "リゾートアイランド",
+          "time": "1:34.8",
+          "passing_order": "3-3-3",
+          "last_3f": 34.9,
+          "odds": 2.3,
+          "popularity": 1
+        },
+        {
+          "rank": 2,
+          "horse_no": 5,
+          "horse_name": "サレジオ",
+          "time": "1:34.8",
+          "passing_order": "6-6-4",
+          "last_3f": 34.4,
+          "odds": 3.3,
+          "popularity": 2
+        },
+        {
+          "rank": 3,
+          "horse_no": 7,
+          "horse_name": "ジーティーシンドウ",
+          "time": "1:34.8",
+          "passing_order": "2-2-2",
+          "last_3f": 35.1,
+          "odds": 3.8,
+          "popularity": 3
+        }
+      ],
+      "reflection_summary": "見送り判定（SKIP）として資金を温存。",
+      "hit_agents": [
+        "血統AI",
+        "調教・馬体AI",
+        "オッズ・期待値AI",
+        "レース映像再現AI"
+      ]
+    },
+    {
+      "race_id": "202606010111",
+      "race_date": "20261230",
+      "venue": "中山",
+      "race_no": 11,
+      "race_name": "フェアリーS (GIII)",
+      "decision": "BUY",
+      "total_stake": 2000,
+      "total_return": 0,
+      "profit": -2000,
+      "is_hit": false,
+      "hit_tickets": [],
+      "refunded_stake": 0,
+      "refunded_tickets": [],
+      "finishing_top3": [
+        {
+          "rank": 1,
+          "horse_no": 11,
+          "horse_name": "カラマティアノス",
+          "time": "2:00.3",
+          "passing_order": "4-4-3-2",
+          "last_3f": 34.4,
+          "odds": 14.8,
+          "popularity": 7
+        },
+        {
+          "rank": 2,
+          "horse_no": 2,
+          "horse_name": "アンゴラブラック",
+          "time": "2:00.3",
+          "passing_order": "5-6-7-5",
+          "last_3f": 34.1,
+          "odds": 3.2,
+          "popularity": 1
+        },
+        {
+          "rank": 3,
+          "horse_no": 8,
+          "horse_name": "グランディア",
+          "time": "2:00.3",
+          "passing_order": "8-9-9-9",
+          "last_3f": 34.0,
+          "odds": 7.8,
+          "popularity": 4
+        }
+      ],
+      "reflection_summary": "中穴馬の激走を見落とし、本命・対抗選びが完全に外れ不的中となった。",
+      "hit_agents": [
+        "馬場・天候AI",
+        "過去成績・タイムAI",
+        "血統AI",
+        "展開・ペースAI",
+        "騎手・調教師AI",
+        "コース・枠順AI",
+        "調教・馬体AI"
+      ]
+    },
+    {
+      "race_id": "202606010112",
+      "race_date": "20261230",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "4歳上2勝クラス",
+      "decision": "BUY",
+      "total_stake": 2000,
+      "total_return": 0,
+      "profit": -2000,
+      "is_hit": false,
+      "hit_tickets": [],
+      "refunded_stake": 0,
+      "refunded_tickets": [],
+      "finishing_top3": [
+        {
+          "rank": 1,
+          "horse_no": 13,
+          "horse_name": "スリーピース",
+          "time": "1:11.0",
+          "passing_order": "2-2",
+          "last_3f": 36.2,
+          "odds": 8.2,
+          "popularity": 6
+        },
+        {
+          "rank": 2,
+          "horse_no": 3,
+          "horse_name": "ジャスパーソレイユ",
+          "time": "1:11.2",
+          "passing_order": "1-1",
+          "last_3f": 36.5,
+          "odds": 4.6,
+          "popularity": 2
+        },
+        {
+          "rank": 3,
+          "horse_no": 16,
+          "horse_name": "ショウナンハクウン",
+          "time": "1:11.4",
+          "passing_order": "3-3",
+          "last_3f": 36.4,
+          "odds": 4.2,
+          "popularity": 1
+        }
+      ],
+      "reflection_summary": "外枠有利な中山ダ1200mで内枠の印馬が沈み、中外からスムーズに運んだ伏兵に敗退した。",
+      "hit_agents": [
+        "馬場・天候AI",
+        "過去成績・タイムAI",
+        "展開・ペースAI",
+        "騎手・調教師AI",
+        "コース・枠順AI",
+        "オッズ・期待値AI",
+        "レース映像再現AI"
+      ]
+    },
+    {
+      "race_id": "202608010109",
+      "race_date": "20261230",
+      "venue": "京都",
+      "race_no": 9,
+      "race_name": "五条坂特別",
+      "decision": "BUY",
+      "total_stake": 1700,
+      "total_return": 0,
+      "profit": -1700,
+      "is_hit": false,
+      "hit_tickets": [],
+      "refunded_stake": 0,
+      "refunded_tickets": [],
+      "finishing_top3": [
+        {
+          "rank": 1,
+          "horse_no": 9,
+          "horse_name": "グランドプラージュ",
+          "time": "1:52.4",
+          "passing_order": "8-8-7-7",
+          "last_3f": 35.9,
+          "odds": 1.3,
+          "popularity": 1
+        },
+        {
+          "rank": 2,
+          "horse_no": 11,
+          "horse_name": "マナエトレ",
+          "time": "1:53.0",
+          "passing_order": "2-2-2-2",
+          "last_3f": 37.2,
+          "odds": 44.8,
+          "popularity": 8
+        },
+        {
+          "rank": 3,
+          "horse_no": 13,
+          "horse_name": "ドゥラエテルノ",
+          "time": "1:53.0",
+          "passing_order": "10-10-9-8",
+          "last_3f": 36.2,
+          "odds": 7.3,
+          "popularity": 2
+        }
+      ],
+      "reflection_summary": "全AIが外枠の有力上位人気馬を完全に軽視し、内枠中心の印で惨敗した。",
+      "hit_agents": []
+    },
+    {
+      "race_id": "202608010110",
+      "race_date": "20261230",
+      "venue": "京都",
+      "race_no": 10,
+      "race_name": "寿ステークス",
+      "decision": "SKIP",
+      "total_stake": 0,
+      "total_return": 0,
+      "profit": 0,
+      "is_hit": false,
+      "hit_tickets": [],
+      "refunded_stake": 0,
+      "refunded_tickets": [],
+      "finishing_top3": [
+        {
+          "rank": 1,
+          "horse_no": 2,
+          "horse_name": "タガノデュード",
+          "time": "2:01.1",
+          "passing_order": "6-5-4-3",
+          "last_3f": 33.6,
+          "odds": 3.1,
+          "popularity": 2
+        },
+        {
+          "rank": 2,
+          "horse_no": 9,
+          "horse_name": "ウイントレメンデス",
+          "time": "2:01.1",
+          "passing_order": "7-7-2-2",
+          "last_3f": 33.9,
+          "odds": 2.8,
+          "popularity": 1
+        },
+        {
+          "rank": 3,
+          "horse_no": 7,
+          "horse_name": "フクノブルーレイク",
+          "time": "2:01.2",
+          "passing_order": "2-3-4-3",
+          "last_3f": 33.6,
+          "odds": 13.9,
+          "popularity": 6
+        }
+      ],
+      "reflection_summary": "見送り判定（SKIP）として資金を温存。",
+      "hit_agents": [
+        "馬場・天候AI",
+        "過去成績・タイムAI",
+        "血統AI",
+        "展開・ペースAI",
+        "騎手・調教師AI",
+        "コース・枠順AI",
+        "調教・馬体AI"
+      ]
+    },
+    {
+      "race_id": "202608010111",
+      "race_date": "20261230",
+      "venue": "京都",
+      "race_no": 11,
+      "race_name": "淀短距離S (L)",
+      "decision": "BUY",
+      "total_stake": 2000,
+      "total_return": 0,
+      "profit": -2000,
+      "is_hit": false,
+      "hit_tickets": [],
+      "refunded_stake": 0,
+      "refunded_tickets": [],
+      "finishing_top3": [
+        {
+          "rank": 1,
+          "horse_no": 15,
+          "horse_name": "ブエナオンダ",
+          "time": "1:33.7",
+          "passing_order": "5-5",
+          "last_3f": 33.8,
+          "odds": 7.8,
+          "popularity": 4
+        },
+        {
+          "rank": 2,
+          "horse_no": 11,
+          "horse_name": "ファーヴェント",
+          "time": "1:33.7",
+          "passing_order": "3-3",
+          "last_3f": 34.0,
+          "odds": 11.3,
+          "popularity": 5
+        },
+        {
+          "rank": 3,
+          "horse_no": 10,
+          "horse_name": "ショウナンアデイブ",
+          "time": "1:33.7",
+          "passing_order": "3-4",
+          "last_3f": 33.9,
+          "odds": 137.7,
+          "popularity": 18
+        }
+      ],
+      "reflection_summary": "内枠偏重の予想が外れ、外枠・人気薄の台頭に対応できず全AIが外した。",
+      "hit_agents": []
+    },
+    {
+      "race_id": "202608010112",
+      "race_date": "20261230",
+      "venue": "京都",
+      "race_no": 12,
+      "race_name": "4歳上1勝クラス",
+      "decision": "BUY",
+      "total_stake": 2000,
+      "total_return": 0,
+      "profit": -2000,
+      "is_hit": false,
+      "hit_tickets": [],
+      "refunded_stake": 0,
+      "refunded_tickets": [],
+      "finishing_top3": [
+        {
+          "rank": 1,
+          "horse_no": 10,
+          "horse_name": "ララマセラシオン",
+          "time": "1:22.0",
+          "passing_order": "8-7",
+          "last_3f": 33.2,
+          "odds": 31.4,
+          "popularity": 10
+        },
+        {
+          "rank": 2,
+          "horse_no": 12,
+          "horse_name": "ブルクトーア",
+          "time": "1:22.0",
+          "passing_order": "2-2",
+          "last_3f": 34.2,
+          "odds": 3.9,
+          "popularity": 1
+        },
+        {
+          "rank": 3,
+          "horse_no": 6,
+          "horse_name": "メイショウカイト",
+          "time": "1:22.0",
+          "passing_order": "10-10",
+          "last_3f": 32.8,
+          "odds": 4.6,
+          "popularity": 2
+        }
+      ],
+      "reflection_summary": "10番人気の低評価馬が勝利し、全AIが本命・対抗を外す大完敗。外枠有利な展開の読み違え。",
+      "hit_agents": []
+    }
+  ],
+  "win5_result": null,
+  "win5_settlement": null
+}
