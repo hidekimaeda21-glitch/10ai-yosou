@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:29:19+09:00",
+  "generated_at": "2026-12-29T14:44:28+09:00",
   "is_sample": true,
   "target_hit_rate": 30.0,
   "target_roi": 120.0,
@@ -101,18 +101,19 @@
     }
   ],
   "dates": [
-    "20270109"
+    "20270109",
+    "20261230"
   ],
   "predictions": {
-    "race_date": "20270109",
-    "phase": "morning",
+    "race_date": "20261230",
+    "phase": "eve",
     "is_sample": true,
-    "updated_at": "2026-12-29T14:29:19+09:00",
+    "updated_at": "2026-12-29T14:44:28+09:00",
     "races": [
       {
         "race": {
-          "race_id": "202706010109",
-          "race_date": "20270109",
+          "race_id": "202606010109",
+          "race_date": "20261230",
           "venue": "中山",
           "race_no": 9,
           "race_name": "黒竹賞",
@@ -614,8 +615,8 @@
             }
           ]
         },
-        "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "phase": "eve",
+        "generated_at": "2026-12-29T14:44:28+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
@@ -1020,8 +1021,8 @@
       },
       {
         "race": {
-          "race_id": "202706010110",
-          "race_date": "20270109",
+          "race_id": "202606010110",
+          "race_date": "20261230",
           "venue": "中山",
           "race_no": 10,
           "race_name": "迎春ステークス",
@@ -1523,8 +1524,8 @@
             }
           ]
         },
-        "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "phase": "eve",
+        "generated_at": "2026-12-29T14:44:28+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
@@ -1861,8 +1862,8 @@
           }
         ],
         "chair_decision": {
-          "decision": "BUY",
-          "confidence": 74,
+          "decision": "SKIP",
+          "confidence": 46,
           "marks": {
             "◎": {
               "horse_no": 1,
@@ -1885,52 +1886,21 @@
               "horse_name": "スターダストメモリー"
             }
           },
-          "recommended_bets": [
-            {
-              "bet_type": "単勝",
-              "horses": [
-                1
-              ],
-              "combination": "1",
-              "amount": 600,
-              "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う"
-            },
-            {
-              "bet_type": "馬連",
-              "horses": [
-                1,
-                3
-              ],
-              "combination": "1-3",
-              "amount": 600,
-              "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
-            },
-            {
-              "bet_type": "ワイド",
-              "horses": [
-                1,
-                2
-              ],
-              "combination": "1-2",
-              "amount": 500,
-              "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味"
-            }
-          ],
-          "total_stake": 1700,
-          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○3番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+          "recommended_bets": [],
+          "total_stake": 0,
+          "summary": "専門AI間で本命候補の評価が大きく割れ、展開次第で波乱度が高い一戦。\n人気馬と穴馬の期待値差が小さく、的中率30%・回収率120%の目標に対して優位性が不十分。\n無理に手を出さず資金温存を優先し、今回は見送り（SKIP）と判断する。",
           "consensus_points": [
-            "◎1番が複数の専門領域で上位評価",
-            "○3番の安定感に対する高評価が一致"
+            "混戦模様で上位陣の能力差が小さい"
           ],
           "conflict_points": [
-            "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"
+            "馬場・展開派とオッズ期待値派で軸馬の評価が不一致"
           ]
         }
       },
       {
         "race": {
-          "race_id": "202706010111",
-          "race_date": "20270109",
+          "race_id": "202606010111",
+          "race_date": "20261230",
           "venue": "中山",
           "race_no": 11,
           "race_name": "フェアリーS (GIII)",
@@ -2432,8 +2402,8 @@
             }
           ]
         },
-        "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "phase": "eve",
+        "generated_at": "2026-12-29T14:44:28+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
@@ -2849,8 +2819,8 @@
       },
       {
         "race": {
-          "race_id": "202706010112",
-          "race_date": "20270109",
+          "race_id": "202606010112",
+          "race_date": "20261230",
           "venue": "中山",
           "race_no": 12,
           "race_name": "4歳上2勝クラス",
@@ -3352,8 +3322,8 @@
             }
           ]
         },
-        "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "phase": "eve",
+        "generated_at": "2026-12-29T14:44:28+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
@@ -3769,8 +3739,8 @@
       },
       {
         "race": {
-          "race_id": "202708010109",
-          "race_date": "20270109",
+          "race_id": "202608010109",
+          "race_date": "20261230",
           "venue": "京都",
           "race_no": 9,
           "race_name": "五条坂特別",
@@ -4272,8 +4242,8 @@
             }
           ]
         },
-        "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "phase": "eve",
+        "generated_at": "2026-12-29T14:44:28+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
@@ -4678,8 +4648,8 @@
       },
       {
         "race": {
-          "race_id": "202708010110",
-          "race_date": "20270109",
+          "race_id": "202608010110",
+          "race_date": "20261230",
           "venue": "京都",
           "race_no": 10,
           "race_name": "寿ステークス",
@@ -5181,8 +5151,8 @@
             }
           ]
         },
-        "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "phase": "eve",
+        "generated_at": "2026-12-29T14:44:28+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
@@ -5556,8 +5526,8 @@
       },
       {
         "race": {
-          "race_id": "202708010111",
-          "race_date": "20270109",
+          "race_id": "202608010111",
+          "race_date": "20261230",
           "venue": "京都",
           "race_no": 11,
           "race_name": "淀短距離S (L)",
@@ -6059,8 +6029,8 @@
             }
           ]
         },
-        "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "phase": "eve",
+        "generated_at": "2026-12-29T14:44:28+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
@@ -6476,8 +6446,8 @@
       },
       {
         "race": {
-          "race_id": "202708010112",
-          "race_date": "20270109",
+          "race_id": "202608010112",
+          "race_date": "20261230",
           "venue": "京都",
           "race_no": 12,
           "race_name": "4歳上1勝クラス",
@@ -6979,8 +6949,8 @@
             }
           ]
         },
-        "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "phase": "eve",
+        "generated_at": "2026-12-29T14:44:28+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
@@ -7397,9 +7367,9 @@
     ]
   },
   "win5": {
-    "race_date": "20270109",
-    "phase": "morning",
-    "generated_at": "2026-12-29T14:29:19+09:00",
+    "race_date": "20261230",
+    "phase": "eve",
+    "generated_at": "2026-12-29T14:44:28+09:00",
     "plans": [
       {
         "plan_id": "compact",
@@ -7409,7 +7379,7 @@
         "legs": [
           {
             "leg_no": 1,
-            "race_id": "202706010109",
+            "race_id": "202606010109",
             "venue": "中山",
             "race_no": 9,
             "race_name": "黒竹賞",
@@ -7424,7 +7394,7 @@
           },
           {
             "leg_no": 2,
-            "race_id": "202708010110",
+            "race_id": "202608010110",
             "venue": "京都",
             "race_no": 10,
             "race_name": "寿ステークス",
@@ -7445,7 +7415,7 @@
           },
           {
             "leg_no": 3,
-            "race_id": "202706010110",
+            "race_id": "202606010110",
             "venue": "中山",
             "race_no": 10,
             "race_name": "迎春ステークス",
@@ -7460,7 +7430,7 @@
           },
           {
             "leg_no": 4,
-            "race_id": "202708010111",
+            "race_id": "202608010111",
             "venue": "京都",
             "race_no": 11,
             "race_name": "淀短距離S (L)",
@@ -7481,7 +7451,7 @@
           },
           {
             "leg_no": 5,
-            "race_id": "202706010111",
+            "race_id": "202606010111",
             "venue": "中山",
             "race_no": 11,
             "race_name": "フェアリーS (GIII)",
@@ -7512,7 +7482,7 @@
         "legs": [
           {
             "leg_no": 1,
-            "race_id": "202706010109",
+            "race_id": "202606010109",
             "venue": "中山",
             "race_no": 9,
             "race_name": "黒竹賞",
@@ -7533,7 +7503,7 @@
           },
           {
             "leg_no": 2,
-            "race_id": "202708010110",
+            "race_id": "202608010110",
             "venue": "京都",
             "race_no": 10,
             "race_name": "寿ステークス",
@@ -7554,7 +7524,7 @@
           },
           {
             "leg_no": 3,
-            "race_id": "202706010110",
+            "race_id": "202606010110",
             "venue": "中山",
             "race_no": 10,
             "race_name": "迎春ステークス",
@@ -7575,7 +7545,7 @@
           },
           {
             "leg_no": 4,
-            "race_id": "202708010111",
+            "race_id": "202608010111",
             "venue": "京都",
             "race_no": 11,
             "race_name": "淀短距離S (L)",
@@ -7596,7 +7566,7 @@
           },
           {
             "leg_no": 5,
-            "race_id": "202706010111",
+            "race_id": "202606010111",
             "venue": "中山",
             "race_no": 11,
             "race_name": "フェアリーS (GIII)",
@@ -7627,7 +7597,7 @@
         "legs": [
           {
             "leg_no": 1,
-            "race_id": "202706010109",
+            "race_id": "202606010109",
             "venue": "中山",
             "race_no": 9,
             "race_name": "黒竹賞",
@@ -7648,7 +7618,7 @@
           },
           {
             "leg_no": 2,
-            "race_id": "202708010110",
+            "race_id": "202608010110",
             "venue": "京都",
             "race_no": 10,
             "race_name": "寿ステークス",
@@ -7675,7 +7645,7 @@
           },
           {
             "leg_no": 3,
-            "race_id": "202706010110",
+            "race_id": "202606010110",
             "venue": "中山",
             "race_no": 10,
             "race_name": "迎春ステークス",
@@ -7696,7 +7666,7 @@
           },
           {
             "leg_no": 4,
-            "race_id": "202708010111",
+            "race_id": "202608010111",
             "venue": "京都",
             "race_no": 11,
             "race_name": "淀短距離S (L)",
@@ -7717,7 +7687,7 @@
           },
           {
             "leg_no": 5,
-            "race_id": "202706010111",
+            "race_id": "202606010111",
             "venue": "中山",
             "race_no": 11,
             "race_name": "フェアリーS (GIII)",
@@ -7750,7 +7720,7 @@
     "target_races": [
       {
         "leg_no": 1,
-        "race_id": "202706010109",
+        "race_id": "202606010109",
         "venue": "中山",
         "race_no": 9,
         "race_name": "黒竹賞",
@@ -7759,7 +7729,7 @@
       },
       {
         "leg_no": 2,
-        "race_id": "202708010110",
+        "race_id": "202608010110",
         "venue": "京都",
         "race_no": 10,
         "race_name": "寿ステークス",
@@ -7768,16 +7738,16 @@
       },
       {
         "leg_no": 3,
-        "race_id": "202706010110",
+        "race_id": "202606010110",
         "venue": "中山",
         "race_no": 10,
         "race_name": "迎春ステークス",
         "course": "芝2200m",
-        "confidence": 74
+        "confidence": 46
       },
       {
         "leg_no": 4,
-        "race_id": "202708010111",
+        "race_id": "202608010111",
         "venue": "京都",
         "race_no": 11,
         "race_name": "淀短距離S (L)",
@@ -7786,7 +7756,7 @@
       },
       {
         "leg_no": 5,
-        "race_id": "202706010111",
+        "race_id": "202606010111",
         "venue": "中山",
         "race_no": 11,
         "race_name": "フェアリーS (GIII)",
