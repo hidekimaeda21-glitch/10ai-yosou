@@ -73,10 +73,16 @@ def test_sanitize_chair_decision_enforces_skip_and_valid_horses() -> None:
 
 
 def test_sanitize_chair_decision_forces_skip_below_confidence_threshold() -> None:
+    from src.agents import MIN_BUY_CONFIDENCE as AGENTS_MIN_BUY_CONFIDENCE
+    from src.config import MIN_BUY_CONFIDENCE as CONFIG_MIN_BUY_CONFIDENCE
+
+    assert CONFIG_MIN_BUY_CONFIDENCE == 63
+    assert AGENTS_MIN_BUY_CONFIDENCE == 63
+
     race = build_single_sample_race()
     raw_low_conf_buy = {
         "decision": "BUY",
-        "confidence": 69,
+        "confidence": 62,
         "marks": {"◎": {"horse_no": 1}},
         "recommended_bets": [
             {"bet_type": "ワイド", "horses": [1, 2], "amount": 500, "rationale": "borderline"},
@@ -84,14 +90,14 @@ def test_sanitize_chair_decision_forces_skip_below_confidence_threshold() -> Non
     }
     decision_low = sanitize_chair_decision(raw_low_conf_buy, race)
     assert decision_low.decision == "SKIP"
-    assert decision_low.confidence == 69
+    assert decision_low.confidence == 62
     assert decision_low.recommended_bets == []
     assert decision_low.total_stake == 0
 
-    raw_threshold_buy = dict(raw_low_conf_buy, confidence=70)
+    raw_threshold_buy = dict(raw_low_conf_buy, confidence=63)
     decision_ok = sanitize_chair_decision(raw_threshold_buy, race)
     assert decision_ok.decision == "BUY"
-    assert decision_ok.confidence == 70
+    assert decision_ok.confidence == 63
     assert decision_ok.total_stake == 500
 
 
@@ -99,10 +105,12 @@ def test_chair_prompt_contains_skip_rubric_and_betting_guidelines() -> None:
     from src.agents import _chair_system_prompt
 
     prompt = _chair_system_prompt()
-    assert "40〜60%" in prompt
+    assert "30〜50%" in prompt
     assert "SKIP" in prompt
     assert "基本点: **50点**" in prompt
-    assert "70点未満" in prompt
+    assert "63点未満" in prompt
+    assert "max_top1_agreement <= 2" in prompt
+    assert "減点対象外" in prompt
     assert "ワイド軸流し（相手3〜4点）" in prompt
     assert "馬連流し（相手4〜5点）" in prompt
     assert "単勝または複勝" in prompt
@@ -178,9 +186,11 @@ def test_specialist_role_differentiation_and_missing_data_prompt() -> None:
     assert "pace_distribution" in pace_ctx["race"]
     assert "recent_passing_orders" in pace_ctx["horses"][0]
 
-    # Missing-data neutrality rule & anti-torigami guidance
+    # Structural missing-data no-penalty rule & anti-torigami guidance
     sp_prompt = _specialist_system_prompt(SPECIALIST_AGENTS[0])
     assert "推測・創作せず中立評価" in sp_prompt
+    assert "減点ペナルティ（40〜55への引き下げ）は絶対に行わない" in sp_prompt
+    assert "新馬戦・未勝利戦" in sp_prompt
     chair_prompt = _chair_system_prompt()
     assert "トリガミ回避" in chair_prompt
     assert "合成オッズ" in chair_prompt
