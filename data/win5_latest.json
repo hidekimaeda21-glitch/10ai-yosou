@@ -1,0 +1,400 @@
+{
+  "race_date": "20270109",
+  "phase": "morning",
+  "generated_at": "2026-12-29T14:29:19+09:00",
+  "plans": [
+    {
+      "plan_id": "compact",
+      "name": "少点数プラン",
+      "strategy_label": "本命・絞り込み",
+      "concept": "自信度の高い2鞍を1頭固定し、混戦3鞍を2頭に絞って低投資で的中を狙う堅実プラン。",
+      "legs": [
+        {
+          "leg_no": 1,
+          "race_id": "202706010109",
+          "venue": "中山",
+          "race_no": 9,
+          "race_name": "黒竹賞",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "アルタイルクロス",
+              "frame_no": 1,
+              "win_odds": 2.4
+            }
+          ]
+        },
+        {
+          "leg_no": 2,
+          "race_id": "202708010110",
+          "venue": "京都",
+          "race_no": 10,
+          "race_name": "寿ステークス",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "スターダストメモリー",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "ネビュラレイン",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 3,
+          "race_id": "202706010110",
+          "venue": "中山",
+          "race_no": 10,
+          "race_name": "迎春ステークス",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "ヴァイスリージェント",
+              "frame_no": 1,
+              "win_odds": 2.4
+            }
+          ]
+        },
+        {
+          "leg_no": 4,
+          "race_id": "202708010111",
+          "venue": "京都",
+          "race_no": 11,
+          "race_name": "淀短距離S (L)",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "アルタイルクロス",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 5,
+          "race_id": "202706010111",
+          "venue": "中山",
+          "race_no": 11,
+          "race_name": "フェアリーS (GIII)",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "サザンライト",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        }
+      ],
+      "combinations": 8,
+      "total_cost": 800
+    },
+    {
+      "plan_id": "standard",
+      "name": "標準プラン",
+      "strategy_label": "バランス重視",
+      "concept": "軸信頼度の高いレースを1〜2頭、難解レースを2〜3頭でカバーする王道配分。",
+      "legs": [
+        {
+          "leg_no": 1,
+          "race_id": "202706010109",
+          "venue": "中山",
+          "race_no": 9,
+          "race_name": "黒竹賞",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "アルタイルクロス",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 2,
+          "race_id": "202708010110",
+          "venue": "京都",
+          "race_no": 10,
+          "race_name": "寿ステークス",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "スターダストメモリー",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "ネビュラレイン",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 3,
+          "race_id": "202706010110",
+          "venue": "中山",
+          "race_no": 10,
+          "race_name": "迎春ステークス",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "ヴァイスリージェント",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "グロリアスマインド",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 4,
+          "race_id": "202708010111",
+          "venue": "京都",
+          "race_no": 11,
+          "race_name": "淀短距離S (L)",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "アルタイルクロス",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 5,
+          "race_id": "202706010111",
+          "venue": "中山",
+          "race_no": 11,
+          "race_name": "フェアリーS (GIII)",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "サザンライト",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        }
+      ],
+      "combinations": 32,
+      "total_cost": 3200
+    },
+    {
+      "plan_id": "wide",
+      "name": "広めプラン",
+      "strategy_label": "穴狙い・波乱対応",
+      "concept": "オッズ期待値AI・映像再現AIが推す伏兵まで幅広く網羅し、高配当決着を取り切る攻めプラン。",
+      "legs": [
+        {
+          "leg_no": 1,
+          "race_id": "202706010109",
+          "venue": "中山",
+          "race_no": 9,
+          "race_name": "黒竹賞",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "アルタイルクロス",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 2,
+          "race_id": "202708010110",
+          "venue": "京都",
+          "race_no": 10,
+          "race_name": "寿ステークス",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "スターダストメモリー",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "ネビュラレイン",
+              "frame_no": 3,
+              "win_odds": 6.2
+            },
+            {
+              "horse_no": 2,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 2,
+              "win_odds": 4.1
+            }
+          ]
+        },
+        {
+          "leg_no": 3,
+          "race_id": "202706010110",
+          "venue": "中山",
+          "race_no": 10,
+          "race_name": "迎春ステークス",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "ヴァイスリージェント",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "グロリアスマインド",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 4,
+          "race_id": "202708010111",
+          "venue": "京都",
+          "race_no": 11,
+          "race_name": "淀短距離S (L)",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "アルタイルクロス",
+              "frame_no": 3,
+              "win_odds": 6.2
+            }
+          ]
+        },
+        {
+          "leg_no": 5,
+          "race_id": "202706010111",
+          "venue": "中山",
+          "race_no": 11,
+          "race_name": "フェアリーS (GIII)",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 1,
+              "win_odds": 2.4
+            },
+            {
+              "horse_no": 3,
+              "horse_name": "サザンライト",
+              "frame_no": 3,
+              "win_odds": 6.2
+            },
+            {
+              "horse_no": 2,
+              "horse_name": "グロリアスマインド",
+              "frame_no": 2,
+              "win_odds": 4.1
+            }
+          ]
+        }
+      ],
+      "combinations": 72,
+      "total_cost": 7200
+    }
+  ],
+  "target_races": [
+    {
+      "leg_no": 1,
+      "race_id": "202706010109",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "黒竹賞",
+      "course": "ダート1800m",
+      "confidence": 74
+    },
+    {
+      "leg_no": 2,
+      "race_id": "202708010110",
+      "venue": "京都",
+      "race_no": 10,
+      "race_name": "寿ステークス",
+      "course": "芝2000m",
+      "confidence": 46
+    },
+    {
+      "leg_no": 3,
+      "race_id": "202706010110",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "迎春ステークス",
+      "course": "芝2200m",
+      "confidence": 74
+    },
+    {
+      "leg_no": 4,
+      "race_id": "202708010111",
+      "venue": "京都",
+      "race_no": 11,
+      "race_name": "淀短距離S (L)",
+      "course": "芝1200m",
+      "confidence": 81
+    },
+    {
+      "leg_no": 5,
+      "race_id": "202706010111",
+      "venue": "中山",
+      "race_no": 11,
+      "race_name": "フェアリーS (GIII)",
+      "course": "芝1600m",
+      "confidence": 81
+    }
+  ],
+  "is_sample": true
+}

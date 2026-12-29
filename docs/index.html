@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10AI予想 | JRA マルチエージェント競馬・WIN5予想</title>
+  <meta name="description" content="9体の専門AIと1体の議長AIによるシンプル会議方式でJRA9R〜12RおよびWIN5を自律予想・検証・自己進化するダッシュボード。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314532D'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'%3E10AI%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">10AI</div>
+        <div>
+          <h1 class="site-title">10AI予想</h1>
+          <p class="site-subtitle">9体の専門AI × 議長AI シンプル会議方式（JRA 9R〜12R・WIN5）</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span id="meta-date" class="meta-chip">開催日: —</span>
+        <span id="meta-phase" class="meta-chip meta-phase">読込中…</span>
+        <span id="meta-updated" class="meta-updated"></span>
+      </div>
+    </div>
+  </header>
+
+  <div id="sample-banner" class="sample-banner hidden" role="status">
+    <div class="container">
+      サンプルデータ表示中です。<code>GEMINI_API_KEY</code> 設定後に GitHub Actions または CLI を実行すると本番予想・実成績に自動で切り替わります。
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <section class="kpi-section" aria-label="累積成績サマリー">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">累積的中率 <span class="kpi-target">目標 30%</span></div>
+          <div class="kpi-value-row">
+            <span id="kpi-hit-rate" class="kpi-value tabular">—%</span>
+            <span id="kpi-hit-count" class="kpi-sub tabular">0 / 0戦</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="bar-hit-rate" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">累積回収率 <span class="kpi-target">目標 120%</span></div>
+          <div class="kpi-value-row">
+            <span id="kpi-roi" class="kpi-value tabular">—%</span>
+            <span id="kpi-roi-status" class="kpi-sub">—</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="bar-roi" class="progress-fill progress-gold" style="width: 0%"></div>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">累積収支</div>
+          <div class="kpi-value-row">
+            <span id="kpi-profit" class="kpi-value tabular">¥0</span>
+          </div>
+          <div class="kpi-footnote tabular">
+            投資 <span id="kpi-stake">¥0</span> / 回収 <span id="kpi-return">¥0</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">自律購入判定</div>
+          <div class="kpi-value-row">
+            <span id="kpi-buy-count" class="kpi-value tabular">0</span>
+            <span class="kpi-sub">BUY</span>
+            <span class="kpi-sep">/</span>
+            <span id="kpi-skip-count" class="kpi-value kpi-muted tabular">0</span>
+            <span class="kpi-sub">SKIP</span>
+          </div>
+          <div id="kpi-select-rate" class="kpi-footnote">購入厳選率 —%</div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="コンテンツ切り替え">
+      <button id="tab-races" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-races" type="button">
+        通常レース予想 <span id="tab-races-count" class="tab-count">0</span>
+      </button>
+      <button id="tab-win5" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-win5" type="button">
+        WIN5予想 <span class="tab-count">3プラン</span>
+      </button>
+      <button id="tab-results" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-results" type="button">
+        結果・振り返り・学習メモリ
+      </button>
+    </nav>
+
+    <section id="panel-races" class="tab-panel" role="tabpanel" aria-labelledby="tab-races">
+      <div class="toolbar">
+        <div id="venue-filters" class="filter-group" aria-label="開催場フィルター"></div>
+        <label class="toggle-chip" for="buy-only-toggle">
+          <input id="buy-only-toggle" type="checkbox">
+          <span>BUY（購入）のみ表示</span>
+        </label>
+      </div>
+      <div id="races-container" class="races-list">
+        <div class="empty-state">データを読み込んでいます…</div>
+      </div>
+    </section>
+
+    <section id="panel-win5" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-win5">
+      <div id="win5-container">
+        <div class="empty-state">WIN5データを読み込んでいます…</div>
+      </div>
+    </section>
+
+    <section id="panel-results" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-results">
+      <div id="results-container">
+        <div class="empty-state">結果・学習メモリを読み込んでいます…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>10AI予想 — GitHub Actions &amp; GitHub Pages 完全独立運用</p>
+      <p class="footer-note">※馬券の購入はご自身の判断と責任で行ってください。</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

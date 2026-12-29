@@ -1,0 +1,172 @@
+{
+  "updated_at": "2026-12-29T14:29:19+09:00",
+  "total_reflections": 7,
+  "agent_weights": {
+    "track_weather": {
+      "name": "馬場・天候AI",
+      "weight": 1.34,
+      "evaluated": 8,
+      "top1_hits": 2,
+      "top3_hits": 8
+    },
+    "form_time": {
+      "name": "過去成績・タイムAI",
+      "weight": 1.34,
+      "evaluated": 8,
+      "top1_hits": 2,
+      "top3_hits": 8
+    },
+    "pedigree": {
+      "name": "血統AI",
+      "weight": 1.34,
+      "evaluated": 8,
+      "top1_hits": 2,
+      "top3_hits": 8
+    },
+    "pace_flow": {
+      "name": "展開・ペースAI",
+      "weight": 1.34,
+      "evaluated": 8,
+      "top1_hits": 2,
+      "top3_hits": 8
+    },
+    "jockey_trainer": {
+      "name": "騎手・調教師AI",
+      "weight": 1.34,
+      "evaluated": 8,
+      "top1_hits": 2,
+      "top3_hits": 8
+    },
+    "course_draw": {
+      "name": "コース・枠順AI",
+      "weight": 1.34,
+      "evaluated": 8,
+      "top1_hits": 2,
+      "top3_hits": 8
+    },
+    "training_body": {
+      "name": "調教・馬体AI",
+      "weight": 1.34,
+      "evaluated": 8,
+      "top1_hits": 2,
+      "top3_hits": 8
+    },
+    "odds_ev": {
+      "name": "オッズ・期待値AI",
+      "weight": 1.29,
+      "evaluated": 8,
+      "top1_hits": 1,
+      "top3_hits": 8
+    },
+    "race_replay": {
+      "name": "レース映像再現AI",
+      "weight": 1.34,
+      "evaluated": 8,
+      "top1_hits": 2,
+      "top3_hits": 8
+    }
+  },
+  "bet_type_stats": {
+    "単勝": {
+      "count": 7,
+      "hits": 2,
+      "stake": 4200,
+      "return": 3900,
+      "roi": 92.9
+    },
+    "馬連": {
+      "count": 7,
+      "hits": 2,
+      "stake": 4200,
+      "return": 17400,
+      "roi": 414.3
+    },
+    "ワイド": {
+      "count": 7,
+      "hits": 5,
+      "stake": 3500,
+      "return": 15300,
+      "roi": 437.1
+    },
+    "3連複": {
+      "count": 4,
+      "hits": 0,
+      "stake": 1200,
+      "return": 0,
+      "roi": 0.0
+    }
+  },
+  "skip_calibration": {
+    "total_skips": 1,
+    "avoided_losses_note": "累計見送り 1鞍。BUY平均自信度 76.0 / SKIP平均自信度 46.0。",
+    "avg_buy_confidence": 76.0,
+    "avg_skip_confidence": 46.0
+  },
+  "venue_patterns": [
+    "[京都] スロー想定日は前半の位置取りと上がり最速候補の取捨を厳格化する。",
+    "[京都] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
+    "[京都] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
+    "[中山] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
+    "[中山] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
+    "[中山] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
+    "[中山] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。"
+  ],
+  "recent_lessons": [
+    {
+      "race_date": "20270109",
+      "race": "京都12R 4歳上1勝クラス",
+      "decision": "BUY",
+      "is_hit": false,
+      "lesson": "逃げ馬が手薄なメンバー構成では、映像再現AIの前走不利評価より展開ペースAIの先行利を優先する。",
+      "key_factor": "pace_mismatch"
+    },
+    {
+      "race_date": "20270109",
+      "race": "京都11R 淀短距離S (L)",
+      "decision": "BUY",
+      "is_hit": true,
+      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
+      "key_factor": "track_and_pace_consensus"
+    },
+    {
+      "race_date": "20270109",
+      "race": "京都9R 五条坂特別",
+      "decision": "BUY",
+      "is_hit": true,
+      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
+      "key_factor": "track_and_pace_consensus"
+    },
+    {
+      "race_date": "20270109",
+      "race": "中山12R 4歳上2勝クラス",
+      "decision": "BUY",
+      "is_hit": true,
+      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
+      "key_factor": "track_and_pace_consensus"
+    },
+    {
+      "race_date": "20270109",
+      "race": "中山11R フェアリーS (GIII)",
+      "decision": "BUY",
+      "is_hit": true,
+      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
+      "key_factor": "track_and_pace_consensus"
+    },
+    {
+      "race_date": "20270109",
+      "race": "中山10R 迎春ステークス",
+      "decision": "BUY",
+      "is_hit": true,
+      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
+      "key_factor": "track_and_pace_consensus"
+    },
+    {
+      "race_date": "20270109",
+      "race": "中山9R 黒竹賞",
+      "decision": "BUY",
+      "is_hit": true,
+      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
+      "key_factor": "track_and_pace_consensus"
+    }
+  ]
+}

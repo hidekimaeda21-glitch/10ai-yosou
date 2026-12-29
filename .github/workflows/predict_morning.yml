@@ -1,0 +1,68 @@
+name: "10AI予想: 当日朝更新 (07:30 JST)"
+
+on:
+  schedule:
+    # 土曜・日曜 07:30 JST = 金曜・土曜 22:30 UTC
+    - cron: "30 22 * * 5,6"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "対象開催日 (YYYYMMDD / 未指定でJST当日)"
+        required: false
+        type: string
+      mock:
+        description: "モックデータで動作確認する"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: 10ai-yosou-data
+  cancel-in-progress: false
+
+jobs:
+  predict-morning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run morning prediction update
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          GEMINI_CHAIR_MODEL: ${{ vars.GEMINI_CHAIR_MODEL || 'gemini-3.8-flash' }}
+        run: |
+          ARGS="--phase morning"
+          if [ -n "${{ inputs.date }}" ]; then
+            ARGS="$ARGS --date ${{ inputs.date }}"
+          fi
+          if [ "${{ inputs.mock }}" = "true" ]; then
+            ARGS="$ARGS --mock"
+          fi
+          python -m src.main predict $ARGS
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/data/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update morning predictions [skip ci]"
+          git push

@@ -1,0 +1,533 @@
+"""Polite JRA / netkeiba scraper with strict >=3s request spacing and error logging."""
+
+from __future__ import annotations
+
+import logging
+import re
+import time
+from typing import Any, Callable
+from urllib.parse import parse_qs, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+
+from src.config import (
+    ALLOWED_BET_TYPES,
+    JRA_VENUE_CODES,
+    LOGS_DIR,
+    SCRAPER_MIN_INTERVAL_SEC,
+    SCRAPER_TIMEOUT_SEC,
+    SCRAPER_USER_AGENT,
+    TARGET_RACE_NUMBERS,
+)
+from src.models import HorseEntry, PastRun, RaceInfo, RaceResult, TrackCondition, Win5Result
+
+
+def _setup_scraper_logger() -> logging.Logger:
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    logger = logging.getLogger("10ai.scraper")
+    if not logger.handlers:
+        logger.setLevel(logging.INFO)
+        fh = logging.FileHandler(LOGS_DIR / "scraper.log", encoding="utf-8")
+        fmt = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
+        fh.setFormatter(fmt)
+        logger.addHandler(fh)
+        logger.propagate = False
+    return logger
+
+
+def _decode_html(content: bytes, declared_encoding: str | None = None) -> str:
+    """Decode netkeiba HTML reliably (UTF-8 / EUC-JP / CP932)."""
+    candidates = []
+    head = content[:2048].decode("ascii", errors="ignore").lower()
+    if "euc-jp" in head:
+        candidates.append("euc_jp")
+    elif "shift_jis" in head or "cp932" in head:
+        candidates.append("cp932")
+    elif "utf-8" in head:
+        candidates.append("utf-8")
+
+    if declared_encoding and declared_encoding.lower() not in ("iso-8859-1", "latin-1"):
+        candidates.append(declared_encoding)
+    candidates.extend(["utf-8", "euc_jp", "cp932"])
+
+    for enc in candidates:
+        try:
+            return content.decode(enc)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return content.decode("utf-8", errors="replace")
+
+
+def _parse_int(text: str, default: int | None = None) -> int | None:
+    cleaned = re.sub(r"[^\d\-]", "", text.replace(",", ""))
+    if not cleaned or cleaned == "-":
+        return default
+    try:
+        return int(cleaned)
+    except ValueError:
+        return default
+
+
+def _parse_float(text: str, default: float | None = None) -> float | None:
+    m = re.search(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
+    if not m:
+        return default
+    try:
+        return float(m.group(0))
+    except ValueError:
+        return default
+
+
+class PoliteHttpClient:
+    """HTTP client enforcing >= 3.0s spacing between requests."""
+
+    def __init__(
+        self,
+        min_interval_sec: float = SCRAPER_MIN_INTERVAL_SEC,
+        timeout_sec: int = SCRAPER_TIMEOUT_SEC,
+        user_agent: str = SCRAPER_USER_AGENT,
+        max_retries: int = 3,
+        clock_fn: Callable[[], float] = time.monotonic,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        session: requests.Session | None = None,
+        allow_fast_for_test: bool = False,
+    ) -> None:
+        if not allow_fast_for_test and min_interval_sec < 3.0:
+            raise ValueError("min_interval_sec must be >= 3.0 seconds for polite scraping.")
+        self.min_interval_sec = max(0.0, float(min_interval_sec))
+        self.timeout_sec = timeout_sec
+        self.max_retries = max_retries
+        self._clock = clock_fn
+        self._sleep = sleep_fn
+        self._last_request_at: float | None = None
+        self.session = session or requests.Session()
+        self.session.headers.update({"User-Agent": user_agent, "Accept-Language": "ja,en;q=0.8"})
+        self.logger = _setup_scraper_logger()
+
+    def _wait_turn(self) -> None:
+        if self._last_request_at is not None and self.min_interval_sec > 0:
+            elapsed = self._clock() - self._last_request_at
+            remaining = self.min_interval_sec - elapsed
+            if remaining > 0:
+                self._sleep(remaining)
+        self._last_request_at = self._clock()
+
+    def get_html(self, url: str) -> str:
+        last_exc: Exception | None = None
+        for attempt in range(self.max_retries):
+            self._wait_turn()
+            try:
+                resp = self.session.get(url, timeout=self.timeout_sec)
+                if resp.status_code >= 500 or resp.status_code == 429:
+                    raise requests.HTTPError(f"HTTP {resp.status_code} for {url}", response=resp)
+                resp.raise_for_status()
+                return _decode_html(resp.content, resp.encoding)
+            except Exception as exc:
+                last_exc = exc
+                self.logger.warning(
+                    "HTTP fetch failed (attempt %d/%d) url=%s err=%s",
+                    attempt + 1,
+                    self.max_retries,
+                    url,
+                    exc,
+                )
+                if attempt + 1 < self.max_retries:
+                    self._sleep(3.0 * (2**attempt))
+        self.logger.error("HTTP fetch permanently failed url=%s err=%s", url, last_exc)
+        raise RuntimeError(f"Failed to fetch {url}: {last_exc}") from last_exc
+
+
+class NetkeibaScraper:
+    """Scraper for JRA race cards, WIN5 targets, results, and payouts on netkeiba."""
+
+    BASE_URL = "https://race.netkeiba.com"
+
+    def __init__(self, http_client: PoliteHttpClient | None = None) -> None:
+        self.http = http_client or PoliteHttpClient()
+        self.logger = _setup_scraper_logger()
+
+    @staticmethod
+    def _extract_race_id(href: str) -> str | None:
+        if "race_id=" in href:
+            qs = parse_qs(urlparse(href).query)
+            vals = qs.get("race_id")
+            if vals and re.fullmatch(r"\d{12}", vals[0]):
+                return vals[0]
+        m = re.search(r"(\d{12})", href)
+        return m.group(1) if m else None
+
+    def fetch_race_list(self, race_date: str, only_target_races: bool = True) -> list[dict[str, Any]]:
+        """Fetch JRA race list for YYYYMMDD."""
+        url = f"{self.BASE_URL}/top/race_list_sub.html?kaisai_date={race_date}"
+        html = self.http.get_html(url)
+        soup = BeautifulSoup(html, "lxml")
+
+        seen: set[str] = set()
+        races: list[dict[str, Any]] = []
+        for link in soup.select("a[href*='race_id=']"):
+            race_id = self._extract_race_id(link.get("href", ""))
+            if not race_id or race_id in seen:
+                continue
+            venue_code = race_id[4:6]
+            if venue_code not in JRA_VENUE_CODES:
+                continue
+            race_no = int(race_id[10:12])
+            if only_target_races and race_no not in TARGET_RACE_NUMBERS:
+                continue
+            seen.add(race_id)
+            title_el = link.select_one(".ItemTitle") or link
+            races.append(
+                {
+                    "race_id": race_id,
+                    "race_date": race_date,
+                    "venue": JRA_VENUE_CODES[venue_code],
+                    "venue_code": venue_code,
+                    "race_no": race_no,
+                    "race_name": title_el.get_text(" ", strip=True),
+                }
+            )
+        races.sort(key=lambda r: (r["venue_code"], r["race_no"]))
+        self.logger.info("Found %d races for %s", len(races), race_date)
+        return races
+
+    def fetch_win5_races(self, race_date: str) -> list[str]:
+        """Fetch the 5 WIN5 target race_ids if available for race_date."""
+        url = f"{self.BASE_URL}/top/win5.html"
+        try:
+            html = self.http.get_html(url)
+        except Exception as exc:
+            self.logger.warning("WIN5 page fetch failed: %s", exc)
+            return []
+
+        soup = BeautifulSoup(html, "lxml")
+        page_text = soup.get_text(" ", strip=True)
+        # Verify date matches YYYY年M月D日 if date text appears
+        y, m, d = int(race_date[:4]), int(race_date[4:6]), int(race_date[6:8])
+        date_pat = f"{y}年{m}月{d}日"
+        alt_pat = f"{m}月{d}日"
+        if "年" in page_text and date_pat not in page_text and alt_pat not in page_text:
+            self.logger.info("WIN5 page does not match %s; skipping WIN5 targets", race_date)
+            return []
+
+        race_ids: list[str] = []
+        for link in soup.select("a[href*='race_id=']"):
+            rid = self._extract_race_id(link.get("href", ""))
+            if rid and rid not in race_ids and rid[4:6] in JRA_VENUE_CODES:
+                race_ids.append(rid)
+            if len(race_ids) == 5:
+                break
+        return race_ids if len(race_ids) == 5 else []
+
+    def fetch_race_card(
+        self,
+        race_id: str,
+        race_date: str,
+        is_win5: bool = False,
+        win5_leg: int | None = None,
+    ) -> RaceInfo:
+        """Fetch race card (shutuba) and enrich with past runs (shutuba_past)."""
+        url = f"{self.BASE_URL}/race/shutuba.html?race_id={race_id}"
+        html = self.http.get_html(url)
+        soup = BeautifulSoup(html, "lxml")
+
+        venue_code = race_id[4:6]
+        venue = JRA_VENUE_CODES.get(venue_code, "不明")
+        race_no = int(race_id[10:12])
+
+        name_el = soup.select_one(".RaceName")
+        race_name = name_el.get_text(" ", strip=True) if name_el else f"{venue}{race_no}R"
+        data01 = soup.select_one(".RaceData01")
+        data01_text = data01.get_text(" ", strip=True) if data01 else ""
+        data02 = soup.select_one(".RaceData02")
+        data02_text = data02.get_text(" ", strip=True) if data02 else ""
+
+        surface = "芝"
+        if "ダ" in data01_text:
+            surface = "ダート"
+        elif "障" in data01_text:
+            surface = "障害"
+
+        dist_match = re.search(r"(\d{3,4})\s*m", data01_text)
+        distance = int(dist_match.group(1)) if dist_match else 1600
+
+        direction = "右"
+        if "左" in data01_text:
+            direction = "左"
+        elif "直" in data01_text:
+            direction = "直線"
+
+        time_match = re.search(r"(\d{1,2}:\d{2})\s*発走", data01_text)
+        post_time = time_match.group(1) if time_match else ""
+
+        weather_match = re.search(r"天候\s*:\s*([^\s/]+)", data01_text)
+        weather = weather_match.group(1) if weather_match else "晴"
+
+        cond_match = re.search(r"馬場\s*:\s*([^\s/]+)", data01_text)
+        condition = cond_match.group(1) if cond_match else "良"
+
+        horses: list[HorseEntry] = []
+        for row in soup.select("tr.HorseList"):
+            hno_el = row.select_one("td[class^='Umaban']")
+            name_cell = row.select_one(".HorseName a, .HorseName")
+            if not hno_el or not name_cell:
+                continue
+            horse_no = _parse_int(hno_el.get_text(strip=True))
+            if horse_no is None:
+                continue
+            frame_el = row.select_one("td[class^='Waku']")
+            frame_no = _parse_int(frame_el.get_text(strip=True), 1) or 1
+            barei_el = row.select_one(".Barei")
+            kinryo_el = row.select_one("td.Txt_C")
+            jockey_el = row.select_one(".Jockey a, .Jockey")
+            trainer_el = row.select_one(".Trainer a, .Trainer")
+            weight_el = row.select_one(".Weight")
+            odds_el = row.select_one(".Popular .Odds, span[id^='odds-']")
+            pop_el = row.select_one(".Popular_Ninki")
+
+            horse_weight = None
+            weight_diff = None
+            if weight_el:
+                wt_txt = weight_el.get_text(strip=True)
+                wm = re.search(r"(\d{3})\s*\(([+\-]?\d+)\)", wt_txt)
+                if wm:
+                    horse_weight = int(wm.group(1))
+                    weight_diff = int(wm.group(2))
+
+            horses.append(
+                HorseEntry(
+                    horse_no=horse_no,
+                    frame_no=frame_no,
+                    horse_name=name_cell.get_text(" ", strip=True),
+                    sex_age=barei_el.get_text(strip=True) if barei_el else "",
+                    weight_carried=_parse_float(kinryo_el.get_text(strip=True), 55.0) if kinryo_el else 55.0,
+                    jockey=jockey_el.get_text(strip=True) if jockey_el else "",
+                    trainer=trainer_el.get_text(strip=True) if trainer_el else "",
+                    horse_weight=horse_weight,
+                    weight_diff=weight_diff,
+                    win_odds=_parse_float(odds_el.get_text(strip=True)) if odds_el else None,
+                    popularity=_parse_int(pop_el.get_text(strip=True)) if pop_el else None,
+                )
+            )
+
+        # Optional past-runs enrichment (best effort)
+        try:
+            past_map = self._fetch_past_runs(race_id)
+            for h in horses:
+                if h.horse_no in past_map:
+                    h.past_runs = past_map[h.horse_no]
+        except Exception as exc:
+            self.logger.warning("Past runs enrichment skipped for %s: %s", race_id, exc)
+
+        return RaceInfo(
+            race_id=race_id,
+            race_date=race_date,
+            venue=venue,
+            race_no=race_no,
+            race_name=race_name,
+            grade_class=data02_text[:60],
+            surface=surface,
+            distance=distance,
+            direction=direction,
+            post_time=post_time,
+            is_win5=is_win5,
+            win5_leg=win5_leg,
+            track=TrackCondition(
+                surface=surface,
+                condition=condition,
+                weather=weather,
+            ),
+            horses=sorted(horses, key=lambda h: h.horse_no),
+        )
+
+    def _fetch_past_runs(self, race_id: str) -> dict[int, list[PastRun]]:
+        url = f"{self.BASE_URL}/race/shutuba_past.html?race_id={race_id}"
+        html = self.http.get_html(url)
+        soup = BeautifulSoup(html, "lxml")
+        result: dict[int, list[PastRun]] = {}
+        for row in soup.select("tr.HorseList"):
+            hno_el = row.select_one("td.Waku ~ td.Umaban, td[class^='Umaban'], td.Txt_C")
+            if not hno_el:
+                continue
+            hno = _parse_int(hno_el.get_text(strip=True))
+            if hno is None:
+                continue
+            runs: list[PastRun] = []
+            for cell in row.select("td.Past")[:4]:
+                txt = cell.get_text(" ", strip=True)
+                if not txt:
+                    continue
+                pos_el = cell.select_one(".Data01 .Num")
+                finish_pos = _parse_int(pos_el.get_text(strip=True)) if pos_el else None
+                last3f_m = re.search(r"\((\d{2}\.\d)\)", txt)
+                passing_m = re.search(r"(\d{1,2}(?:-\d{1,2})+)", txt)
+                dist_m = re.search(r"(芝|ダ|障)(\d{3,4})", txt)
+                runs.append(
+                    PastRun(
+                        race_name=txt[:40],
+                        surface={"芝": "芝", "ダ": "ダート", "障": "障害"}.get(dist_m.group(1), "") if dist_m else "",
+                        distance=int(dist_m.group(2)) if dist_m else 0,
+                        finish_pos=finish_pos,
+                        last_3f=float(last3f_m.group(1)) if last3f_m else None,
+                        passing_order=passing_m.group(1) if passing_m else "",
+                    )
+                )
+            if runs:
+                result[hno] = runs
+        return result
+
+    def fetch_race_result(self, race_id: str, race_date: str) -> RaceResult | None:
+        """Fetch race finishing order and payout table."""
+        url = f"{self.BASE_URL}/race/result.html?race_id={race_id}"
+        try:
+            html = self.http.get_html(url)
+        except Exception as exc:
+            self.logger.warning("Failed to fetch result for %s: %s", race_id, exc)
+            return None
+
+        soup = BeautifulSoup(html, "lxml")
+        order_rows = soup.select("table#All_Result_Table tbody tr, table.RaceTable01 tbody tr")
+        if not order_rows:
+            return None
+
+        venue_code = race_id[4:6]
+        venue = JRA_VENUE_CODES.get(venue_code, "不明")
+        race_no = int(race_id[10:12])
+        name_el = soup.select_one(".RaceName")
+        race_name = name_el.get_text(" ", strip=True) if name_el else f"{venue}{race_no}R"
+
+        finishing_order: list[dict[str, Any]] = []
+        for tr in order_rows:
+            tds = tr.select("td")
+            if len(tds) < 4:
+                continue
+            rank = _parse_int(tds[0].get_text(strip=True))
+            horse_no = _parse_int(tds[2].get_text(strip=True))
+            if rank is None or horse_no is None:
+                continue
+            finishing_order.append(
+                {
+                    "rank": rank,
+                    "horse_no": horse_no,
+                    "horse_name": tds[3].get_text(" ", strip=True),
+                    "time": tds[7].get_text(strip=True) if len(tds) > 7 else "",
+                    "passing_order": tds[12].get_text(strip=True) if len(tds) > 12 else "",
+                    "last_3f": _parse_float(tds[11].get_text(strip=True)) if len(tds) > 11 else None,
+                    "odds": _parse_float(tds[10].get_text(strip=True)) if len(tds) > 10 else None,
+                    "popularity": _parse_int(tds[9].get_text(strip=True)) if len(tds) > 9 else None,
+                }
+            )
+
+        payouts = self._parse_payout_table(soup)
+        if not finishing_order and not payouts:
+            return None
+
+        return RaceResult(
+            race_id=race_id,
+            race_date=race_date,
+            venue=venue,
+            race_no=race_no,
+            race_name=race_name,
+            finishing_order=finishing_order,
+            payouts=payouts,
+        )
+
+    @staticmethod
+    def _parse_payout_table(soup: BeautifulSoup) -> dict[str, list[dict[str, Any]]]:
+        """Parse netkeiba Payout_Detail_Table rows into normalized payouts dict."""
+        label_map = {
+            "単勝": "単勝",
+            "複勝": "複勝",
+            "馬連": "馬連",
+            "ワイド": "ワイド",
+            "馬単": "馬単",
+            "3連複": "3連複",
+            "三連複": "3連複",
+            "3連単": "3連単",
+            "三連単": "3連単",
+        }
+        payouts: dict[str, list[dict[str, Any]]] = {}
+        for tr in soup.select("table.Payout_Detail_Table tr"):
+            th = tr.select_one("th")
+            if not th:
+                continue
+            raw_type = th.get_text(strip=True)
+            bet_type = label_map.get(raw_type)
+            if not bet_type or bet_type not in ALLOWED_BET_TYPES:
+                continue
+            res_td = tr.select_one("td.Result")
+            pay_td = tr.select_one("td.Payout")
+            if not res_td or not pay_td:
+                continue
+
+            # Multiple payout entries are separated by <br> or <ul>
+            combo_chunks = [c.strip() for c in res_td.get_text("\n", strip=True).split("\n") if c.strip()]
+            pay_chunks = [
+                _parse_int(p)
+                for p in re.findall(r"[\d,]+円", pay_td.get_text(" ", strip=True))
+            ]
+            # Handle span-based single horses lists for 複勝/ワイド
+            entries: list[dict[str, Any]] = []
+            if bet_type in ("単勝", "複勝"):
+                horse_nums = [_parse_int(x) for x in combo_chunks if _parse_int(x) is not None]
+                for h, pay in zip(horse_nums, pay_chunks):
+                    if h is not None and pay is not None:
+                        entries.append({"horses": [h], "payout": pay})
+            else:
+                # Re-group by <ul> or line chunks
+                uls = res_td.select("ul")
+                if uls and len(uls) == len(pay_chunks):
+                    for ul, pay in zip(uls, pay_chunks):
+                        hs = [_parse_int(li.get_text(strip=True)) for li in ul.select("li")]
+                        hs_clean = [h for h in hs if h is not None]
+                        if hs_clean and pay is not None:
+                            entries.append({"horses": hs_clean, "payout": pay})
+                else:
+                    raw_text = res_td.get_text(" ", strip=True)
+                    parts = [p.strip() for p in re.split(r"\s{2,}|\n", raw_text) if p.strip()]
+                    for part, pay in zip(parts, pay_chunks):
+                        hs_clean = [int(x) for x in re.findall(r"\d+", part)]
+                        if hs_clean and pay is not None:
+                            entries.append({"horses": hs_clean, "payout": pay})
+            if entries:
+                payouts.setdefault(bet_type, []).extend(entries)
+        return payouts
+
+    def fetch_win5_result(self, race_date: str) -> Win5Result | None:
+        """Fetch WIN5 result and payout for race_date."""
+        url = f"{self.BASE_URL}/top/win5.html"
+        try:
+            html = self.http.get_html(url)
+        except Exception as exc:
+            self.logger.warning("WIN5 result fetch failed: %s", exc)
+            return None
+
+        soup = BeautifulSoup(html, "lxml")
+        y, m, d = int(race_date[:4]), int(race_date[4:6]), int(race_date[6:8])
+        page_text = soup.get_text(" ", strip=True)
+        if f"{y}年{m}月{d}日" not in page_text and f"{m}月{d}日" not in page_text:
+            return None
+
+        payout_match = re.search(r"払戻金?\s*[:：]?\s*([\d,]+)\s*円", page_text)
+        payout = _parse_int(payout_match.group(1), 0) if payout_match else 0
+        if not payout:
+            return None
+
+        tickets_match = re.search(r"的中票数\s*[:：]?\s*([\d,]+)\s*票", page_text)
+        winning_tickets = _parse_int(tickets_match.group(1)) if tickets_match else None
+
+        winning_horses: list[dict[str, Any]] = []
+        for idx, td in enumerate(soup.select("table.Win5_Table tr.Winner td, .Win5ResultHorse")[:5], start=1):
+            txt = td.get_text(" ", strip=True)
+            num_m = re.search(r"(\d{1,2})", txt)
+            if num_m:
+                winning_horses.append({"leg_no": idx, "horse_no": int(num_m.group(1)), "raw": txt})
+
+        if len(winning_horses) != 5:
+            return None
+        return Win5Result(
+            race_date=race_date,
+            winning_horses=winning_horses,
+            payout=payout,
+            winning_tickets=winning_tickets,
+        )
