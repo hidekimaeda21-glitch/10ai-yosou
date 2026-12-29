@@ -1,339 +1,86 @@
 {
-  "updated_at": "2026-12-29T20:22:11+09:00",
-  "is_sample": true,
-  "total_reflections": 19,
+  "updated_at": "2026-12-30T01:58:34+09:00",
+  "is_sample": false,
+  "total_reflections": 0,
   "agent_weights": {
     "track_weather": {
       "name": "馬場・天候AI",
-      "weight": 1.056,
-      "evaluated": 24,
-      "top1_hits": 4,
-      "top3_hits": 24,
-      "win_stake": 1600,
-      "win_return": 1960,
-      "place_stake": 4800,
-      "place_return": 4780,
-      "roi": 105.3
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "form_time": {
       "name": "過去成績・タイムAI",
-      "weight": 1.291,
-      "evaluated": 24,
-      "top1_hits": 6,
-      "top3_hits": 24,
-      "win_stake": 1600,
-      "win_return": 1300,
-      "place_stake": 4800,
-      "place_return": 6000,
-      "roi": 114.1
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "pedigree": {
       "name": "血統AI",
-      "weight": 0.673,
-      "evaluated": 24,
-      "top1_hits": 2,
-      "top3_hits": 20,
-      "win_stake": 1600,
-      "win_return": 0,
-      "place_stake": 4800,
-      "place_return": 3380,
-      "roi": 52.8
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "pace_flow": {
       "name": "展開・ペースAI",
-      "weight": 1.056,
-      "evaluated": 24,
-      "top1_hits": 4,
-      "top3_hits": 24,
-      "win_stake": 1600,
-      "win_return": 1960,
-      "place_stake": 4800,
-      "place_return": 4780,
-      "roi": 105.3
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "jockey_trainer": {
       "name": "騎手・調教師AI",
-      "weight": 1.085,
-      "evaluated": 24,
-      "top1_hits": 6,
-      "top3_hits": 22,
-      "win_stake": 1600,
-      "win_return": 1740,
-      "place_stake": 4800,
-      "place_return": 3520,
-      "roi": 82.2
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "course_draw": {
       "name": "コース・枠順AI",
-      "weight": 1.056,
-      "evaluated": 24,
-      "top1_hits": 4,
-      "top3_hits": 24,
-      "win_stake": 1600,
-      "win_return": 1960,
-      "place_stake": 4800,
-      "place_return": 4780,
-      "roi": 105.3
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "training_body": {
       "name": "調教・馬体AI",
-      "weight": 0.673,
-      "evaluated": 24,
-      "top1_hits": 2,
-      "top3_hits": 20,
-      "win_stake": 1600,
-      "win_return": 0,
-      "place_stake": 4800,
-      "place_return": 3380,
-      "roi": 52.8
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "odds_ev": {
       "name": "オッズ・期待値AI",
-      "weight": 0.909,
-      "evaluated": 24,
-      "top1_hits": 3,
-      "top3_hits": 24,
-      "win_stake": 1600,
-      "win_return": 1280,
-      "place_stake": 4800,
-      "place_return": 4640,
-      "roi": 92.5
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "race_replay": {
       "name": "レース映像再現AI",
-      "weight": 1.199,
-      "evaluated": 24,
-      "top1_hits": 6,
-      "top3_hits": 24,
-      "win_stake": 1600,
-      "win_return": 1300,
-      "place_stake": 4800,
-      "place_return": 4740,
-      "roi": 94.4
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     }
   },
-  "bet_type_stats": {
-    "単勝": {
-      "count": 13,
-      "hits": 4,
-      "stake": 7800,
-      "return": 7800,
-      "roi": 100.0
-    },
-    "馬連": {
-      "count": 31,
-      "hits": 4,
-      "stake": 11400,
-      "return": 22320,
-      "roi": 195.8
-    },
-    "ワイド": {
-      "count": 25,
-      "hits": 14,
-      "stake": 11300,
-      "return": 43360,
-      "roi": 383.7
-    },
-    "3連複": {
-      "count": 44,
-      "hits": 2,
-      "stake": 6000,
-      "return": 9580,
-      "roi": 159.7
-    }
-  },
+  "bet_type_stats": {},
   "skip_calibration": {
-    "total_skips": 5,
-    "avoided_losses_note": "累計見送り 5鞍。BUY平均自信度 76.3 / SKIP平均自信度 46.0。",
-    "avg_buy_confidence": 76.3,
-    "avg_skip_confidence": 46.0,
-    "skip_count": 5,
-    "skip_conf_sum": 230.0,
-    "buy_count": 12,
-    "buy_conf_sum": 916.0
+    "total_skips": 0,
+    "skip_count": 0,
+    "skip_conf_sum": 0.0,
+    "buy_count": 0,
+    "buy_conf_sum": 0.0,
+    "avoided_losses_note": "",
+    "avg_buy_confidence": 0.0,
+    "avg_skip_confidence": 0.0
   },
-  "venue_patterns": [
-    "[京都/芝] スロー想定日は前半の位置取りと上がり最速候補の取捨を厳格化する。",
-    "[京都/芝] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
-    "[京都/ダート] スロー想定日は前半の位置取りと上がり最速候補の取捨を厳格化する。",
-    "[中山/芝] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
-    "[中山/ダート] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
-    "[京都] スロー想定日は前半の位置取りと上がり最速候補の取捨を厳格化する。",
-    "[京都] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
-    "[京都] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
-    "[中山] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
-    "[中山] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
-    "[中山] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。",
-    "[中山] 良馬場時は好位〜中団からロスなく立ち回れる内〜中枠が優勢。"
-  ],
-  "recent_lessons": [
-    {
-      "race_date": "20270109",
-      "race": "京都12R 4歳上1勝クラス",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "逃げ馬が手薄なメンバー構成では、映像再現AIの前走不利評価より展開ペースAIの先行利を優先する。",
-      "key_factor": "pace_mismatch"
-    },
-    {
-      "race_date": "20270109",
-      "race": "京都11R 淀短距離S (L)",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "京都9R 五条坂特別",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "逃げ馬が手薄なメンバー構成では、映像再現AIの前走不利評価より展開ペースAIの先行利を優先する。",
-      "key_factor": "pace_mismatch"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山12R 4歳上2勝クラス",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山11R フェアリーS (GIII)",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山9R 黒竹賞",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "京都12R 4歳上1勝クラス",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "逃げ馬が手薄なメンバー構成では、映像再現AIの前走不利評価より展開ペースAIの先行利を優先する。",
-      "key_factor": "pace_mismatch"
-    },
-    {
-      "race_date": "20270109",
-      "race": "京都11R 淀短距離S (L)",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "京都9R 五条坂特別",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "逃げ馬が手薄なメンバー構成では、映像再現AIの前走不利評価より展開ペースAIの先行利を優先する。",
-      "key_factor": "pace_mismatch"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山12R 4歳上2勝クラス",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山11R フェアリーS (GIII)",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山9R 黒竹賞",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "京都12R 4歳上1勝クラス",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "逃げ馬が手薄なメンバー構成では、映像再現AIの前走不利評価より展開ペースAIの先行利を優先する。",
-      "key_factor": "pace_mismatch"
-    },
-    {
-      "race_date": "20270109",
-      "race": "京都11R 淀短距離S (L)",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "京都9R 五条坂特別",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山12R 4歳上2勝クラス",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山11R フェアリーS (GIII)",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山10R 迎春ステークス",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    },
-    {
-      "race_date": "20270109",
-      "race": "中山9R 黒竹賞",
-      "decision": "BUY",
-      "is_hit": true,
-      "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
-      "key_factor": "track_and_pace_consensus"
-    }
-  ],
-  "consolidated_lessons": [
-    "専門AI間の本命一致度が低い混戦レースは積極的にSKIPし資金を守る。",
-    "馬場・天候AIと展開・ペースAIの合意が高い条件を優先して軸馬を選定する。",
-    "単一レースの偶発的な高配当に過度に適応せず、回収率120%基準の資金配分を維持する。"
-  ],
-  "last_consolidated_at_reflections": 13,
-  "learned_race_ids": [
-    "202706010109",
-    "202706010110",
-    "202706010111",
-    "202706010112",
-    "202708010109",
-    "202708010110",
-    "202708010111",
-    "202708010112"
-  ]
+  "venue_patterns": [],
+  "recent_lessons": [],
+  "consolidated_lessons": [],
+  "last_consolidated_at_reflections": 0,
+  "learned_race_ids": []
 }
