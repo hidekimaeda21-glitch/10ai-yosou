@@ -78,10 +78,19 @@ def _extract_retry_after(exc: Exception) -> float | None:
     return None
 
 
+class GeminiRateLimitError(RuntimeError):
+    """Raised when Gemini API retries are exhausted due to HTTP 429 / quota exhaustion."""
+
+
 def _is_rate_limit_error(exc: Exception) -> bool:
     msg = str(exc).upper()
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
     return code == 429 or "429" in msg or "RESOURCE_EXHAUSTED" in msg or "RATE LIMIT" in msg
+
+
+def is_rate_limit_error(exc: Exception) -> bool:
+    """Public helper to detect Gemini HTTP 429 / quota exhaustion errors."""
+    return isinstance(exc, GeminiRateLimitError) or _is_rate_limit_error(exc)
 
 
 def _is_transient_error(exc: Exception) -> bool:
@@ -231,6 +240,10 @@ class GeminiClient(BaseGeminiClient):
                     continue
 
                 self.logger.error("Gemini call failed model=%s attempt=%d: %s", target_model, attempt + 1, exc)
+                if _is_rate_limit_error(exc):
+                    raise GeminiRateLimitError(
+                        f"Gemini rate limit exceeded for model={target_model}: {exc}"
+                    ) from exc
                 raise
 
         raise RuntimeError(f"Gemini call exhausted retries for model={target_model}")

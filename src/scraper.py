@@ -357,6 +357,14 @@ class NetkeibaScraper:
                 txt = cell.get_text(" ", strip=True)
                 if not txt:
                     continue
+                data01_el = cell.select_one(".Data01")
+                data01_txt = data01_el.get_text(" ", strip=True) if data01_el else txt
+                date_m = re.search(r"(20\d{2})[./\-](\d{1,2})[./\-](\d{1,2})", data01_txt)
+                run_date = (
+                    f"{date_m.group(1)}{int(date_m.group(2)):02d}{int(date_m.group(3)):02d}"
+                    if date_m
+                    else ""
+                )
                 pos_el = cell.select_one(".Data01 .Num")
                 finish_pos = _parse_int(pos_el.get_text(strip=True)) if pos_el else None
                 last3f_m = re.search(r"\((\d{2}\.\d)\)", txt)
@@ -364,6 +372,7 @@ class NetkeibaScraper:
                 dist_m = re.search(r"(芝|ダ|障)(\d{3,4})", txt)
                 runs.append(
                     PastRun(
+                        date=run_date,
                         race_name=txt[:40],
                         surface={"芝": "芝", "ダ": "ダート", "障": "障害"}.get(dist_m.group(1), "") if dist_m else "",
                         distance=int(dist_m.group(2)) if dist_m else 0,
@@ -531,3 +540,257 @@ class NetkeibaScraper:
             payout=payout,
             winning_tickets=winning_tickets,
         )
+
+    def fetch_kaisai_dates(self, start_date: str, end_date: str) -> list[str]:
+        """Fetch sorted unique JRA kaisai dates (YYYYMMDD) within [start_date, end_date]."""
+        s_ymd = re.sub(r"\D", "", start_date)
+        e_ymd = re.sub(r"\D", "", end_date)
+        if len(s_ymd) != 8 or len(e_ymd) != 8 or s_ymd > e_ymd:
+            raise ValueError(f"Invalid date range: {start_date} ~ {end_date}")
+
+        year, month = int(s_ymd[:4]), int(s_ymd[4:6])
+        end_year, end_month = int(e_ymd[:4]), int(e_ymd[4:6])
+        found: set[str] = set()
+
+        while (year, month) <= (end_year, end_month):
+            url = f"{self.BASE_URL}/top/calendar.html?year={year}&month={month}"
+            try:
+                html = self.http.get_html(url)
+                for m in re.finditer(r"kaisai_date=(\d{8})", html):
+                    d = m.group(1)
+                    if s_ymd <= d <= e_ymd:
+                        found.add(d)
+            except Exception as exc:
+                self.logger.warning("Failed to fetch calendar %04d-%02d: %s", year, month, exc)
+            if month == 12:
+                year += 1
+                month = 1
+            else:
+                month += 1
+
+        dates = sorted(found)
+        self.logger.info("Found %d kaisai dates between %s and %s", len(dates), s_ymd, e_ymd)
+        return dates
+
+    def fetch_db_race_archive(
+        self, race_id: str, race_date: str
+    ) -> tuple[RaceInfo | None, RaceResult | None]:
+        """Fallback fetch from db.netkeiba.com/race/{race_id}/ returning strictly split (RaceInfo, RaceResult)."""
+        url = f"https://db.netkeiba.com/race/{race_id}/"
+        try:
+            html = self.http.get_html(url)
+        except Exception as exc:
+            self.logger.warning("Failed to fetch db archive for %s: %s", race_id, exc)
+            return None, None
+        return self.parse_db_race_archive(html, race_id, race_date)
+
+    @staticmethod
+    def parse_db_race_archive(
+        html: str, race_id: str, race_date: str
+    ) -> tuple[RaceInfo | None, RaceResult | None]:
+        """Parse db.netkeiba.com race HTML into leak-free RaceInfo and full RaceResult."""
+        soup = BeautifulSoup(html, "lxml")
+        table = soup.select_one("table.race_table_01")
+        if not table:
+            return None, None
+
+        venue_code = race_id[4:6]
+        venue = JRA_VENUE_CODES.get(venue_code, "不明")
+        race_no = int(race_id[10:12])
+        name_el = soup.select_one(".racedata h1, .data_intro h1, .RaceName")
+        race_name = name_el.get_text(" ", strip=True) if name_el else f"{venue}{race_no}R"
+
+        meta_el = soup.select_one(".racedata p, .data_intro p")
+        meta_text = meta_el.get_text(" ", strip=True) if meta_el else ""
+        small_el = soup.select_one(".smalltxt")
+        small_text = small_el.get_text(" ", strip=True) if small_el else ""
+
+        surface = "芝"
+        if "ダ" in meta_text:
+            surface = "ダート"
+        elif "障" in meta_text:
+            surface = "障害"
+
+        dist_match = re.search(r"(\d{3,4})\s*m", meta_text)
+        distance = int(dist_match.group(1)) if dist_match else 1600
+
+        direction = "右"
+        if "左" in meta_text:
+            direction = "左"
+        elif "直" in meta_text:
+            direction = "直線"
+
+        time_match = re.search(r"発走\s*[:：]?\s*(\d{1,2}:\d{2})", meta_text)
+        post_time = time_match.group(1) if time_match else ""
+        weather_match = re.search(r"天候\s*[:：]\s*([^\s/]+)", meta_text)
+        weather = weather_match.group(1) if weather_match else "晴"
+        cond_match = re.search(r"(?:芝|ダート|障害|馬場)\s*[:：]\s*(良|稍重|重|不良)", meta_text)
+        condition = cond_match.group(1) if cond_match else "良"
+
+        # Header-driven column mapping for table.race_table_01
+        header_row = table.select_one("tr")
+        headers = [th.get_text(strip=True) for th in header_row.select("th")] if header_row else []
+
+        def col_idx(*names: str) -> int | None:
+            for name in names:
+                for i, h in enumerate(headers):
+                    if name == h or name in h:
+                        return i
+            return None
+
+        idx_rank = col_idx("着順")
+        idx_frame = col_idx("枠番")
+        idx_horse_no = col_idx("馬番")
+        idx_name = col_idx("馬名")
+        idx_sex_age = col_idx("性齢")
+        idx_weight_c = col_idx("斤量")
+        idx_jockey = col_idx("騎手")
+        idx_time = col_idx("タイム")
+        idx_passing = col_idx("通過")
+        idx_last3f = col_idx("上り", "上がり")
+        idx_odds = col_idx("単勝")
+        idx_pop = col_idx("人気")
+        idx_body = col_idx("馬体重")
+        idx_trainer = col_idx("調教師")
+
+        horses: list[HorseEntry] = []
+        finishing_order: list[dict[str, Any]] = []
+
+        for tr in table.select("tr")[1:]:
+            tds = tr.select("td")
+            if not tds or len(tds) < 5:
+                continue
+
+            def cell(i: int | None) -> str:
+                if i is None or i >= len(tds):
+                    return ""
+                return tds[i].get_text(" ", strip=True)
+
+            horse_no = _parse_int(cell(idx_horse_no))
+            horse_name = cell(idx_name)
+            if horse_no is None or not horse_name:
+                continue
+
+            frame_no = _parse_int(cell(idx_frame), 1) or 1
+            wt_txt = cell(idx_body)
+            horse_weight = None
+            weight_diff = None
+            wm = re.search(r"(\d{3})\s*\(([+\-]?\d+)\)", wt_txt)
+            if wm:
+                horse_weight = int(wm.group(1))
+                weight_diff = int(wm.group(2))
+
+            # Pre-race fields ONLY (NO rank, time, margin, passing_order, or last_3f!)
+            win_odds = _parse_float(cell(idx_odds))
+            popularity = _parse_int(cell(idx_pop))
+            horses.append(
+                HorseEntry(
+                    horse_no=horse_no,
+                    frame_no=frame_no,
+                    horse_name=horse_name,
+                    sex_age=cell(idx_sex_age),
+                    weight_carried=_parse_float(cell(idx_weight_c), 55.0) or 55.0,
+                    jockey=cell(idx_jockey),
+                    trainer=cell(idx_trainer),
+                    horse_weight=horse_weight,
+                    weight_diff=weight_diff,
+                    win_odds=win_odds,
+                    popularity=popularity,
+                )
+            )
+
+            rank = _parse_int(cell(idx_rank))
+            if rank is not None:
+                finishing_order.append(
+                    {
+                        "rank": rank,
+                        "horse_no": horse_no,
+                        "horse_name": horse_name,
+                        "time": cell(idx_time),
+                        "passing_order": cell(idx_passing),
+                        "last_3f": _parse_float(cell(idx_last3f)),
+                        "odds": win_odds,
+                        "popularity": popularity,
+                    }
+                )
+
+        if not horses:
+            return None, None
+
+        # CRITICAL: sort by horse_no (NEVER by finishing rank) to prevent row-order leakage!
+        race_info = RaceInfo(
+            race_id=race_id,
+            race_date=race_date,
+            venue=venue,
+            race_no=race_no,
+            race_name=race_name,
+            grade_class=small_text[:60],
+            surface=surface,
+            distance=distance,
+            direction=direction,
+            post_time=post_time,
+            track=TrackCondition(
+                surface=surface,
+                condition=condition,
+                weather=weather,
+            ),
+            horses=sorted(horses, key=lambda h: h.horse_no),
+        )
+
+        # Parse payouts from db.netkeiba.com pay_table_01 tables (handling <br> splits)
+        label_map = {
+            "単勝": "単勝",
+            "複勝": "複勝",
+            "馬連": "馬連",
+            "ワイド": "ワイド",
+            "馬単": "馬単",
+            "3連複": "3連複",
+            "三連複": "3連複",
+            "3連単": "3連単",
+            "三連単": "3連単",
+        }
+        payouts: dict[str, list[dict[str, Any]]] = {}
+        for pay_table in soup.select("table.pay_table_01"):
+            for tr in pay_table.select("tr"):
+                th = tr.select_one("th")
+                tds = tr.select("td")
+                if not th or len(tds) < 2:
+                    continue
+                bet_type = label_map.get(th.get_text(strip=True))
+                if not bet_type or bet_type not in ALLOWED_BET_TYPES:
+                    continue
+                combo_lines = [
+                    x.strip()
+                    for x in tds[0].get_text("\n", strip=True).split("\n")
+                    if x.strip()
+                ]
+                pay_lines = [
+                    _parse_int(x)
+                    for x in tds[1].get_text("\n", strip=True).split("\n")
+                    if x.strip()
+                ]
+                entries: list[dict[str, Any]] = []
+                for combo_str, pay_val in zip(combo_lines, pay_lines):
+                    if pay_val is None:
+                        continue
+                    hs = [int(n) for n in re.findall(r"\d+", combo_str)]
+                    if hs:
+                        entries.append({"horses": hs, "payout": pay_val})
+                if entries:
+                    payouts.setdefault(bet_type, []).extend(entries)
+
+        race_result = (
+            RaceResult(
+                race_id=race_id,
+                race_date=race_date,
+                venue=venue,
+                race_no=race_no,
+                race_name=race_name,
+                finishing_order=sorted(finishing_order, key=lambda r: int(r["rank"])),
+                payouts=payouts,
+            )
+            if (finishing_order or payouts)
+            else None
+        )
+        return race_info, race_result
+
