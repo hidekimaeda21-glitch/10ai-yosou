@@ -29,10 +29,21 @@ from src.models import (
 )
 
 
-def ensure_dirs() -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    HISTORY_DIR.mkdir(parents=True, exist_ok=True)
-    DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+def _resolve_data_dir(data_dir: Path | None) -> Path:
+    return DATA_DIR if data_dir is None else data_dir
+
+
+def _resolve_docs_data_dir(docs_data_dir: Path | None) -> Path:
+    return DOCS_DATA_DIR if docs_data_dir is None else docs_data_dir
+
+
+def ensure_dirs(data_dir: Path | None = None, docs_data_dir: Path | None = None) -> None:
+    d_dir = _resolve_data_dir(data_dir)
+    h_dir = d_dir / "history" if data_dir is not None else HISTORY_DIR
+    doc_dir = _resolve_docs_data_dir(docs_data_dir)
+    d_dir.mkdir(parents=True, exist_ok=True)
+    h_dir.mkdir(parents=True, exist_ok=True)
+    doc_dir.mkdir(parents=True, exist_ok=True)
 
 
 def load_json(path: Path, default: Any = None) -> Any:
@@ -56,7 +67,7 @@ def save_json(path: Path, data: Any) -> None:
         raise
 
 
-def default_learning_memory() -> LearningMemory:
+def default_learning_memory(is_sample: bool = False) -> LearningMemory:
     weights = {
         agent["id"]: {
             "name": agent["name"],
@@ -67,7 +78,7 @@ def default_learning_memory() -> LearningMemory:
         }
         for agent in SPECIALIST_AGENTS
     }
-    return LearningMemory(updated_at=now_jst_iso(), agent_weights=weights)
+    return LearningMemory(updated_at=now_jst_iso(), is_sample=is_sample, agent_weights=weights)
 
 
 def default_performance_stats(is_sample: bool = False) -> PerformanceStats:
@@ -79,8 +90,27 @@ def default_performance_stats(is_sample: bool = False) -> PerformanceStats:
     )
 
 
-def load_learning_memory(data_dir: Path = DATA_DIR) -> LearningMemory:
-    raw = load_json(data_dir / "learning_memory.json")
+def reset_sample_state_for_live(data_dir: Path | None = None) -> None:
+    """Reset sample-flagged state files before writing live production data."""
+    d_dir = _resolve_data_dir(data_dir)
+    mem_raw = load_json(d_dir / "learning_memory.json")
+    if mem_raw and mem_raw.get("is_sample"):
+        save_learning_memory(default_learning_memory(is_sample=False), data_dir=d_dir)
+
+    perf_raw = load_json(d_dir / "performance.json")
+    if perf_raw and perf_raw.get("is_sample"):
+        save_performance_stats(default_performance_stats(is_sample=False), data_dir=d_dir)
+
+    for fname in ("results_latest.json", "win5_latest.json"):
+        path = d_dir / fname
+        raw = load_json(path)
+        if raw and raw.get("is_sample") and path.exists():
+            path.unlink()
+
+
+def load_learning_memory(data_dir: Path | None = None) -> LearningMemory:
+    d_dir = _resolve_data_dir(data_dir)
+    raw = load_json(d_dir / "learning_memory.json")
     if not raw:
         return default_learning_memory()
     memory = LearningMemory.model_validate(raw)
@@ -98,21 +128,30 @@ def load_learning_memory(data_dir: Path = DATA_DIR) -> LearningMemory:
     return memory
 
 
-def save_learning_memory(memory: LearningMemory, data_dir: Path = DATA_DIR) -> None:
+def save_learning_memory(
+    memory: LearningMemory,
+    data_dir: Path | None = None,
+    is_sample: bool | None = None,
+) -> None:
+    d_dir = _resolve_data_dir(data_dir)
+    if is_sample is not None:
+        memory.is_sample = is_sample
     memory.updated_at = now_jst_iso()
-    save_json(data_dir / "learning_memory.json", memory.model_dump())
+    save_json(d_dir / "learning_memory.json", memory.model_dump())
 
 
-def load_performance_stats(data_dir: Path = DATA_DIR) -> PerformanceStats:
-    raw = load_json(data_dir / "performance.json")
+def load_performance_stats(data_dir: Path | None = None) -> PerformanceStats:
+    d_dir = _resolve_data_dir(data_dir)
+    raw = load_json(d_dir / "performance.json")
     if not raw:
         return default_performance_stats()
     return PerformanceStats.model_validate(raw)
 
 
-def save_performance_stats(stats: PerformanceStats, data_dir: Path = DATA_DIR) -> None:
+def save_performance_stats(stats: PerformanceStats, data_dir: Path | None = None) -> None:
+    d_dir = _resolve_data_dir(data_dir)
     stats.updated_at = now_jst_iso()
-    save_json(data_dir / "performance.json", stats.model_dump())
+    save_json(d_dir / "performance.json", stats.model_dump())
 
 
 def save_predictions(
@@ -120,8 +159,9 @@ def save_predictions(
     phase: str,
     predictions: list[RacePrediction],
     is_sample: bool = False,
-    data_dir: Path = DATA_DIR,
+    data_dir: Path | None = None,
 ) -> None:
+    d_dir = _resolve_data_dir(data_dir)
     payload = {
         "race_date": race_date,
         "phase": phase,
@@ -129,14 +169,18 @@ def save_predictions(
         "updated_at": now_jst_iso(),
         "races": [p.model_dump() for p in predictions],
     }
-    save_json(data_dir / "predictions_latest.json", payload)
-    save_json(data_dir / "history" / f"{race_date}_predictions.json", payload)
+    save_json(d_dir / "predictions_latest.json", payload)
+    save_json(d_dir / "history" / f"{race_date}_predictions.json", payload)
 
 
-def load_predictions_for_date(race_date: str, data_dir: Path = DATA_DIR) -> tuple[list[RacePrediction], str, bool]:
-    raw = load_json(data_dir / "history" / f"{race_date}_predictions.json")
+def load_predictions_for_date(
+    race_date: str,
+    data_dir: Path | None = None,
+) -> tuple[list[RacePrediction], str, bool]:
+    d_dir = _resolve_data_dir(data_dir)
+    raw = load_json(d_dir / "history" / f"{race_date}_predictions.json")
     if not raw:
-        latest = load_json(data_dir / "predictions_latest.json")
+        latest = load_json(d_dir / "predictions_latest.json")
         if latest and latest.get("race_date") == race_date:
             raw = latest
     if not raw:
@@ -148,18 +192,20 @@ def load_predictions_for_date(race_date: str, data_dir: Path = DATA_DIR) -> tupl
 def save_win5_prediction(
     win5: Win5Prediction,
     is_sample: bool = False,
-    data_dir: Path = DATA_DIR,
+    data_dir: Path | None = None,
 ) -> None:
+    d_dir = _resolve_data_dir(data_dir)
     payload = win5.model_dump()
     payload["is_sample"] = is_sample
-    save_json(data_dir / "win5_latest.json", payload)
-    save_json(data_dir / "history" / f"{win5.race_date}_win5.json", payload)
+    save_json(d_dir / "win5_latest.json", payload)
+    save_json(d_dir / "history" / f"{win5.race_date}_win5.json", payload)
 
 
-def load_win5_for_date(race_date: str, data_dir: Path = DATA_DIR) -> Win5Prediction | None:
-    raw = load_json(data_dir / "history" / f"{race_date}_win5.json")
+def load_win5_for_date(race_date: str, data_dir: Path | None = None) -> Win5Prediction | None:
+    d_dir = _resolve_data_dir(data_dir)
+    raw = load_json(d_dir / "history" / f"{race_date}_win5.json")
     if not raw:
-        latest = load_json(data_dir / "win5_latest.json")
+        latest = load_json(d_dir / "win5_latest.json")
         if latest and latest.get("race_date") == race_date:
             raw = latest
     if not raw:
@@ -174,8 +220,9 @@ def save_results_and_settlements(
     win5_result: Win5Result | None,
     win5_settlement: dict[str, Any] | None,
     is_sample: bool = False,
-    data_dir: Path = DATA_DIR,
+    data_dir: Path | None = None,
 ) -> None:
+    d_dir = _resolve_data_dir(data_dir)
     payload = {
         "race_date": race_date,
         "is_sample": is_sample,
@@ -185,12 +232,13 @@ def save_results_and_settlements(
         "win5_result": win5_result.model_dump() if win5_result else None,
         "win5_settlement": win5_settlement,
     }
-    save_json(data_dir / "results_latest.json", payload)
-    save_json(data_dir / "history" / f"{race_date}_results.json", payload)
+    save_json(d_dir / "results_latest.json", payload)
+    save_json(d_dir / "history" / f"{race_date}_results.json", payload)
 
 
-def list_history_dates(data_dir: Path = DATA_DIR) -> list[str]:
-    hist = data_dir / "history"
+def list_history_dates(data_dir: Path | None = None) -> list[str]:
+    d_dir = _resolve_data_dir(data_dir)
+    hist = d_dir / "history"
     if not hist.exists():
         return []
     dates = set()
@@ -201,28 +249,37 @@ def list_history_dates(data_dir: Path = DATA_DIR) -> list[str]:
     return sorted(dates, reverse=True)
 
 
-def publish_docs_data(data_dir: Path = DATA_DIR, docs_data_dir: Path = DOCS_DATA_DIR) -> Path:
+def publish_docs_data(
+    data_dir: Path | None = None,
+    docs_data_dir: Path | None = None,
+) -> Path:
     """Publish consolidated snapshots into docs/data/ for GitHub Pages."""
-    docs_data_dir.mkdir(parents=True, exist_ok=True)
-    predictions = load_json(data_dir / "predictions_latest.json", default={"race_date": "", "phase": "eve", "is_sample": False, "races": []})
-    win5 = load_json(data_dir / "win5_latest.json", default=None)
-    results = load_json(data_dir / "results_latest.json", default=None)
-    performance = load_performance_stats(data_dir).model_dump()
-    learning_memory = load_learning_memory(data_dir).model_dump()
-    dates = list_history_dates(data_dir)
+    d_dir = _resolve_data_dir(data_dir)
+    doc_dir = _resolve_docs_data_dir(docs_data_dir)
+    doc_dir.mkdir(parents=True, exist_ok=True)
+    predictions = load_json(
+        d_dir / "predictions_latest.json",
+        default={"race_date": "", "phase": "eve", "is_sample": False, "races": []},
+    )
+    win5 = load_json(d_dir / "win5_latest.json", default=None)
+    results = load_json(d_dir / "results_latest.json", default=None)
+    performance = load_performance_stats(d_dir).model_dump()
+    learning_memory = load_learning_memory(d_dir).model_dump()
+    dates = list_history_dates(d_dir)
 
-    save_json(docs_data_dir / "predictions.json", predictions)
-    save_json(docs_data_dir / "win5.json", win5)
-    save_json(docs_data_dir / "results.json", results)
-    save_json(docs_data_dir / "performance.json", performance)
-    save_json(docs_data_dir / "learning_memory.json", learning_memory)
-    save_json(docs_data_dir / "dates.json", {"dates": dates})
+    save_json(doc_dir / "predictions.json", predictions)
+    save_json(doc_dir / "win5.json", win5)
+    save_json(doc_dir / "results.json", results)
+    save_json(doc_dir / "performance.json", performance)
+    save_json(doc_dir / "learning_memory.json", learning_memory)
+    save_json(doc_dir / "dates.json", {"dates": dates})
 
     dashboard = {
         "generated_at": now_jst_iso(),
         "is_sample": bool(
             predictions.get("is_sample")
             or performance.get("is_sample")
+            or learning_memory.get("is_sample")
             or (results and results.get("is_sample"))
         ),
         "target_hit_rate": TARGET_HIT_RATE,
@@ -239,6 +296,6 @@ def publish_docs_data(data_dir: Path = DATA_DIR, docs_data_dir: Path = DOCS_DATA
         "performance": performance,
         "learning_memory": learning_memory,
     }
-    out_path = docs_data_dir / "dashboard.json"
+    out_path = doc_dir / "dashboard.json"
     save_json(out_path, dashboard)
     return out_path

@@ -27,6 +27,14 @@ TARGET_RACE_NUMBERS: tuple[int, ...] = (9, 10, 11, 12)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 GEMINI_CHAIR_MODEL = os.getenv("GEMINI_CHAIR_MODEL", "gemini-3.8-flash").strip()
+GEMINI_FALLBACK_MODELS: tuple[str, ...] = tuple(
+    m.strip()
+    for m in os.getenv(
+        "GEMINI_FALLBACK_MODELS",
+        "gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.8-flash",
+    ).split(",")
+    if m.strip()
+)
 GEMINI_MIN_INTERVAL_SEC = float(os.getenv("GEMINI_MIN_INTERVAL_SEC", "4.5"))
 GEMINI_MAX_RETRIES = int(os.getenv("GEMINI_MAX_RETRIES", "5"))
 GEMINI_BACKOFF_BASE_SEC = float(os.getenv("GEMINI_BACKOFF_BASE_SEC", "8.0"))

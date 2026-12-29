@@ -2,8 +2,8 @@ name: "10AI予想: 結果取得＆自己進化学習 (18:30 JST)"
 
 on:
   schedule:
-    # 土曜・日曜 18:30 JST = 土曜・日曜 09:30 UTC
-    - cron: "30 9 * * 6,0"
+    # 毎日 18:30 JST = 09:30 UTC（祝日・3日間開催・代替開催にも対応。非開催日はAPI消費0で即終了）
+    - cron: "30 9 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -45,6 +45,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_CHAIR_MODEL: ${{ vars.GEMINI_CHAIR_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS || 'gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.8-flash' }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.date }}" ]; then
@@ -65,4 +66,9 @@ jobs:
             exit 0
           fi
           git commit -m "chore: settle results and evolve learning memory [skip ci]"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && exit 0
+            echo "Push failed (attempt $i/3), retrying after rebase..."
+            sleep 5
+          done
+          exit 1

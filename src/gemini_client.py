@@ -14,6 +14,7 @@ from typing import Any, Callable
 from src.config import (
     GEMINI_API_KEY,
     GEMINI_BACKOFF_BASE_SEC,
+    GEMINI_FALLBACK_MODELS,
     GEMINI_MAX_RETRIES,
     GEMINI_MIN_INTERVAL_SEC,
     GEMINI_MODEL,
@@ -93,6 +94,22 @@ def is_rate_limit_error(exc: Exception) -> bool:
     return isinstance(exc, GeminiRateLimitError) or _is_rate_limit_error(exc)
 
 
+def _is_daily_quota_error(exc: Exception) -> bool:
+    """Detect daily quota (RPD) exhaustion where sleeping a few seconds will not help."""
+    msg = str(exc).upper()
+    return any(
+        k in msg
+        for k in (
+            "PERDAY",
+            "PER_DAY",
+            "DAILY",
+            "RPD",
+            "GENERATE_REQUESTS_PER_MODEL_PER_DAY",
+            "QUOTA EXCEEDED FOR QUOTA METRIC",
+        )
+    )
+
+
 def _is_transient_error(exc: Exception) -> bool:
     msg = str(exc).upper()
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
@@ -131,12 +148,18 @@ class GeminiClient(BaseGeminiClient):
         min_interval_sec: float = GEMINI_MIN_INTERVAL_SEC,
         max_retries: int = GEMINI_MAX_RETRIES,
         backoff_base_sec: float = GEMINI_BACKOFF_BASE_SEC,
+        fallback_models: tuple[str, ...] | list[str] | None = None,
+        fallback_switch_after: int = 2,
         clock_fn: Callable[[], float] = time.monotonic,
         sleep_fn: Callable[[float], None] = time.sleep,
         raw_caller: Callable[[str, str, str, int], str] | None = None,
     ) -> None:
         self.api_key = (api_key if api_key is not None else GEMINI_API_KEY).strip()
         self.default_model = default_model
+        self.fallback_models: tuple[str, ...] = tuple(
+            m.strip() for m in (fallback_models if fallback_models is not None else GEMINI_FALLBACK_MODELS) if m.strip()
+        )
+        self.fallback_switch_after = max(1, int(fallback_switch_after))
         self.min_interval_sec = max(0.0, float(min_interval_sec))
         self.max_retries = max(1, int(max_retries))
         self.backoff_base_sec = max(0.1, float(backoff_base_sec))
@@ -144,8 +167,17 @@ class GeminiClient(BaseGeminiClient):
         self._sleep = sleep_fn
         self._raw_caller = raw_caller
         self._last_call_at: float | None = None
+        self.last_used_model: str = ""
         self._client: Any = None
         self.logger = _setup_logger("10ai.gemini", "gemini.log")
+
+    def _build_candidate_models(self, requested_model: str) -> list[str]:
+        candidates: list[str] = []
+        for m in (requested_model, self.default_model, *self.fallback_models):
+            name = (m or "").strip()
+            if name and name not in candidates:
+                candidates.append(name)
+        return candidates
 
     def _ensure_sdk_client(self) -> Any:
         if self._client is None:
@@ -192,60 +224,154 @@ class GeminiClient(BaseGeminiClient):
         model: str | None = None,
         max_output_tokens: int = 1200,
     ) -> dict[str, Any]:
-        target_model = (model or self.default_model).strip()
-        fallback_used = False
+        requested_model = (model or self.default_model).strip()
+        candidates = self._build_candidate_models(requested_model)
+        candidate_idx = 0
+        target_model = candidates[candidate_idx]
+        model_failures = 0
         json_retry_used = False
+        attempt = 0
+        max_total_attempts = max(self.max_retries, len(candidates) * 2)
+        last_exc: Exception | None = None
 
-        for attempt in range(self.max_retries):
+        while attempt < max_total_attempts:
             self._wait_rate_limit_slot()
             t0 = self._clock()
             try:
                 text = self._invoke_model(target_model, system_prompt, user_prompt, max_output_tokens)
                 elapsed = self._clock() - t0
-                self.logger.info("Gemini call ok model=%s attempt=%d elapsed=%.2fs", target_model, attempt + 1, elapsed)
+                self.last_used_model = target_model
+                self.logger.info(
+                    "Gemini call ok model=%s attempt=%d elapsed=%.2fs",
+                    target_model,
+                    attempt + 1,
+                    elapsed,
+                )
                 return extract_json_object(text)
             except (json.JSONDecodeError, ValueError) as exc:
-                self.logger.warning("Malformed JSON from model=%s attempt=%d: %s", target_model, attempt + 1, exc)
-                if not json_retry_used and attempt + 1 < self.max_retries:
+                last_exc = exc
+                self.logger.warning(
+                    "Malformed JSON from model=%s attempt=%d: %s",
+                    target_model,
+                    attempt + 1,
+                    exc,
+                )
+                if not json_retry_used and attempt + 1 < max_total_attempts:
                     json_retry_used = True
                     user_prompt = user_prompt + "\n\n【重要】必ず有効なJSONオブジェクトのみを出力してください。"
+                    attempt += 1
                     continue
                 raise
             except Exception as exc:
-                if _is_model_unavailable_error(exc) and not fallback_used and target_model != self.default_model:
+                last_exc = exc
+                has_next_model = candidate_idx + 1 < len(candidates)
+
+                # 404 / model unavailable -> immediate fallback with 0 sleep
+                if _is_model_unavailable_error(exc) and has_next_model:
+                    next_model = candidates[candidate_idx + 1]
                     self.logger.warning(
-                        "Model %s unavailable (%s); falling back to %s",
+                        "Model %s unavailable (%s); falling back immediately to %s",
                         target_model,
                         exc,
-                        self.default_model,
+                        next_model,
                     )
-                    target_model = self.default_model
-                    fallback_used = True
+                    candidate_idx += 1
+                    target_model = next_model
+                    model_failures = 0
+                    attempt += 1
                     continue
 
+                # Daily quota (RPD) exhaustion -> immediate fallback with 0 sleep, or fast fail
+                if _is_rate_limit_error(exc) and _is_daily_quota_error(exc):
+                    if has_next_model:
+                        next_model = candidates[candidate_idx + 1]
+                        self.logger.warning(
+                            "Daily quota exhausted on model=%s (%s); switching immediately to %s",
+                            target_model,
+                            exc,
+                            next_model,
+                        )
+                        candidate_idx += 1
+                        target_model = next_model
+                        model_failures = 0
+                        attempt += 1
+                        continue
+                    self.logger.error(
+                        "Daily quota exhausted on all candidate models (last=%s): %s",
+                        target_model,
+                        exc,
+                    )
+                    raise GeminiRateLimitError(
+                        f"Gemini daily rate limit exceeded across all models ({', '.join(candidates)}): {exc}"
+                    ) from exc
+
+                # 503/transient or RPM 429 -> backoff retry, switching model after fallback_switch_after failures
                 if (_is_rate_limit_error(exc) or _is_transient_error(exc)) and attempt + 1 < self.max_retries:
+                    model_failures += 1
                     retry_after = _extract_retry_after(exc)
                     exp_delay = self.backoff_base_sec * (2**attempt)
                     jitter = random.uniform(0.0, 1.5) if self._sleep is time.sleep else 0.0
                     delay = retry_after if retry_after is not None else exp_delay + jitter
-                    self.logger.warning(
-                        "Retrying model=%s attempt=%d/%d after %.2fs due to: %s",
-                        target_model,
-                        attempt + 1,
-                        self.max_retries,
-                        delay,
-                        exc,
-                    )
+
+                    if model_failures >= self.fallback_switch_after and has_next_model:
+                        next_model = candidates[candidate_idx + 1]
+                        self.logger.warning(
+                            "Model %s hit %d consecutive errors (%s); switching to fallback %s after %.2fs",
+                            target_model,
+                            model_failures,
+                            exc,
+                            next_model,
+                            delay,
+                        )
+                        candidate_idx += 1
+                        target_model = next_model
+                        model_failures = 0
+                    else:
+                        self.logger.warning(
+                            "Retrying model=%s attempt=%d/%d after %.2fs due to: %s",
+                            target_model,
+                            attempt + 1,
+                            self.max_retries,
+                            delay,
+                            exc,
+                        )
                     self._sleep(delay)
+                    attempt += 1
                     continue
 
-                self.logger.error("Gemini call failed model=%s attempt=%d: %s", target_model, attempt + 1, exc)
+                # If retries reached max_retries but another model still exists for transient/429 errors, try it
+                if (_is_rate_limit_error(exc) or _is_transient_error(exc)) and has_next_model:
+                    model_failures += 1
+                    if model_failures >= self.fallback_switch_after:
+                        next_model = candidates[candidate_idx + 1]
+                        self.logger.warning(
+                            "Switching from exhausted model=%s to fallback %s: %s",
+                            target_model,
+                            next_model,
+                            exc,
+                        )
+                        candidate_idx += 1
+                        target_model = next_model
+                        model_failures = 0
+                        attempt += 1
+                        continue
+
+                self.logger.error(
+                    "Gemini call failed model=%s attempt=%d: %s",
+                    target_model,
+                    attempt + 1,
+                    exc,
+                )
                 if _is_rate_limit_error(exc):
                     raise GeminiRateLimitError(
                         f"Gemini rate limit exceeded for model={target_model}: {exc}"
                     ) from exc
                 raise
 
+        if last_exc is not None and _is_rate_limit_error(last_exc):
+            raise GeminiRateLimitError(
+                f"Gemini rate limit exceeded for model={target_model}: {last_exc}"
+            ) from last_exc
         raise RuntimeError(f"Gemini call exhausted retries for model={target_model}")
 
 

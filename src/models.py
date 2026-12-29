@@ -182,6 +182,7 @@ class RaceSettlement(BaseModel):
 
 class LearningMemory(BaseModel):
     updated_at: str = ""
+    is_sample: bool = False
     total_reflections: int = 0
     agent_weights: dict[str, dict[str, Any]] = Field(default_factory=dict)
     bet_type_stats: dict[str, dict[str, Any]] = Field(default_factory=dict)

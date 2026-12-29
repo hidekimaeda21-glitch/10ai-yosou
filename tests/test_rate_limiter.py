@@ -161,3 +161,83 @@ def test_scraper_sleeps_at_least_3_seconds_between_requests() -> None:
     assert "b" in http.get_html("https://example.com/2")
     assert len(clock.sleeps) == 1
     assert clock.sleeps[0] == pytest.approx(3.2)
+
+
+def test_gemini_fallback_on_503_unavailable() -> None:
+    clock = FakeClock()
+    called_models: list[str] = []
+
+    def caller(model: str, sys_p: str, usr_p: str, tok: int) -> str:
+        called_models.append(model)
+        if model == "gemini-3.8-flash":
+            raise RuntimeError("503 UNAVAILABLE: service overloaded")
+        return '{"ok": true, "via": "fallback"}'
+
+    client = GeminiClient(
+        api_key="dummy",
+        default_model="gemini-3.5-flash-lite",
+        fallback_models=("gemini-3.5-flash-lite", "gemini-3.6-flash"),
+        fallback_switch_after=2,
+        min_interval_sec=0.0,
+        backoff_base_sec=3.0,
+        max_retries=5,
+        clock_fn=clock.now,
+        sleep_fn=clock.sleep,
+        raw_caller=caller,
+    )
+    out = client.generate_json("sys", "usr", model="gemini-3.8-flash")
+    assert out == {"ok": True, "via": "fallback"}
+    assert called_models == ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
+    assert client.last_used_model == "gemini-3.5-flash-lite"
+
+
+def test_gemini_immediate_fallback_on_daily_rpd_429() -> None:
+    clock = FakeClock()
+    called_models: list[str] = []
+
+    def caller(model: str, sys_p: str, usr_p: str, tok: int) -> str:
+        called_models.append(model)
+        if model == "gemini-3.8-flash":
+            raise RuntimeError("429 RESOURCE_EXHAUSTED: GenerateRequestsPerModelPerDay quota exceeded")
+        return '{"ok": true, "via": "lite"}'
+
+    client = GeminiClient(
+        api_key="dummy",
+        default_model="gemini-3.5-flash-lite",
+        fallback_models=("gemini-3.5-flash-lite", "gemini-3.6-flash"),
+        min_interval_sec=0.0,
+        backoff_base_sec=8.0,
+        clock_fn=clock.now,
+        sleep_fn=clock.sleep,
+        raw_caller=caller,
+    )
+    out = client.generate_json("sys", "usr", model="gemini-3.8-flash")
+    assert out == {"ok": True, "via": "lite"}
+    assert called_models == ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+    assert clock.sleeps == []
+
+
+def test_gemini_raises_rate_limit_error_when_all_models_exhausted_daily() -> None:
+    from src.gemini_client import GeminiRateLimitError
+
+    clock = FakeClock()
+    called_models: list[str] = []
+
+    def caller(model: str, sys_p: str, usr_p: str, tok: int) -> str:
+        called_models.append(model)
+        raise RuntimeError("429 RESOURCE_EXHAUSTED: PerDay limit exceeded")
+
+    client = GeminiClient(
+        api_key="dummy",
+        default_model="gemini-3.5-flash-lite",
+        fallback_models=("gemini-3.5-flash-lite", "gemini-3.6-flash"),
+        min_interval_sec=0.0,
+        backoff_base_sec=8.0,
+        clock_fn=clock.now,
+        sleep_fn=clock.sleep,
+        raw_caller=caller,
+    )
+    with pytest.raises(GeminiRateLimitError, match="daily rate limit"):
+        client.generate_json("sys", "usr", model="gemini-3.8-flash")
+    assert called_models == ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"]
+    assert clock.sleeps == []
