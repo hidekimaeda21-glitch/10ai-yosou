@@ -29,6 +29,9 @@ from src.models import (
     SpecialistReport,
 )
 
+# Confidence threshold below which races are strictly forced to SKIP
+MIN_BUY_CONFIDENCE = 70
+
 
 def _compact_horse_for_agent(h: HorseEntry, agent_id: str) -> dict[str, Any]:
     """Select concise fields relevant to each specialist to minimize free-tier TPM."""
@@ -133,6 +136,7 @@ def _specialist_system_prompt(agent: dict[str, Any]) -> str:
         '  "risk_flags": ["懸念点1", "懸念点2"],\n'
         '  "confidence": 0〜100整数\n'
         "}\n"
+        "※confidenceは漠然と70前後に固定せず、根拠の強さ・データ充実度・上位勢の差に応じて35〜90の範囲でメリハリをつけて採点してください（混戦・データ不足は40〜55、明確な抜け馬がいる場合は75〜90）。\n"
         "※存在しない馬番は絶対に出力しないでください。"
     )
 
@@ -144,11 +148,35 @@ def _chair_system_prompt() -> str:
         "あなたは9体の専門AIの議論を統合する「議長AI」です。\n"
         f"絶対目標KPI: **的中率{TARGET_HIT_RATE:.0f}%以上・回収率{TARGET_ROI:.0f}%以上**。\n"
         "人間側からの固定買い目ルールはありません。レース構造・9体の意見の一致/対立・"
-        "過去の学習メモリ（専門AIの信頼度重み・券種別成績・最新教訓）を踏まえて、\n"
-        "1. 自信があるレースのみ `BUY`、期待値や確度が不足するレースは迷わず `SKIP` と自律判断してください。\n"
-        f"2. `BUY` の場合、最適な券種（{allowed} から自律選択）・買い目・資金配分（100円単位・推奨合計1,000〜5,000円程度）を決定してください。\n"
-        "3. `SKIP` の場合、`recommended_bets` は空配列 `[]`、`total_stake` は `0` にしてください。\n"
-        "4. 根拠の要約（`summary`）は3〜5行の簡潔で読みやすい日本語にしてください。\n"
+        "`consensus_metrics` の客観数値・過去の学習メモリ（専門AIの信頼度重み・券種別成績・最新教訓）を踏まえて、厳格に判断してください。\n\n"
+        "【1. SKIP（見送り）基準の厳格化】\n"
+        f"- 目標KPI達成のため、**全体の40〜60%程度は積極的に `SKIP`（見送り）する**前提で勝負レースを厳選してください。全レース買うような甘い判定は厳禁です。\n"
+        "- 次のいずれかに該当する場合は原則 `SKIP` と判定してください:\n"
+        "  ・専門AI間で1位評価（◎候補）が大きく割れている（`max_top1_agreement <= 2` または `distinct_top1_horses >= 5`）\n"
+        "  ・ハンデ戦・多頭数混戦・馬場/展開の不確定要素が大きく波乱度が高い\n"
+        "  ・1番人気が過剰人気で、期待値（回収率120%超の見込み）が不足している\n"
+        f"  ・下記の算出ルールで confidence が **{MIN_BUY_CONFIDENCE}点未満**\n\n"
+        "【2. 自信度（confidence）の明確な算出ルール（40〜90%でメリハリをつけること）】\n"
+        "- なんとなく70%台にするのは厳禁です。必ず以下の加減点で計算してください:\n"
+        "  ・基本点: **50点**\n"
+        "  ・加点（一致度）: 9体中の1位票一致数（`max_top1_agreement`）が 6体以上 `+20` / 4〜5体 `+12` / 3体 `+5`\n"
+        "  ・加点（圏内支持）: ◎候補が7体以上の上位3頭評価（`top3_vote_counts`）に入っていれば `+8`、○候補が5体以上なら `+5`\n"
+        "  ・加点（明確な優位）: 展開・馬場・期待値のすべてで強い裏付けがあれば `+7`\n"
+        "  ・減点（分裂・不安）: 1位票が2体以下なら `-8`、専門領域間の重大な対立 `-8〜-15`、ハンデ戦・混戦・展開/馬場の不確定要素 `-5〜-15`、過剰人気・妙味薄 `-5〜-10`\n"
+        "- 合計を `40〜90` の目安で整数出力してください:\n"
+        f"  ・40〜69点: **例外なく `SKIP`**（見送り）\n"
+        "  ・70〜79点: 標準 `BUY`（厳選勝負）\n"
+        "  ・80〜90点: 強気 `BUY`（高確信度）\n\n"
+        "【3. 買い目戦略の最適化（相手抜け防止）】\n"
+        f"- 券種は {allowed} から自律選択しますが、**軸馬（◎）が馬券圏内（1〜3着）に来たのに相手抜けで取りこぼすのを防ぐ**組み立てを優先してください。\n"
+        "- 馬連や馬単の狭い2〜3点だけに頼らず、以下を優先して検討してください:\n"
+        "  ・**ワイド軸流し（相手3〜4点）**（◎から上位評価＋映像再現AI/オッズ期待値AIが推す中穴までカバー）\n"
+        "  ・**単勝または複勝＋馬連流し（相手4〜5点）**（◎が勝っても2〜3着でも確実に回収を狙える構成）\n"
+        "- 高難度券種（馬単 / 3連複 / 3連単）は、上記の基礎買い目に上乗せする形か、confidence 80以上の高確信度レースに限定してください。\n"
+        "- 推奨合計金額は100円単位で `1,500〜4,000円` 程度を目安に資金配分してください。\n\n"
+        "【4. 出力ルール】\n"
+        "- `SKIP` の場合、`recommended_bets` は空配列 `[]`、`total_stake` は `0` にしてください。\n"
+        "- 根拠の要約（`summary`）は3〜5行の簡潔で読みやすい日本語にしてください（confidenceの加減点根拠とBUY/SKIP理由を明記）。\n"
         "出力は必ず以下のJSON形式のみとしてください。\n"
         "{\n"
         '  "decision": "BUY" または "SKIP",\n'
@@ -177,13 +205,49 @@ def _format_combination(bet_type: str, horses: list[int]) -> str:
     return "-".join(str(h) for h in sorted(horses))
 
 
-def sanitize_chair_decision(raw: dict[str, Any], race: RaceInfo) -> ChairDecision:
+def _compute_consensus_metrics(specialist_reports: list[SpecialistReport]) -> dict[str, Any]:
+    """Compute objective agreement stats from the 9 specialist AI reports."""
+    top1_counts: dict[int, int] = {}
+    top3_counts: dict[int, int] = {}
+    confs: list[int] = []
+
+    for rep in specialist_reports:
+        confs.append(rep.confidence)
+        if rep.top_picks:
+            first_no = rep.top_picks[0].horse_no
+            top1_counts[first_no] = top1_counts.get(first_no, 0) + 1
+            for pick in rep.top_picks[:3]:
+                top3_counts[pick.horse_no] = top3_counts.get(pick.horse_no, 0) + 1
+
+    sorted_top1 = dict(sorted(top1_counts.items(), key=lambda kv: (-kv[1], kv[0])))
+    sorted_top3 = dict(sorted(top3_counts.items(), key=lambda kv: (-kv[1], kv[0])))
+    max_top1 = max(top1_counts.values()) if top1_counts else 0
+    avg_conf = round(sum(confs) / len(confs), 1) if confs else 0.0
+
+    return {
+        "top1_vote_counts": {str(k): v for k, v in sorted_top1.items()},
+        "top3_vote_counts": {str(k): v for k, v in sorted_top3.items()},
+        "max_top1_agreement": max_top1,
+        "distinct_top1_horses": len(top1_counts),
+        "avg_specialist_confidence": avg_conf,
+    }
+
+
+def sanitize_chair_decision(
+    raw: dict[str, Any],
+    race: RaceInfo,
+    min_buy_confidence: int = MIN_BUY_CONFIDENCE,
+) -> ChairDecision:
     """Validate and sanitize Chair AI output against actual race entries and bet rules."""
     valid_map = {h.horse_no: h.horse_name for h in race.horses}
 
     decision_raw = str(raw.get("decision", "SKIP")).upper().strip()
     decision: str = "BUY" if decision_raw == "BUY" else "SKIP"
     confidence = max(0, min(100, int(raw.get("confidence", 50) or 50)))
+
+    # Enforce strict rule: confidence below threshold must be SKIP
+    if decision == "BUY" and confidence < min_buy_confidence:
+        decision = "SKIP"
 
     # Normalize marks (◎ ○ ▲ △ ☆)
     marks: dict[str, dict[str, Any]] = {}
@@ -323,8 +387,9 @@ def run_race_meeting(
             )
         )
 
-    # Step 10: Chair AI synthesis with injected learning memory
+    # Step 10: Chair AI synthesis with injected learning memory and objective consensus metrics
     memory_text = format_learning_memory_for_prompt(learning_memory)
+    consensus_metrics = _compute_consensus_metrics(specialist_reports)
     chair_payload = {
         "race": {
             "race_id": race.race_id,
@@ -335,6 +400,7 @@ def run_race_meeting(
             "track": race.track.model_dump(),
             "is_win5": race.is_win5,
         },
+        "consensus_metrics": consensus_metrics,
         "horses": [
             {
                 "horse_no": h.horse_no,
@@ -360,8 +426,9 @@ def run_race_meeting(
         ],
     }
     chair_user_prompt = (
-        "以下は9体の専門AI会議レポートと過去の学習メモリです。"
-        "信頼度重みの高いAIの意見と過去の教訓を重視して、BUY/SKIP判定・予想印・推奨買い目・根拠要約をJSONで出力してください。\n\n"
+        "以下は9体の専門AI会議レポート・客観的な意見一致指標（consensus_metrics）・過去の学習メモリです。"
+        "信頼度重みの高いAIの意見・confidence採点基準・SKIP基準・相手抜け防止の買い目指針を厳守し、"
+        "BUY/SKIP判定・予想印・推奨買い目・根拠要約をJSONで出力してください。\n\n"
         f"{memory_text}\n\n"
         f"```json\n{json.dumps(chair_payload, ensure_ascii=False, indent=2)}\n```"
     )
@@ -369,7 +436,7 @@ def run_race_meeting(
         system_prompt=_chair_system_prompt(),
         user_prompt=chair_user_prompt,
         model=chair_model,
-        max_output_tokens=1500,
+        max_output_tokens=2000,
     )
     chair_decision = sanitize_chair_decision(chair_raw, race)
 
