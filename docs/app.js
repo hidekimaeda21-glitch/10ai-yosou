@@ -13,7 +13,10 @@
   };
 
   let state = {
+    latestData: null,
     data: null,
+    activeDate: "",
+    dayCache: {},
     selectedVenue: "ALL",
     buyOnly: false,
   };
@@ -66,10 +69,99 @@
     });
   }
 
+  function getLatestDate(data) {
+    const pred = (data && data.predictions) || {};
+    return pred.race_date || (data && data.results && data.results.race_date) || "";
+  }
+
+  function renderDateSelector(data) {
+    const sel = document.getElementById("date-selector");
+    if (!sel) return;
+    const latestDate = getLatestDate(state.latestData || data);
+    let summaries = Array.isArray(data.date_summaries) && data.date_summaries.length
+      ? data.date_summaries
+      : (data.dates || []).map((d) => ({ race_date: d, phase: "", race_count: 0, has_results: false, has_win5: false }));
+
+    if (summaries.length === 0 && latestDate) {
+      summaries = [{ race_date: latestDate, phase: "", race_count: 0, has_results: false, has_win5: false }];
+    }
+
+    sel.innerHTML = summaries
+      .map((s) => {
+        const ymd = s.race_date || "";
+        const tags = [];
+        if (s.has_results) {
+          tags.push("結果済");
+        } else if (s.phase === "morning") {
+          tags.push("当日朝");
+        } else if (s.phase === "eve") {
+          tags.push("前日");
+        }
+        if (s.race_count > 0) tags.push(`${s.race_count}R`);
+        const suffix = tags.length ? `（${tags.join("・")}）` : "";
+        const latestTag = ymd && ymd === latestDate ? " [最新]" : "";
+        return `<option value="${esc(ymd)}">${esc(formatDateJP(ymd))}${esc(suffix)}${esc(latestTag)}</option>`;
+      })
+      .join("");
+
+    if (state.activeDate) {
+      sel.value = state.activeDate;
+    }
+  }
+
+  async function switchRaceDate(ymd) {
+    if (!state.latestData || !ymd) return;
+    const latestDate = getLatestDate(state.latestData);
+    const sel = document.getElementById("date-selector");
+
+    if (ymd === latestDate) {
+      state.data = state.latestData;
+      state.activeDate = ymd;
+      state.selectedVenue = "ALL";
+      if (sel) sel.value = ymd;
+      renderHeader(state.data);
+      renderRaces();
+      renderWin5();
+      renderResultsAndLearning();
+      return;
+    }
+
+    try {
+      let daySnap = state.dayCache[ymd];
+      if (!daySnap) {
+        const resp = await fetch(`./data/history/${encodeURIComponent(ymd)}.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        daySnap = await resp.json();
+        state.dayCache[ymd] = daySnap;
+      }
+      state.data = Object.assign({}, state.latestData, {
+        is_sample: Boolean(daySnap.is_sample || state.latestData.is_sample),
+        predictions: daySnap.predictions || { race_date: ymd, phase: "eve", is_sample: Boolean(daySnap.is_sample), races: [] },
+        win5: daySnap.win5 || null,
+        results: daySnap.results || null,
+      });
+      state.activeDate = ymd;
+      state.selectedVenue = "ALL";
+      if (sel) sel.value = ymd;
+      renderHeader(state.data);
+      renderRaces();
+      renderWin5();
+      renderResultsAndLearning();
+    } catch (err) {
+      console.error("Failed to load history snapshot for", ymd, err);
+      if (sel) sel.value = state.activeDate;
+      alert(`${formatDateJP(ymd)} の履歴データの読み込みに失敗しました。`);
+    }
+  }
+
   function renderHeader(data) {
     const pred = data.predictions || {};
     const raceDate = pred.race_date || (data.results && data.results.race_date) || "";
-    document.getElementById("meta-date").textContent = `開催日: ${formatDateJP(raceDate)}`;
+    const metaDateEl = document.getElementById("meta-date");
+    if (metaDateEl) {
+      metaDateEl.textContent = `開催日: ${formatDateJP(raceDate)}`;
+    }
+    renderDateSelector(state.latestData || data);
 
     const phaseMap = {
       eve: "前日・枠順確定版",
@@ -296,6 +388,37 @@
       .join("");
   }
 
+  function buildPredictionHorseMeta(data) {
+    const map = {};
+    const races = (data && data.predictions && data.predictions.races) || [];
+    races.forEach((item) => {
+      const race = item.race || {};
+      const rid = race.race_id;
+      if (!rid) return;
+      const entry = {};
+      (race.horses || []).forEach((h) => {
+        entry[String(h.horse_no)] = {
+          frame_no: h.frame_no,
+          win_odds: h.win_odds,
+          popularity: h.popularity,
+          mark: "",
+        };
+      });
+      const marks = (item.chair_decision && item.chair_decision.marks) || {};
+      ["◎", "○", "▲", "△", "☆"].forEach((sym) => {
+        const m = marks[sym];
+        const no = m && typeof m === "object" ? m.horse_no : m;
+        if (no != null) {
+          const key = String(no);
+          if (!entry[key]) entry[key] = { frame_no: 1, win_odds: null, popularity: null, mark: "" };
+          if (!entry[key].mark) entry[key].mark = sym;
+        }
+      });
+      map[rid] = entry;
+    });
+    return map;
+  }
+
   function renderWin5() {
     const data = state.data;
     const win5 = data && data.win5;
@@ -306,6 +429,8 @@
       container.innerHTML = `<div class="empty-state">この開催日のWIN5予想データはまだありません。</div>`;
       return;
     }
+
+    const predMeta = buildPredictionHorseMeta(data);
 
     const targetsHtml = (win5.target_races || [])
       .map(
@@ -322,14 +447,27 @@
       .map((plan) => {
         const legsHtml = (plan.legs || [])
           .map((leg) => {
+            const legMeta = predMeta[leg.race_id] || {};
             const horsesHtml = (leg.horses || [])
-              .map(
-                (h) => `
-                <span class="plan-horse-pill">
-                  ${frameChip(h.horse_no, h.frame_no || 1, frameColors)}
-                  <span>${esc(h.horse_name)}</span>
-                </span>`
-              )
+              .map((h) => {
+                const fb = legMeta[String(h.horse_no)] || {};
+                const mark = h.mark || fb.mark || "";
+                const odds = h.win_odds != null ? h.win_odds : fb.win_odds;
+                const frameNo = h.frame_no || fb.frame_no || 1;
+                const markHtml = mark
+                  ? `<span class="win5-mark ${mark === "◎" ? "mark-honmei" : ""}">${esc(mark)}</span>`
+                  : "";
+                const oddsHtml = odds != null
+                  ? `<span class="win5-odds tabular ${Number(odds) >= 10 ? "odds-longshot" : ""}">${Number(odds).toFixed(1)}倍</span>`
+                  : "";
+                return `
+                  <span class="plan-horse-pill">
+                    ${markHtml}
+                    ${frameChip(h.horse_no, frameNo, frameColors)}
+                    <span class="win5-horse-name">${esc(h.horse_name)}</span>
+                    ${oddsHtml}
+                  </span>`;
+              })
               .join("");
             return `
               <div class="plan-leg-row">
@@ -364,20 +502,38 @@
   function renderResultsAndLearning() {
     const data = state.data;
     const results = data && data.results;
+    const perf = (data && data.performance) || {};
     const mem = (data && data.learning_memory) || {};
+    const availableDates = new Set((data && data.dates) || []);
     const container = document.getElementById("results-container");
 
-    // 1. Settled Races Section
-    let settlementsHtml = `<div class="empty-state">レース結果の振り返りデータはまだありません。</div>`;
+    // 1. Settled Races Section (with refund display)
+    let settlementsHtml = `<div class="empty-state">この開催日のレース結果・振り返りデータはまだありません。</div>`;
     if (results && (results.settlements || []).length > 0) {
       const rows = results.settlements
         .map((s) => {
+          const refundedStake = Number(s.refunded_stake || 0);
+          const refundedTickets = s.refunded_tickets || [];
+          const isAllRefunded = s.decision === "BUY" && Number(s.total_stake || 0) === 0 && refundedStake > 0;
+
           let pill = `<span class="status-pill pill-skip">SKIP</span>`;
-          if (s.decision === "BUY") {
+          if (isAllRefunded) {
+            pill = `<span class="status-pill pill-refund">全額返還</span>`;
+          } else if (s.decision === "BUY") {
             pill = s.is_hit
               ? `<span class="status-pill pill-hit">的中</span>`
               : `<span class="status-pill pill-miss">不的中</span>`;
           }
+
+          let refundBadge = "";
+          if (refundedStake > 0) {
+            const ticketText = refundedTickets
+              .map((t) => `${t.bet_type} ${t.combination}`)
+              .join(", ");
+            const detail = ticketText ? `（${esc(ticketText)}）` : "";
+            refundBadge = `<div class="refund-detail"><span class="status-pill pill-refund">返還 ${formatYen(refundedStake)}</span>${detail ? `<span class="refund-tickets">${detail}</span>` : ""}</div>`;
+          }
+
           const top3 = (s.finishing_top3 || [])
             .map((r) => `${esc(r.rank)}着:${esc(r.horse_no)}番`)
             .join(" / ");
@@ -385,9 +541,9 @@
           return `
             <tr>
               <td><strong>${esc(s.venue)}${esc(s.race_no)}R</strong> ${esc(s.race_name)}</td>
-              <td>${pill}</td>
+              <td>${pill}${isAllRefunded ? "" : (refundedStake > 0 ? `<div class="refund-sub-pill">一部返還</div>` : "")}</td>
               <td class="tabular" style="white-space:nowrap;">${top3 || "—"}</td>
-              <td class="tabular" style="white-space:nowrap;">${formatYen(s.total_stake)}</td>
+              <td class="tabular" style="white-space:nowrap;">${formatYen(s.total_stake)}${refundBadge}</td>
               <td class="tabular" style="white-space:nowrap;">${formatYen(s.total_return)}</td>
               <td class="tabular ${profitCls}" style="white-space:nowrap;font-weight:700;">${formatSignedYen(s.profit)}</td>
               <td style="min-width:220px;">${esc(s.reflection_summary || "—")}</td>
@@ -411,7 +567,7 @@
         </div>`;
     }
 
-    // 2. WIN5 Settlement Section
+    // 2. WIN5 Settlement Section (selected date)
     let win5ResHtml = "";
     if (results && results.win5_settlement && (results.win5_settlement.plans || []).length > 0) {
       const w5 = results.win5_settlement;
@@ -433,7 +589,7 @@
       win5ResHtml = `
         <div class="section-block">
           <h2 class="section-heading">
-            <span>WIN5 結果サマリー</span>
+            <span>WIN5 結果サマリー（${formatDateJP(results.race_date)}）</span>
             <span class="meta-chip tabular">払戻 ${formatYen(w5.payout || 0)}</span>
           </h2>
           <div class="result-table-wrap">
@@ -445,7 +601,101 @@
         </div>`;
     }
 
-    // 3. Learning Memory Section
+    // 3. WIN5 Cumulative KPI Cards
+    const w5s = perf.win5_stats || {};
+    const w5Days = Number(w5s.total_days || 0);
+    const w5Stake = Number(w5s.total_stake || 0);
+    const w5Ret = Number(w5s.total_return || 0);
+    const w5Profit = w5Ret - w5Stake;
+    const w5Roi = Number(w5s.roi || 0);
+    const w5ProfitCls = w5Profit > 0 ? "kpi-positive" : w5Profit < 0 ? "kpi-negative" : "";
+    const win5KpiHtml = `
+      <div class="section-block">
+        <h2 class="section-heading">
+          <span>WIN5 累積成績</span>
+          <span class="meta-chip tabular">集計 ${w5Days}開催日</span>
+        </h2>
+        <div class="win5-kpi-grid">
+          <div class="win5-kpi-tile">
+            <div class="win5-kpi-label">WIN5 累計回収率</div>
+            <div class="win5-kpi-value tabular">${w5Stake > 0 ? `${w5Roi.toFixed(1)}%` : "—%"}</div>
+            <div class="win5-kpi-sub tabular">投資 ${formatYen(w5Stake)} / 回収 ${formatYen(w5Ret)}</div>
+          </div>
+          <div class="win5-kpi-tile">
+            <div class="win5-kpi-label">WIN5 累計収支</div>
+            <div class="win5-kpi-value tabular ${w5ProfitCls}">${formatSignedYen(w5Profit)}</div>
+            <div class="win5-kpi-sub">3プラン合計ベース</div>
+          </div>
+          <div class="win5-kpi-tile">
+            <div class="win5-kpi-label">プラン別 的中数</div>
+            <div class="win5-kpi-hits tabular">
+              <span>少点数 <strong>${esc(w5s.compact_hits || 0)}</strong></span>
+              <span>標準 <strong>${esc(w5s.standard_hits || 0)}</strong></span>
+              <span>広め <strong>${esc(w5s.wide_hits || 0)}</strong></span>
+            </div>
+            <div class="win5-kpi-sub">対象 ${w5Days}開催日</div>
+          </div>
+        </div>
+      </div>`;
+
+    // 4. Daily Performance History Table
+    const dailyHistory = Array.isArray(perf.daily_history) ? [...perf.daily_history].reverse() : [];
+    let dailyHistoryHtml = "";
+    if (dailyHistory.length > 0) {
+      const dRows = dailyHistory
+        .map((d) => {
+          const buy = Number(d.buy_races || 0);
+          const skip = Number(d.skip_races || 0);
+          const hits = Number(d.hit_races || 0);
+          const stake = Number(d.stake || 0);
+          const ret = Number(d.return || 0);
+          const profit = Number(d.profit || 0);
+          const hr = buy > 0 ? `${((hits / buy) * 100).toFixed(1)}%` : "—";
+          const roi = stake > 0 ? `${((ret / stake) * 100).toFixed(1)}%` : "—";
+          const pCls = profit > 0 ? "kpi-positive" : profit < 0 ? "kpi-negative" : "";
+          const w5Info = d.win5 && Array.isArray(d.win5.plans)
+            ? (d.win5.plans.some((p) => p.is_hit)
+                ? `<span class="status-pill pill-hit">的中</span>`
+                : `<span class="status-pill pill-miss">不的中</span>`)
+            : "—";
+          const dateLabel = formatDateJP(d.race_date);
+          const dateCell = availableDates.has(d.race_date)
+            ? `<button type="button" class="date-link-btn tabular" data-jump-date="${esc(d.race_date)}">${esc(dateLabel)}</button>`
+            : `<span class="tabular">${esc(dateLabel)}</span>`;
+          return `
+            <tr>
+              <td style="white-space:nowrap;">${dateCell}</td>
+              <td class="tabular">${esc(d.total_races || 0)}</td>
+              <td class="tabular" style="white-space:nowrap;">${buy} / ${skip}</td>
+              <td class="tabular">${hits}</td>
+              <td class="tabular">${hr}</td>
+              <td class="tabular" style="white-space:nowrap;">${formatYen(stake)}</td>
+              <td class="tabular" style="white-space:nowrap;">${formatYen(ret)}</td>
+              <td class="tabular ${pCls}" style="white-space:nowrap;font-weight:700;">${formatSignedYen(profit)}</td>
+              <td class="tabular" style="font-weight:700;">${roi}</td>
+              <td>${w5Info}</td>
+            </tr>`;
+        })
+        .join("");
+
+      dailyHistoryHtml = `
+        <div class="section-block">
+          <h2 class="section-heading">
+            <span>日別収支推移</span>
+            <span class="meta-chip tabular">累計 ${dailyHistory.length}開催日</span>
+          </h2>
+          <div class="result-table-wrap">
+            <table class="result-table">
+              <thead>
+                <tr><th>開催日</th><th>対象</th><th>BUY/SKIP</th><th>的中</th><th>的中率</th><th>投資</th><th>回収</th><th>収支</th><th>回収率</th><th>WIN5</th></tr>
+              </thead>
+              <tbody>${dRows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    // 5. Learning Memory Section (including consolidated lessons & venue patterns)
     const weightEntries = Object.values(mem.agent_weights || {}).sort((a, b) => Number(b.weight) - Number(a.weight));
     const weightsHtml = weightEntries
       .map((w) => {
@@ -454,15 +704,36 @@
         const ev = Number(w.evaluated || 0);
         const t3 = Number(w.top3_hits || 0);
         const rate = ev > 0 ? `${Math.round((t3 / ev) * 100)}%` : "—";
+        const roiTxt = ev > 0 && w.roi != null ? ` / 回収${Math.round(Number(w.roi))}%` : "";
         return `
           <div class="weight-row">
             <span>${esc(w.name)}</span>
             <div class="weight-bar-track"><div class="weight-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
             <span class="tabular" style="font-weight:700;text-align:right;">${val.toFixed(2)}</span>
-            <span class="tabular" style="color:var(--ink-muted);text-align:right;">複勝${rate}</span>
+            <span class="tabular" style="color:var(--ink-muted);text-align:right;">複${rate}${roiTxt}</span>
           </div>`;
       })
       .join("");
+
+    const consolidated = Array.isArray(mem.consolidated_lessons) ? mem.consolidated_lessons : [];
+    const lastCons = Number(mem.last_consolidated_at_reflections || 0);
+    const totalRefs = Number(mem.total_reflections || 0);
+    const consolidatedHtml = `
+      <div class="consolidated-box">
+        <div class="consolidated-head">
+          <strong>統合ルール（長期原則・10回ごとに要約）</strong>
+          <span class="consolidated-meta tabular">${
+            consolidated.length > 0
+              ? `最終統合: ${lastCons}件時点`
+              : `次回統合まであと ${Math.max(0, 10 - (totalRefs - lastCons))}件`
+          }</span>
+        </div>
+        ${
+          consolidated.length > 0
+            ? `<ul class="consolidated-list">${consolidated.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`
+            : `<p class="consolidated-empty">振り返り10件ごとにノイズを除外した普遍原則へ自動統合されます。</p>`
+        }
+      </div>`;
 
     const lessons = mem.recent_lessons || [];
     const lessonsHtml = lessons.length
@@ -477,6 +748,14 @@
           )
           .join("")}</ul>`
       : `<p class="skip-note">まだ蓄積された教訓はありません。</p>`;
+
+    const venuePatterns = Array.isArray(mem.venue_patterns) ? mem.venue_patterns : [];
+    const venuePatternsHtml = venuePatterns.length
+      ? `<div class="venue-patterns-block">
+           <h3 class="sub-heading">競馬場・馬場バイアス知見</h3>
+           <ul class="venue-pattern-list">${venuePatterns.slice(0, 6).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+         </div>`
+      : "";
 
     const betStats = Object.entries(mem.bet_type_stats || {});
     const betStatsHtml = betStats.length
@@ -504,22 +783,32 @@
       <div class="section-block">
         <h2 class="section-heading">
           <span>学習メモリ（自己進化ステータス）</span>
-          <span class="meta-chip">累計振り返り ${esc(mem.total_reflections || 0)}件</span>
+          <span class="meta-chip">累計振り返り ${esc(totalRefs)}件</span>
         </h2>
+        ${consolidatedHtml}
         <div class="memory-grid">
           <div>
-            <h3 style="margin:0 0 8px;font-size:0.86rem;color:var(--ink-secondary);">専門AI 信頼度重み（0.50〜1.80）</h3>
+            <h3 class="sub-heading">専門AI 相対信頼度重み（平均1.00 / 0.50〜1.80）</h3>
             ${weightsHtml}
             ${betStatsHtml}
           </div>
           <div>
-            <h3 style="margin:0 0 8px;font-size:0.86rem;color:var(--ink-secondary);">最新蓄積教訓（次回10AI会議へ自動注入）</h3>
+            <h3 class="sub-heading">最新蓄積教訓（次回10AI会議へ自動注入）</h3>
             ${lessonsHtml}
+            ${venuePatternsHtml}
           </div>
         </div>
       </div>`;
 
-    container.innerHTML = `${settlementsHtml}${win5ResHtml}${learningHtml}`;
+    container.innerHTML = `${settlementsHtml}${win5ResHtml}${win5KpiHtml}${dailyHistoryHtml}${learningHtml}`;
+
+    // Wire clickable date links in daily history table
+    container.querySelectorAll("[data-jump-date]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ymd = btn.getAttribute("data-jump-date");
+        if (ymd) switchRaceDate(ymd);
+      });
+    });
   }
 
   async function init() {
@@ -530,11 +819,20 @@
       renderRaces();
     });
 
+    const dateSelector = document.getElementById("date-selector");
+    if (dateSelector) {
+      dateSelector.addEventListener("change", () => {
+        switchRaceDate(dateSelector.value);
+      });
+    }
+
     try {
       const resp = await fetch(`./data/dashboard.json?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
+      state.latestData = data;
       state.data = data;
+      state.activeDate = getLatestDate(data);
 
       renderHeader(data);
       renderKPIs(data);

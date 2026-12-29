@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:44:28+09:00",
+  "generated_at": "2026-12-29T17:47:18+09:00",
   "is_sample": true,
   "target_hit_rate": 30.0,
   "target_roi": 120.0,
@@ -103,6 +103,24 @@
   "dates": [
     "20270109",
     "20261230"
+  ],
+  "date_summaries": [
+    {
+      "race_date": "20270109",
+      "phase": "morning",
+      "race_count": 8,
+      "has_results": true,
+      "has_win5": true,
+      "is_sample": true
+    },
+    {
+      "race_date": "20261230",
+      "phase": "eve",
+      "race_count": 8,
+      "has_results": false,
+      "has_win5": true,
+      "is_sample": true
+    }
   ],
   "predictions": {
     "race_date": "20261230",
@@ -10030,6 +10048,7 @@
   },
   "learning_memory": {
     "updated_at": "2026-12-29T14:29:19+09:00",
+    "is_sample": false,
     "total_reflections": 7,
     "agent_weights": {
       "track_weather": {
@@ -10198,6 +10217,9 @@
         "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
         "key_factor": "track_and_pace_consensus"
       }
-    ]
+    ],
+    "consolidated_lessons": [],
+    "last_consolidated_at_reflections": 0,
+    "learned_race_ids": []
   }
 }

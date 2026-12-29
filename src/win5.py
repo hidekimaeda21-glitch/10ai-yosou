@@ -27,6 +27,7 @@ def collect_win5_predictions(
     client: BaseGeminiClient,
     learning_memory: LearningMemory,
     phase: str = "eve",
+    on_prediction: Callable[[RacePrediction], None] | None = None,
 ) -> list[RacePrediction]:
     """Reuse existing 9R-12R 10AI predictions for WIN5 races; run meetings only when missing."""
     results: list[RacePrediction] = []
@@ -49,13 +50,30 @@ def collect_win5_predictions(
                 chair_model=GEMINI_CHAIR_MODEL,
             )
             existing_predictions[race_id] = pred
+            if on_prediction is not None:
+                on_prediction(pred)
             results.append(pred)
     return results
+
+
+def _mark_map(pred: RacePrediction) -> dict[int, str]:
+    """Map horse_no to its Chair AI mark symbol (◎/○/▲/△/☆)."""
+    mapping: dict[int, str] = {}
+    for sym in ("◎", "○", "▲", "△", "☆"):
+        entry = pred.chair_decision.marks.get(sym)
+        if isinstance(entry, dict) and entry.get("horse_no") is not None:
+            no = int(entry["horse_no"])
+            if no not in mapping:
+                mapping[no] = sym
+        elif isinstance(entry, int) and entry not in mapping:
+            mapping[entry] = sym
+    return mapping
 
 
 def _candidate_ranking(pred: RacePrediction) -> list[dict[str, Any]]:
     """Build ordered candidate horses from Chair marks and specialist weighted scores."""
     horses_by_no = {h.horse_no: h for h in pred.race.horses}
+    marks = _mark_map(pred)
     ordered_nos: list[int] = []
     for sym in ("◎", "○", "▲", "△", "☆"):
         entry = pred.chair_decision.marks.get(sym)
@@ -82,6 +100,8 @@ def _candidate_ranking(pred: RacePrediction) -> list[dict[str, Any]]:
             "horse_name": horses_by_no[no].horse_name,
             "frame_no": horses_by_no[no].frame_no,
             "win_odds": horses_by_no[no].win_odds,
+            "popularity": horses_by_no[no].popularity,
+            "mark": marks.get(no, ""),
         }
         for no in ordered_nos[:6]
     ]
@@ -131,6 +151,7 @@ def _normalize_plan(
     legs: list[Win5LegPick] = []
     for idx, pred in enumerate(win5_preds):
         valid_horses = {h.horse_no: h for h in pred.race.horses}
+        marks = _mark_map(pred)
         selected: list[dict[str, Any]] = []
         seen: set[int] = set()
         raw_leg = raw_legs.get(idx + 1, {})
@@ -148,6 +169,8 @@ def _normalize_plan(
                         "horse_name": he.horse_name,
                         "frame_no": he.frame_no,
                         "win_odds": he.win_odds,
+                        "popularity": he.popularity,
+                        "mark": marks.get(no, ""),
                     }
                 )
         if not selected and candidates_per_leg[idx]:

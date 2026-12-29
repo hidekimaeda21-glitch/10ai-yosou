@@ -73,6 +73,7 @@ def run_predict(
     limit: int | None = None,
     client: BaseGeminiClient | None = None,
     scraper: NetkeibaScraper | None = None,
+    force: bool = False,
 ) -> int:
     ensure_dirs()
     logger = _get_logger()
@@ -84,7 +85,7 @@ def run_predict(
         reset_sample_state_for_live()
     learning_memory = load_learning_memory()
 
-    logger.info("Starting predict phase=%s date=%s mock=%s", phase, target_date, use_mock)
+    logger.info("Starting predict phase=%s date=%s mock=%s force=%s", phase, target_date, use_mock, force)
 
     if use_mock:
         races = build_sample_races(target_date)
@@ -129,8 +130,31 @@ def run_predict(
         def load_race(rid: str, leg_no: int) -> RaceInfo:
             return active_scraper.fetch_race_card(rid, target_date, is_win5=True, win5_leg=leg_no)
 
+    # Load existing same-date / same-phase / same-mode checkpoint to skip already-completed races
     predictions_by_id: dict[str, RacePrediction] = {}
+    if not force:
+        existing_preds, existing_phase, existing_is_sample = load_predictions_for_date(target_date)
+        if existing_preds and existing_phase == phase and existing_is_sample == is_sample:
+            predictions_by_id = {p.race.race_id: p for p in existing_preds}
+            logger.info(
+                "Loaded %d checkpointed predictions for date=%s phase=%s",
+                len(predictions_by_id),
+                target_date,
+                phase,
+            )
+
+    def _checkpoint_predictions() -> list[RacePrediction]:
+        ordered = sorted(
+            predictions_by_id.values(),
+            key=lambda p: (p.race.race_id[4:6], p.race.race_no),
+        )
+        save_predictions(target_date, phase, ordered, is_sample=is_sample)
+        return ordered
+
     for race in races:
+        if race.race_id in predictions_by_id:
+            logger.info("Reusing checkpointed prediction for %s (%s %dR)", race.race_id, race.venue, race.race_no)
+            continue
         logger.info("Running 10AI meeting: %s %dR %s", race.venue, race.race_no, race.race_name)
         try:
             pred = run_race_meeting(
@@ -142,6 +166,7 @@ def run_predict(
                 chair_model=GEMINI_CHAIR_MODEL,
             )
             predictions_by_id[race.race_id] = pred
+            _checkpoint_predictions()
         except Exception as exc:
             logger.error("10AI meeting failed for %s: %s", race.race_id, exc)
 
@@ -149,13 +174,9 @@ def run_predict(
         logger.warning("No predictions generated for %s.", target_date)
         return 0
 
-    ordered_preds = sorted(
-        predictions_by_id.values(),
-        key=lambda p: (p.race.race_id[4:6], p.race.race_no),
-    )
+    ordered_preds = _checkpoint_predictions()
 
-    # Save & publish normal 9R-12R predictions BEFORE WIN5 planning so WIN5 errors cannot lose them
-    save_predictions(target_date, phase, ordered_preds, is_sample=is_sample)
+    # Publish normal 9R-12R predictions BEFORE WIN5 planning so WIN5 errors cannot lose them
     publish_docs_data()
     logger.info("Saved normal predictions (%d races) for %s", len(ordered_preds), target_date)
 
@@ -170,11 +191,9 @@ def run_predict(
                 client=active_client,
                 learning_memory=learning_memory,
                 phase=phase,
+                on_prediction=lambda _p: _checkpoint_predictions(),
             )
-            ordered_preds = sorted(
-                predictions_by_id.values(),
-                key=lambda p: (p.race.race_id[4:6], p.race.race_no),
-            )
+            ordered_preds = _checkpoint_predictions()
             win5_pred = generate_win5_plans(
                 race_date=target_date,
                 phase=phase,
@@ -184,7 +203,6 @@ def run_predict(
                 model=GEMINI_CHAIR_MODEL,
             )
             save_win5_prediction(win5_pred, is_sample=is_sample)
-            save_predictions(target_date, phase, ordered_preds, is_sample=is_sample)
             publish_docs_data()
             logger.info(
                 "WIN5 plans generated: %s",
@@ -308,6 +326,7 @@ def main(argv: list[str] | None = None) -> int:
     p_pred.add_argument("--date", default=None, help="Target race date YYYYMMDD (JST)")
     p_pred.add_argument("--mock", action="store_true", help="Use sample race data and mock Gemini client")
     p_pred.add_argument("--limit", type=int, default=None, help="Limit number of races")
+    p_pred.add_argument("--force", action="store_true", help="Ignore existing same-phase checkpoints and re-run all races")
 
     p_settle = sub.add_parser("settle", help="Fetch race results, settle KPIs, and update learning memory")
     p_settle.add_argument("--date", default=None, help="Target race date YYYYMMDD (JST)")
@@ -320,7 +339,13 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.command == "predict":
-        return run_predict(phase=args.phase, race_date=args.date, use_mock=args.mock, limit=args.limit)
+        return run_predict(
+            phase=args.phase,
+            race_date=args.date,
+            use_mock=args.mock,
+            limit=args.limit,
+            force=args.force,
+        )
     if args.command == "settle":
         return run_settle(race_date=args.date, use_mock=args.mock)
     if args.command == "demo":

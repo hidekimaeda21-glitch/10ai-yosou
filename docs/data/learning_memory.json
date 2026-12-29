@@ -1,5 +1,6 @@
 {
   "updated_at": "2026-12-29T14:29:19+09:00",
+  "is_sample": false,
   "total_reflections": 7,
   "agent_weights": {
     "track_weather": {
@@ -168,5 +169,8 @@
       "lesson": "馬場天候AIと展開ペースAIの合意度が高いレースは単勝・馬連の本線配分を厚めにする。",
       "key_factor": "track_and_pace_consensus"
     }
-  ]
+  ],
+  "consolidated_lessons": [],
+  "last_consolidated_at_reflections": 0,
+  "learned_race_ids": []
 }

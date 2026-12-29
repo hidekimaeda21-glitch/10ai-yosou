@@ -266,13 +266,45 @@ def publish_docs_data(
     performance = load_performance_stats(d_dir).model_dump()
     learning_memory = load_learning_memory(d_dir).model_dump()
     dates = list_history_dates(d_dir)
+    hist_src_dir = d_dir / "history"
+    hist_doc_dir = doc_dir / "history"
+    hist_doc_dir.mkdir(parents=True, exist_ok=True)
+
+    date_summaries: list[dict[str, Any]] = []
+    for ymd in dates:
+        day_pred = load_json(hist_src_dir / f"{ymd}_predictions.json", default=None)
+        day_win5 = load_json(hist_src_dir / f"{ymd}_win5.json", default=None)
+        day_res = load_json(hist_src_dir / f"{ymd}_results.json", default=None)
+        day_is_sample = bool(
+            (day_pred and day_pred.get("is_sample"))
+            or (day_win5 and day_win5.get("is_sample"))
+            or (day_res and day_res.get("is_sample"))
+        )
+        day_snapshot = {
+            "race_date": ymd,
+            "is_sample": day_is_sample,
+            "predictions": day_pred,
+            "win5": day_win5,
+            "results": day_res,
+        }
+        save_json(hist_doc_dir / f"{ymd}.json", day_snapshot)
+        date_summaries.append(
+            {
+                "race_date": ymd,
+                "phase": (day_pred or {}).get("phase", ""),
+                "race_count": len((day_pred or {}).get("races") or []),
+                "has_results": bool(day_res and (day_res.get("settlements") or [])),
+                "has_win5": bool(day_win5 and (day_win5.get("plans") or [])),
+                "is_sample": day_is_sample,
+            }
+        )
 
     save_json(doc_dir / "predictions.json", predictions)
     save_json(doc_dir / "win5.json", win5)
     save_json(doc_dir / "results.json", results)
     save_json(doc_dir / "performance.json", performance)
     save_json(doc_dir / "learning_memory.json", learning_memory)
-    save_json(doc_dir / "dates.json", {"dates": dates})
+    save_json(doc_dir / "dates.json", {"dates": dates, "date_summaries": date_summaries})
 
     dashboard = {
         "generated_at": now_jst_iso(),
@@ -290,6 +322,7 @@ def publish_docs_data(
             for a in SPECIALIST_AGENTS
         ],
         "dates": dates,
+        "date_summaries": date_summaries,
         "predictions": predictions,
         "win5": win5,
         "results": results,

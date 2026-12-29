@@ -383,3 +383,104 @@ def test_periodic_lesson_consolidation() -> None:
     prompt_text = format_learning_memory_for_prompt(memory, venue=base_race.venue, surface=base_race.surface)
     assert "統合ルール（長期教訓）" in prompt_text
 
+
+def test_publish_docs_data_exports_per_date_history_and_summaries(tmp_path: Path, monkeypatch) -> None:
+    from src.main import run_predict, run_settle
+    from src.storage import publish_docs_data
+
+    _data_dir, docs_data_dir = _sandbox_storage(tmp_path, monkeypatch)
+
+    # Seed 2 dates: 20270109 (settled with WIN5) and 20270110 (eve predictions only)
+    assert run_predict(phase="morning", race_date="20270109", use_mock=True) == 0
+    assert run_settle(race_date="20270109", use_mock=True) == 0
+    assert run_predict(phase="eve", race_date="20270110", use_mock=True, limit=3) == 0
+    publish_docs_data()
+
+    hist_09 = docs_data_dir / "history" / "20270109.json"
+    hist_10 = docs_data_dir / "history" / "20270110.json"
+    assert hist_09.exists()
+    assert hist_10.exists()
+
+    snap_09 = json.loads(hist_09.read_text(encoding="utf-8"))
+    snap_10 = json.loads(hist_10.read_text(encoding="utf-8"))
+    assert snap_09["race_date"] == "20270109"
+    assert len(snap_09["predictions"]["races"]) == 8
+    assert snap_09["win5"] is not None
+    assert len(snap_09["results"]["settlements"]) == 8
+    assert snap_10["race_date"] == "20270110"
+    assert len(snap_10["predictions"]["races"]) == 3
+    assert snap_10["results"] is None
+
+    dash = json.loads((docs_data_dir / "dashboard.json").read_text(encoding="utf-8"))
+    dates_doc = json.loads((docs_data_dir / "dates.json").read_text(encoding="utf-8"))
+    assert dash["dates"] == ["20270110", "20270109"]
+    assert dates_doc["dates"] == ["20270110", "20270109"]
+
+    s_10, s_09 = dash["date_summaries"]
+    assert s_10 == {
+        "race_date": "20270110",
+        "phase": "eve",
+        "race_count": 3,
+        "has_results": False,
+        "has_win5": False,
+        "is_sample": True,
+    }
+    assert s_09 == {
+        "race_date": "20270109",
+        "phase": "morning",
+        "race_count": 8,
+        "has_results": True,
+        "has_win5": True,
+        "is_sample": True,
+    }
+    assert dates_doc["date_summaries"] == dash["date_summaries"]
+
+
+def test_run_predict_checkpoints_per_race_and_resumes_same_phase(tmp_path: Path, monkeypatch) -> None:
+    from src.main import run_predict
+
+    data_dir, _docs_data_dir = _sandbox_storage(tmp_path, monkeypatch)
+
+    class FailOnThirdRaceClient(MockGeminiClient):
+        def __init__(self) -> None:
+            super().__init__()
+            self._n = 0
+
+        def generate_json(self, system_prompt: str, user_prompt: str, model: str | None = None, max_output_tokens: int = 1200):
+            self._n += 1
+            if self._n == 21:
+                raise RuntimeError("simulated network drop on race 3")
+            return super().generate_json(system_prompt, user_prompt, model=model, max_output_tokens=max_output_tokens)
+
+    # Run 1: fails on race 3 (first call of race 3 is #21); races 1 & 2 MUST already be checkpointed
+    c1 = FailOnThirdRaceClient()
+    assert run_predict(phase="eve", race_date="20270117", use_mock=True, limit=4, client=c1) == 0
+    hist_path = data_dir / "history" / "20270117_predictions.json"
+    assert hist_path.exists()
+    saved_r1 = json.loads(hist_path.read_text(encoding="utf-8"))
+    assert saved_r1["phase"] == "eve"
+    assert len(saved_r1["races"]) == 3  # races 1, 2, and 4 succeeded; race 3 failed
+    latest_r1 = json.loads((data_dir / "predictions_latest.json").read_text(encoding="utf-8"))
+    assert len(latest_r1["races"]) == 3
+
+    # Run 2: resume same phase ("eve") -> reuses races 1, 2, 4 and ONLY runs missing race 3 (10 calls)
+    c2 = MockGeminiClient()
+    assert run_predict(phase="eve", race_date="20270117", use_mock=True, limit=4, client=c2) == 0
+    assert len(c2.call_history) == 10
+    saved_r2 = json.loads(hist_path.read_text(encoding="utf-8"))
+    assert len(saved_r2["races"]) == 4
+
+    # Run 3: different phase ("morning") MUST NOT reuse "eve" checkpoint -> all 4 races run (40 calls)
+    c3 = MockGeminiClient()
+    assert run_predict(phase="morning", race_date="20270117", use_mock=True, limit=4, client=c3) == 0
+    assert len(c3.call_history) == 40
+    saved_r3 = json.loads(hist_path.read_text(encoding="utf-8"))
+    assert saved_r3["phase"] == "morning"
+    assert len(saved_r3["races"]) == 4
+
+    # Run 4: force=True MUST bypass same-phase checkpoint -> all 4 races run (40 calls)
+    c4 = MockGeminiClient()
+    assert run_predict(phase="morning", race_date="20270117", use_mock=True, limit=4, client=c4, force=True) == 0
+    assert len(c4.call_history) == 40
+
+

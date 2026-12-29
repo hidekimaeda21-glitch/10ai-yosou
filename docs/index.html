@@ -22,7 +22,12 @@
         </div>
       </div>
       <div class="header-meta">
-        <span id="meta-date" class="meta-chip">開催日: —</span>
+        <label class="date-selector-wrap" for="date-selector">
+          <span class="date-selector-label">開催日</span>
+          <select id="date-selector" class="date-selector tabular" aria-label="開催日を選択">
+            <option value="">—</option>
+          </select>
+        </label>
         <span id="meta-phase" class="meta-chip meta-phase">読込中…</span>
         <span id="meta-updated" class="meta-updated"></span>
       </div>

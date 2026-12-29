@@ -2,5 +2,23 @@
   "dates": [
     "20270109",
     "20261230"
+  ],
+  "date_summaries": [
+    {
+      "race_date": "20270109",
+      "phase": "morning",
+      "race_count": 8,
+      "has_results": true,
+      "has_win5": true,
+      "is_sample": true
+    },
+    {
+      "race_date": "20261230",
+      "phase": "eve",
+      "race_count": 8,
+      "has_results": false,
+      "has_win5": true,
+      "is_sample": true
+    }
   ]
 }

@@ -66,3 +66,9 @@ def test_win5_generates_3_plans_with_exact_combination_math() -> None:
         costs.append(plan.total_cost)
 
     assert costs[0] < costs[1] < costs[2]
+
+    # Verify enriched horse metadata (mark and win_odds) for dashboard chips
+    all_horses = [h for plan in win5_pred.plans for leg in plan.legs for h in leg.horses]
+    assert all("mark" in h and "win_odds" in h and "popularity" in h for h in all_horses)
+    assert any(h["mark"] == "◎" for h in all_horses)
+
