@@ -646,11 +646,39 @@ class NetkeibaScraper:
         except Exception as exc:
             self.logger.warning("Failed to fetch result for %s: %s", race_id, exc)
             return None
+        return self.parse_race_result(html, race_id=race_id, race_date=race_date)
 
+    @classmethod
+    def parse_race_result(cls, html: str, race_id: str, race_date: str) -> RaceResult | None:
+        """Parse netkeiba result.html with header-based columns and scratched-horse detection."""
         soup = BeautifulSoup(html, "lxml")
-        order_rows = soup.select("table#All_Result_Table tbody tr, table.RaceTable01 tbody tr")
+        table = soup.select_one("table#All_Result_Table, table.RaceTable01")
+        if not table:
+            return None
+
+        order_rows = table.select("tbody tr") or table.select("tr")
         if not order_rows:
             return None
+
+        # Build header-name -> column index map
+        header_row = table.select_one("thead tr") or table.select_one("tr")
+        headers = [th.get_text(strip=True) for th in header_row.select("th")] if header_row else []
+
+        def col_idx(*names: str, fallback: int | None = None) -> int | None:
+            for name in names:
+                for i, h in enumerate(headers):
+                    if name == h or name in h:
+                        return i
+            return fallback
+
+        idx_rank = col_idx("着順", fallback=0)
+        idx_horse_no = col_idx("馬番", fallback=2)
+        idx_name = col_idx("馬名", fallback=3)
+        idx_time = col_idx("タイム", fallback=7)
+        idx_pop = col_idx("人気", fallback=9)
+        idx_odds = col_idx("単勝", "オッズ", fallback=10)
+        idx_last3f = col_idx("後3F", "上り", "上がり", fallback=11)
+        idx_passing = col_idx("コーナー", "通過", fallback=12)
 
         venue_code = race_id[4:6]
         venue = JRA_VENUE_CODES.get(venue_code, "不明")
@@ -659,29 +687,46 @@ class NetkeibaScraper:
         race_name = name_el.get_text(" ", strip=True) if name_el else f"{venue}{race_no}R"
 
         finishing_order: list[dict[str, Any]] = []
+        scratched_horses: list[int] = []
         for tr in order_rows:
             tds = tr.select("td")
             if len(tds) < 4:
                 continue
-            rank = _parse_int(tds[0].get_text(strip=True))
-            horse_no = _parse_int(tds[2].get_text(strip=True))
-            if rank is None or horse_no is None:
+
+            def cell(i: int | None) -> str:
+                if i is None or i >= len(tds):
+                    return ""
+                return tds[i].get_text(" ", strip=True)
+
+            rank_text = cell(idx_rank)
+            horse_no = _parse_int(cell(idx_horse_no))
+            if horse_no is None:
                 continue
+
+            # JRA refunds apply ONLY to 出走取消 (取消) and 競走除外 (除外), NOT 競走中止 (中止)
+            if "取消" in rank_text or "除外" in rank_text:
+                scratched_horses.append(horse_no)
+                continue
+
+            rank = _parse_int(rank_text)
+            if rank is None:
+                continue
+
             finishing_order.append(
                 {
                     "rank": rank,
                     "horse_no": horse_no,
-                    "horse_name": tds[3].get_text(" ", strip=True),
-                    "time": tds[7].get_text(strip=True) if len(tds) > 7 else "",
-                    "passing_order": tds[12].get_text(strip=True) if len(tds) > 12 else "",
-                    "last_3f": _parse_float(tds[11].get_text(strip=True)) if len(tds) > 11 else None,
-                    "odds": _parse_float(tds[10].get_text(strip=True)) if len(tds) > 10 else None,
-                    "popularity": _parse_int(tds[9].get_text(strip=True)) if len(tds) > 9 else None,
+                    "horse_name": cell(idx_name),
+                    "time": cell(idx_time),
+                    "passing_order": cell(idx_passing),
+                    "last_3f": _parse_float(cell(idx_last3f)),
+                    "odds": _parse_float(cell(idx_odds)),
+                    "popularity": _parse_int(cell(idx_pop)),
                 }
             )
 
-        payouts = self._parse_payout_table(soup)
-        if not finishing_order and not payouts:
+        payouts = cls._parse_payout_table(soup)
+        if not finishing_order and not payouts and not scratched_horses:
             return None
 
         return RaceResult(
@@ -691,11 +736,108 @@ class NetkeibaScraper:
             race_no=race_no,
             race_name=race_name,
             finishing_order=finishing_order,
+            scratched_horses=sorted(set(scratched_horses)),
             payouts=payouts,
         )
 
     @staticmethod
-    def _parse_payout_table(soup: BeautifulSoup) -> dict[str, list[dict[str, Any]]]:
+    def _extract_payout_groups(res_td: Any, bet_type: str, num_payouts: int) -> list[list[int]]:
+        """Extract ordered horse-number groups from a payout cell handling <ul>, <br>, <div>, and spans."""
+        if num_payouts <= 0:
+            return []
+
+        if bet_type in ("単勝", "複勝"):
+            # Split explicitly on <br> first (ignore empty <span></span> placeholders)
+            raw_html = res_td.decode_contents()
+            if re.search(r"<br\s*/?>", raw_html, flags=re.IGNORECASE):
+                groups: list[list[int]] = []
+                for frag in re.split(r"<br\s*/?>", raw_html, flags=re.IGNORECASE):
+                    text = BeautifulSoup(frag, "lxml").get_text(" ", strip=True)
+                    nums = [int(x) for x in re.findall(r"\d+", text)]
+                    if nums:
+                        groups.append([nums[0]])
+                if len(groups) == num_payouts:
+                    return groups
+            # Check explicit block children (div / li / p)
+            for tag in ("li", "div", "p"):
+                elems = res_td.select(tag)
+                groups = []
+                for el in elems:
+                    nums = [int(x) for x in re.findall(r"\d+", el.get_text(" ", strip=True))]
+                    if nums:
+                        groups.append([nums[0]])
+                if len(groups) == num_payouts:
+                    return groups
+            # Check non-empty span elements
+            spans = [
+                [int(x) for x in re.findall(r"\d+", sp.get_text(" ", strip=True))]
+                for sp in res_td.select("span")
+            ]
+            span_groups = [[nums[0]] for nums in spans if nums]
+            if len(span_groups) == num_payouts:
+                return span_groups
+            # Final fallback: all integers found in order
+            all_nums = [int(x) for x in re.findall(r"\d+", res_td.get_text(" ", strip=True))]
+            return [[n] for n in all_nums[:num_payouts]]
+
+        expected_n = 3 if bet_type in ("3連複", "3連単") else 2
+
+        # Tier 1: non-empty <ul> elements
+        ul_groups: list[list[int]] = []
+        for ul in res_td.select("ul"):
+            lis = ul.select("li")
+            if lis:
+                hs = [
+                    h
+                    for h in (_parse_int(li.get_text(strip=True)) for li in lis)
+                    if h is not None
+                ]
+            else:
+                hs = [int(x) for x in re.findall(r"\d+", ul.get_text(" ", strip=True))]
+            if hs:
+                ul_groups.append(hs)
+        if len(ul_groups) == num_payouts:
+            return ul_groups
+
+        # Tier 2: explicit <br> split on inner HTML
+        raw_html = res_td.decode_contents()
+        if re.search(r"<br\s*/?>", raw_html, flags=re.IGNORECASE):
+            br_groups: list[list[int]] = []
+            for frag in re.split(r"<br\s*/?>", raw_html, flags=re.IGNORECASE):
+                text = BeautifulSoup(frag, "lxml").get_text(" ", strip=True)
+                hs = [int(x) for x in re.findall(r"\d+", text)]
+                if hs:
+                    br_groups.append(hs)
+            if len(br_groups) == num_payouts:
+                return br_groups
+
+        # Tier 3: direct <div> or <p> children
+        for tag in ("div", "p"):
+            child_groups: list[list[int]] = []
+            for el in res_td.find_all(tag, recursive=False):
+                hs = [int(x) for x in re.findall(r"\d+", el.get_text(" ", strip=True))]
+                if hs:
+                    child_groups.append(hs)
+            if len(child_groups) == num_payouts:
+                return child_groups
+
+        # Tier 4: line split, then fixed-size integer chunking fallback
+        line_groups = [
+            [int(x) for x in re.findall(r"\d+", line)]
+            for line in res_td.get_text("\n", strip=True).split("\n")
+        ]
+        line_groups = [g for g in line_groups if g]
+        if len(line_groups) == num_payouts:
+            return line_groups
+
+        all_nums = [int(x) for x in re.findall(r"\d+", res_td.get_text(" ", strip=True))]
+        if len(all_nums) == num_payouts * expected_n:
+            return [all_nums[i : i + expected_n] for i in range(0, len(all_nums), expected_n)]
+
+        return line_groups
+
+    @classmethod
+    def _parse_payout_table(cls, soup: BeautifulSoup) -> dict[str, list[dict[str, Any]]]:
         """Parse netkeiba Payout_Detail_Table rows into normalized payouts dict."""
         label_map = {
             "単勝": "単勝",
@@ -722,35 +864,26 @@ class NetkeibaScraper:
             if not res_td or not pay_td:
                 continue
 
-            # Multiple payout entries are separated by <br> or <ul>
-            combo_chunks = [c.strip() for c in res_td.get_text("\n", strip=True).split("\n") if c.strip()]
             pay_chunks = [
-                _parse_int(p)
-                for p in re.findall(r"[\d,]+円", pay_td.get_text(" ", strip=True))
+                p
+                for p in (_parse_int(m) for m in re.findall(r"[\d,]+円", pay_td.get_text(" ", strip=True)))
+                if p is not None
             ]
-            # Handle span-based single horses lists for 複勝/ワイド
+            if not pay_chunks:
+                raw_pay_html = pay_td.decode_contents()
+                for frag in re.split(r"<br\s*/?>", raw_pay_html, flags=re.IGNORECASE):
+                    text = BeautifulSoup(frag, "lxml").get_text(" ", strip=True)
+                    pv = _parse_int(text)
+                    if pv is not None:
+                        pay_chunks.append(pv)
+            if not pay_chunks:
+                continue
+
+            groups = cls._extract_payout_groups(res_td, bet_type, len(pay_chunks))
             entries: list[dict[str, Any]] = []
-            if bet_type in ("単勝", "複勝"):
-                horse_nums = [_parse_int(x) for x in combo_chunks if _parse_int(x) is not None]
-                for h, pay in zip(horse_nums, pay_chunks):
-                    if h is not None and pay is not None:
-                        entries.append({"horses": [h], "payout": pay})
-            else:
-                # Re-group by <ul> or line chunks
-                uls = res_td.select("ul")
-                if uls and len(uls) == len(pay_chunks):
-                    for ul, pay in zip(uls, pay_chunks):
-                        hs = [_parse_int(li.get_text(strip=True)) for li in ul.select("li")]
-                        hs_clean = [h for h in hs if h is not None]
-                        if hs_clean and pay is not None:
-                            entries.append({"horses": hs_clean, "payout": pay})
-                else:
-                    raw_text = res_td.get_text(" ", strip=True)
-                    parts = [p.strip() for p in re.split(r"\s{2,}|\n", raw_text) if p.strip()]
-                    for part, pay in zip(parts, pay_chunks):
-                        hs_clean = [int(x) for x in re.findall(r"\d+", part)]
-                        if hs_clean and pay is not None:
-                            entries.append({"horses": hs_clean, "payout": pay})
+            for hs_clean, pay in zip(groups, pay_chunks):
+                if hs_clean and pay is not None:
+                    entries.append({"horses": hs_clean, "payout": pay})
             if entries:
                 payouts.setdefault(bet_type, []).extend(entries)
         return payouts
@@ -908,6 +1041,7 @@ class NetkeibaScraper:
 
         horses: list[HorseEntry] = []
         finishing_order: list[dict[str, Any]] = []
+        scratched_horses: list[int] = []
 
         for tr in table.select("tr")[1:]:
             tds = tr.select("td")
@@ -959,7 +1093,12 @@ class NetkeibaScraper:
                 )
             )
 
-            rank = _parse_int(cell(idx_rank))
+            rank_text = cell(idx_rank)
+            if "取消" in rank_text or "除外" in rank_text:
+                scratched_horses.append(horse_no)
+                continue
+
+            rank = _parse_int(rank_text)
             if rank is not None:
                 finishing_order.append(
                     {
@@ -997,7 +1136,7 @@ class NetkeibaScraper:
             horses=sorted(horses, key=lambda h: h.horse_no),
         )
 
-        # Parse payouts from db.netkeiba.com pay_table_01 tables (handling <br> splits)
+        # Parse payouts from db.netkeiba.com pay_table_01 tables (handling <br>/<ul> splits)
         label_map = {
             "単勝": "単勝",
             "複勝": "複勝",
@@ -1019,22 +1158,25 @@ class NetkeibaScraper:
                 bet_type = label_map.get(th.get_text(strip=True))
                 if not bet_type or bet_type not in ALLOWED_BET_TYPES:
                     continue
-                combo_lines = [
-                    x.strip()
-                    for x in tds[0].get_text("\n", strip=True).split("\n")
-                    if x.strip()
-                ]
-                pay_lines = [
-                    _parse_int(x)
-                    for x in tds[1].get_text("\n", strip=True).split("\n")
-                    if x.strip()
-                ]
+                raw_pay_html = tds[1].decode_contents()
+                pay_lines: list[int] = []
+                for frag in re.split(r"<br\s*/?>", raw_pay_html, flags=re.IGNORECASE):
+                    txt = BeautifulSoup(frag, "lxml").get_text(" ", strip=True)
+                    pv = _parse_int(txt)
+                    if pv is not None:
+                        pay_lines.append(pv)
+                if not pay_lines:
+                    pay_lines = [
+                        p
+                        for p in (_parse_int(x) for x in tds[1].get_text("\n", strip=True).split("\n"))
+                        if p is not None
+                    ]
+                if not pay_lines:
+                    continue
+                groups = NetkeibaScraper._extract_payout_groups(tds[0], bet_type, len(pay_lines))
                 entries: list[dict[str, Any]] = []
-                for combo_str, pay_val in zip(combo_lines, pay_lines):
-                    if pay_val is None:
-                        continue
-                    hs = [int(n) for n in re.findall(r"\d+", combo_str)]
-                    if hs:
+                for hs, pay_val in zip(groups, pay_lines):
+                    if hs and pay_val is not None:
                         entries.append({"horses": hs, "payout": pay_val})
                 if entries:
                     payouts.setdefault(bet_type, []).extend(entries)
@@ -1047,9 +1189,10 @@ class NetkeibaScraper:
                 race_no=race_no,
                 race_name=race_name,
                 finishing_order=sorted(finishing_order, key=lambda r: int(r["rank"])),
+                scratched_horses=sorted(set(scratched_horses)),
                 payouts=payouts,
             )
-            if (finishing_order or payouts)
+            if (finishing_order or payouts or scratched_horses)
             else None
         )
         return race_info, race_result

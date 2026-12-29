@@ -208,3 +208,156 @@ def test_horse_profile_enrichment_is_leak_free_and_cached(tmp_path: Path) -> Non
     enrich_race_from_horse_cache(race2, tmp_path / "cache", scraper=scraper, allow_network=True)
     assert len(http.calls) == 1
     assert [r.race_name for r in race2.horses[0].past_runs] == ["VALID_PAST_RACE"]
+
+
+def test_parse_race_result_headers_scratched_and_wide_place_payouts() -> None:
+    # Reordered headers + 取消 / 除外 / 中止 rows + <ul> and <br> multi-combo payouts
+    html = """
+    <html><body>
+      <h1 class="RaceName">テスト記念</h1>
+      <table id="All_Result_Table">
+        <thead>
+          <tr>
+            <th>着順</th><th>枠</th><th>馬番</th><th>馬名</th>
+            <th>人気</th><th>単勝オッズ</th><th>タイム</th><th>後3F</th><th>コーナー通過順</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1</td><td>3</td><td>勝ち馬</td><td>2</td><td>4.2</td><td>1:33.5</td><td>33.8</td><td>3-3</td></tr>
+          <tr><td>2</td><td>2</td><td>7</td><td>二着馬</td><td>1</td><td>2.1</td><td>1:33.7</td><td>33.6</td><td>5-4</td></tr>
+          <tr><td>3</td><td>3</td><td>11</td><td>三着馬</td><td>5</td><td>12.0</td><td>1:33.9</td><td>34.0</td><td>2-2</td></tr>
+          <tr><td>取消</td><td>4</td><td>5</td><td>取消馬</td><td>-</td><td>-</td><td></td><td></td><td></td></tr>
+          <tr><td>除外</td><td>5</td><td>9</td><td>除外馬</td><td>-</td><td>-</td><td></td><td></td><td></td></tr>
+          <tr><td>中止</td><td>6</td><td>12</td><td>中止馬</td><td>8</td><td>25.0</td><td></td><td></td><td>8-8</td></tr>
+        </tbody>
+      </table>
+      <table class="Payout_Detail_Table">
+        <tr>
+          <th>単勝</th>
+          <td class="Result"><div><span>3</span></div></td>
+          <td class="Payout"><span>420円</span></td>
+        </tr>
+        <tr>
+          <th>複勝</th>
+          <td class="Result"><span>3</span><span></span><br><span>7</span><br><span>11</span></td>
+          <td class="Payout"><span>180円</span><br><span>120円</span><br><span>340円</span></td>
+        </tr>
+        <tr>
+          <th>ワイド</th>
+          <td class="Result">
+            <ul><li><span>3</span></li><li><span>7</span></li></ul>
+            <ul><li><span>3</span></li><li><span>11</span></li></ul>
+            <ul><li><span>7</span></li><li><span>11</span></li></ul>
+          </td>
+          <td class="Payout"><span>310円</span><br><span>980円</span><br><span>650円</span></td>
+        </tr>
+        <tr>
+          <th>馬連</th>
+          <td class="Result">3 - 7<br>3 - 11</td>
+          <td class="Payout">580円<br>2,100円</td>
+        </tr>
+      </table>
+    </body></html>
+    """
+    res = NetkeibaScraper.parse_race_result(html, "202605010111", "20260131")
+    assert res is not None
+    # 取消 (5) and 除外 (9) are scratched; 中止 (12) MUST NOT be scratched
+    assert res.scratched_horses == [5, 9]
+    assert [r["horse_no"] for r in res.finishing_order] == [3, 7, 11]
+    assert res.finishing_order[0]["odds"] == 4.2
+    assert res.finishing_order[0]["popularity"] == 2
+    assert res.finishing_order[0]["time"] == "1:33.5"
+    assert res.finishing_order[0]["last_3f"] == 33.8
+    assert res.finishing_order[0]["passing_order"] == "3-3"
+
+    # All 3 place payouts and all 3 wide combos must be captured cleanly
+    assert res.payouts["単勝"] == [{"horses": [3], "payout": 420}]
+    assert res.payouts["複勝"] == [
+        {"horses": [3], "payout": 180},
+        {"horses": [7], "payout": 120},
+        {"horses": [11], "payout": 340},
+    ]
+    assert res.payouts["ワイド"] == [
+        {"horses": [3, 7], "payout": 310},
+        {"horses": [3, 11], "payout": 980},
+        {"horses": [7, 11], "payout": 650},
+    ]
+    assert res.payouts["馬連"] == [
+        {"horses": [3, 7], "payout": 580},
+        {"horses": [3, 11], "payout": 2100},
+    ]
+
+
+def test_parse_race_result_wide_br_split() -> None:
+    html = """
+    <html><body>
+      <table class="RaceTable01">
+        <tr><th>着順</th><th>枠番</th><th>馬番</th><th>馬名</th></tr>
+        <tr><td>1</td><td>1</td><td>2</td><td>A</td></tr>
+        <tr><td>2</td><td>2</td><td>4</td><td>B</td></tr>
+        <tr><td>3</td><td>3</td><td>6</td><td>C</td></tr>
+      </table>
+      <table class="Payout_Detail_Table">
+        <tr>
+          <th>ワイド</th>
+          <td class="Result">2 - 4<br>2 - 6<br>4 - 6</td>
+          <td class="Payout">240円<br>510円<br>790円</td>
+        </tr>
+      </table>
+    </body></html>
+    """
+    res = NetkeibaScraper.parse_race_result(html, "202606010111", "20260110")
+    assert res is not None
+    assert res.payouts["ワイド"] == [
+        {"horses": [2, 4], "payout": 240},
+        {"horses": [2, 6], "payout": 510},
+        {"horses": [4, 6], "payout": 790},
+    ]
+
+
+def test_parse_db_race_archive_records_scratched_horses() -> None:
+    html = """
+    <html><body>
+      <div class="data_intro">
+        <h1>テスト特別</h1>
+        <p>芝右2000m / 天候 : 晴 / 芝 : 良 / 発走 : 15:30</p>
+        <p class="smalltxt">2026年5月10日 2回東京6日目 3勝クラス</p>
+      </div>
+      <table class="race_table_01">
+        <tr>
+          <th>着順</th><th>枠番</th><th>馬番</th><th>馬名</th><th>性齢</th><th>斤量</th>
+          <th>騎手</th><th>タイム</th><th>着差</th><th>通過</th><th>上り</th><th>単勝</th><th>人気</th><th>馬体重</th><th>調教師</th>
+        </tr>
+        <tr>
+          <td>1</td><td>1</td><td>1</td><td>ホースA</td><td>牡4</td><td>57</td>
+          <td>C.ルメール</td><td>1:59.0</td><td></td><td>2-2-2</td><td>33.5</td><td>2.0</td><td>1</td><td>480(+2)</td><td>木村哲也</td>
+        </tr>
+        <tr>
+          <td>取消</td><td>2</td><td>4</td><td>ホースB</td><td>牝4</td><td>55</td>
+          <td>川田将雅</td><td></td><td></td><td></td><td></td><td></td><td></td><td>計不</td><td>中内田充正</td>
+        </tr>
+        <tr>
+          <td>除外</td><td>3</td><td>6</td><td>ホースC</td><td>牡4</td><td>57</td>
+          <td>戸崎圭太</td><td></td><td></td><td></td><td></td><td></td><td></td><td>490(0)</td><td>国枝栄</td>
+        </tr>
+        <tr>
+          <td>中止</td><td>4</td><td>8</td><td>ホースD</td><td>牡5</td><td>57</td>
+          <td>横山武史</td><td></td><td></td><td>10-10</td><td></td><td>15.0</td><td>6</td><td>500(-4)</td><td>手塚貴久</td>
+        </tr>
+      </table>
+      <table class="pay_table_01">
+        <tr><th>単勝</th><td>1</td><td>200</td></tr>
+      </table>
+    </body></html>
+    """
+    race_info, race_result = NetkeibaScraper.parse_db_race_archive(html, "202605020611", "20260510")
+    assert race_info is not None
+    assert race_result is not None
+    assert race_result.scratched_horses == [4, 6]
+    # Pre-race RaceInfo must not leak any post-hoc scratched status label or field
+    info_json = race_info.model_dump_json()
+    assert "scratched_horses" not in info_json
+    assert "取消" not in info_json
+    assert "除外" not in info_json
+    assert "中止" not in info_json
+

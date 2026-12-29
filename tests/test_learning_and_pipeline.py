@@ -192,3 +192,194 @@ def test_normal_predictions_saved_when_win5_fails(tmp_path: Path, monkeypatch) -
     assert len(preds["races"]) == 8
     assert len(dash["predictions"]["races"]) == 8
     assert dash["win5"] is None
+
+
+def test_evaluate_specialist_accuracy_first_place_dead_heat() -> None:
+    from src.config import SPECIALIST_AGENTS
+    from src.learning import evaluate_specialist_accuracy
+    from src.models import ChairDecision, RacePrediction, RaceResult, SpecialistPick, SpecialistReport
+    from src.sample_data import build_single_sample_race
+
+    race = build_single_sample_race("20260614")
+    result = RaceResult(
+        race_id=race.race_id,
+        race_date=race.race_date,
+        venue=race.venue,
+        race_no=race.race_no,
+        race_name=race.race_name,
+        finishing_order=[
+            {"rank": 1, "horse_no": 3, "horse_name": "同着馬A"},
+            {"rank": 1, "horse_no": 7, "horse_name": "同着馬B"},
+            {"rank": 3, "horse_no": 9, "horse_name": "三着馬"},
+        ],
+        payouts={
+            "単勝": [{"horses": [3], "payout": 220}, {"horses": [7], "payout": 410}],
+            "複勝": [
+                {"horses": [3], "payout": 130},
+                {"horses": [7], "payout": 180},
+                {"horses": [9], "payout": 250},
+            ],
+        },
+    )
+    reports = [
+        SpecialistReport(
+            agent_id=SPECIALIST_AGENTS[0]["id"],
+            agent_name=SPECIALIST_AGENTS[0]["name"],
+            top_picks=[SpecialistPick(horse_no=3, score=90)],
+        ),
+        SpecialistReport(
+            agent_id=SPECIALIST_AGENTS[1]["id"],
+            agent_name=SPECIALIST_AGENTS[1]["name"],
+            top_picks=[SpecialistPick(horse_no=7, score=88)],
+        ),
+        SpecialistReport(
+            agent_id=SPECIALIST_AGENTS[2]["id"],
+            agent_name=SPECIALIST_AGENTS[2]["name"],
+            top_picks=[SpecialistPick(horse_no=9, score=80)],
+        ),
+    ]
+    pred = RacePrediction(race=race, phase="morning", specialist_reports=reports, chair_decision=ChairDecision(decision="SKIP"))
+    ev = evaluate_specialist_accuracy(pred, result)
+    assert ev[SPECIALIST_AGENTS[0]["id"]]["hit_top1"] is True
+    assert ev[SPECIALIST_AGENTS[1]["id"]]["hit_top1"] is True
+    assert ev[SPECIALIST_AGENTS[2]["id"]]["hit_top1"] is False
+    assert ev[SPECIALIST_AGENTS[2]["id"]]["hit_top3"] is True
+
+
+def test_relative_weight_normalization_prevents_ceiling_inflation() -> None:
+    from src.config import SPECIALIST_AGENTS
+    from src.models import ChairDecision, RacePrediction, RaceResult, SpecialistPick, SpecialistReport
+    from src.sample_data import build_single_sample_race
+
+    client = MockGeminiClient()
+    memory = default_learning_memory()
+    base_race = build_single_sample_race("20260614")
+
+    for idx in range(20):
+        race = base_race.model_copy(deep=True)
+        race.race_id = f"2026050101{idx:02d}"
+        race.race_date = f"202605{(idx % 20) + 1:02d}"
+        reports = []
+        for a_idx, agent in enumerate(SPECIALIST_AGENTS):
+            if a_idx == 0:
+                picks = [1, 2, 3]  # Consistently picks winner & top 3
+            elif a_idx == 8:
+                picks = [10, 11, 12]  # Consistently misses
+            else:
+                picks = [2, 3, 10]  # Average (top3 partial)
+            reports.append(
+                SpecialistReport(
+                    agent_id=agent["id"],
+                    agent_name=agent["name"],
+                    top_picks=[SpecialistPick(horse_no=h, score=85 - i * 5) for i, h in enumerate(picks)],
+                )
+            )
+        pred = RacePrediction(race=race, phase="morning", specialist_reports=reports, chair_decision=ChairDecision(decision="SKIP", confidence=50))
+        res = RaceResult(
+            race_id=race.race_id,
+            race_date=race.race_date,
+            venue=race.venue,
+            race_no=race.race_no,
+            race_name=race.race_name,
+            finishing_order=[
+                {"rank": 1, "horse_no": 1, "horse_name": "H1"},
+                {"rank": 2, "horse_no": 2, "horse_name": "H2"},
+                {"rank": 3, "horse_no": 3, "horse_name": "H3"},
+            ],
+            payouts={
+                "単勝": [{"horses": [1], "payout": 450}],
+                "複勝": [
+                    {"horses": [1], "payout": 170},
+                    {"horses": [2], "payout": 140},
+                    {"horses": [3], "payout": 190},
+                ],
+            },
+        )
+        sett = settle_race(pred, res)
+        update_learning_memory(memory, [pred], {race.race_id: res}, [sett], client)
+
+    weights = [entry["weight"] for entry in memory.agent_weights.values()]
+    mean_w = sum(weights) / len(weights)
+    assert 0.99 <= mean_w <= 1.01
+    assert all(WEIGHT_MIN <= w <= WEIGHT_MAX for w in weights)
+    assert memory.agent_weights[SPECIALIST_AGENTS[0]["id"]]["weight"] > 1.05
+    assert memory.agent_weights[SPECIALIST_AGENTS[8]["id"]]["weight"] < 0.95
+    assert max(weights) < WEIGHT_MAX or min(weights) > WEIGHT_MIN
+
+
+def test_skip_calibration_cumulative_averages() -> None:
+    from src.models import ChairDecision, RacePrediction, RaceResult
+    from src.sample_data import build_single_sample_race
+
+    client = MockGeminiClient()
+    memory = default_learning_memory()
+
+    def run_day(day_idx: int, buy_conf: int, skip_conf: int) -> None:
+        r_buy = build_single_sample_race(f"2026070{day_idx}")
+        r_buy.race_id = f"202605010{day_idx}11"
+        r_skip = build_single_sample_race(f"2026070{day_idx}")
+        r_skip.race_id = f"202605010{day_idx}12"
+        p_buy = RacePrediction(race=r_buy, phase="morning", chair_decision=ChairDecision(decision="BUY", confidence=buy_conf))
+        p_skip = RacePrediction(race=r_skip, phase="morning", chair_decision=ChairDecision(decision="SKIP", confidence=skip_conf))
+        res_buy = RaceResult(race_id=r_buy.race_id, race_date=r_buy.race_date, venue=r_buy.venue, race_no=11, race_name="BUY")
+        res_skip = RaceResult(race_id=r_skip.race_id, race_date=r_skip.race_date, venue=r_skip.venue, race_no=12, race_name="SKIP")
+        update_learning_memory(
+            memory,
+            [p_buy, p_skip],
+            {r_buy.race_id: res_buy, r_skip.race_id: res_skip},
+            [settle_race(p_buy, res_buy), settle_race(p_skip, res_skip)],
+            client,
+        )
+
+    run_day(1, buy_conf=80, skip_conf=50)
+    run_day(2, buy_conf=70, skip_conf=40)
+
+    cal = memory.skip_calibration
+    assert cal["total_skips"] == 2
+    assert cal["buy_count"] == 2
+    assert cal["avg_buy_confidence"] == 75.0
+    assert cal["avg_skip_confidence"] == 45.0
+
+
+def test_venue_surface_pattern_filtering() -> None:
+    memory = default_learning_memory()
+    memory.total_reflections = 5
+    memory.venue_patterns = [
+        "[東京/芝] 高速馬場で内枠先行有利",
+        "[東京/ダート] 外枠砂被り回避が有効",
+        "[中山/芝] 急坂でパワー型差し馬優勢",
+    ]
+    text_tokyo_turf = format_learning_memory_for_prompt(memory, venue="東京", surface="芝")
+    assert "[東京/芝]" in text_tokyo_turf
+    assert "[東京/ダート]" not in text_tokyo_turf
+    assert "[中山/芝]" not in text_tokyo_turf
+
+    text_tokyo_dirt = format_learning_memory_for_prompt(memory, venue="東京", surface="ダート")
+    assert "[東京/ダート]" in text_tokyo_dirt
+    assert "[東京/芝]" not in text_tokyo_dirt
+
+
+def test_periodic_lesson_consolidation() -> None:
+    from src.config import CONSOLIDATE_EVERY_N
+    from src.models import ChairDecision, RacePrediction, RaceResult
+    from src.sample_data import build_single_sample_race
+
+    client = MockGeminiClient()
+    memory = default_learning_memory()
+    base_race = build_single_sample_race("20260801")
+
+    for i in range(CONSOLIDATE_EVERY_N):
+        race = base_race.model_copy(deep=True)
+        race.race_id = f"2026080101{i:02d}"
+        race.race_date = f"202608{(i % 20) + 1:02d}"
+        pred = RacePrediction(race=race, phase="morning", chair_decision=ChairDecision(decision="BUY", confidence=75))
+        res = RaceResult(race_id=race.race_id, race_date=race.race_date, venue=race.venue, race_no=11, race_name=f"R{i}")
+        update_learning_memory(memory, [pred], {race.race_id: res}, [settle_race(pred, res)], client)
+
+    consolidate_calls = [c for c in client.call_history if "[ROLE:CONSOLIDATE]" in c["system_prompt"]]
+    assert len(consolidate_calls) == 1
+    assert memory.last_consolidated_at_reflections >= CONSOLIDATE_EVERY_N
+    assert len(memory.consolidated_lessons) >= 1
+    prompt_text = format_learning_memory_for_prompt(memory, venue=base_race.venue, surface=base_race.surface)
+    assert "統合ルール（長期教訓）" in prompt_text
+

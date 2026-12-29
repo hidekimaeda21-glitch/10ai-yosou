@@ -20,6 +20,7 @@ from src.config import (
     GEMINI_API_KEY,
     GEMINI_CHAIR_MODEL,
     GEMINI_MODEL,
+    SPECIALIST_MAP,
     TARGET_HIT_RATE,
     TARGET_ROI,
     now_jst,
@@ -33,10 +34,21 @@ from src.gemini_client import (
     is_rate_limit_error,
 )
 from src.learning import update_learning_memory
-from src.models import LearningMemory, PastRun, RaceInfo, RacePrediction, RaceResult, RaceSettlement
+from src.models import (
+    BetTicket,
+    ChairDecision,
+    LearningMemory,
+    PastRun,
+    RaceInfo,
+    RacePrediction,
+    RaceResult,
+    RaceSettlement,
+    SpecialistPick,
+    SpecialistReport,
+)
 from src.sample_data import build_sample_races, build_sample_results
 from src.scraper import NetkeibaScraper, classify_running_style
-from src.settlement import is_ticket_hit, settle_race
+from src.settlement import is_ticket_hit, is_ticket_refunded, settle_race
 from src.storage import default_learning_memory, load_json, save_json
 
 DEFAULT_BACKTEST_DIR = DATA_DIR / "backtest"
@@ -430,6 +442,15 @@ def _pct(num: int | float, den: int | float) -> float:
     return round((num / den) * 100.0, 1) if den > 0 else 0.0
 
 
+def _is_all_refunded(rec: dict[str, Any]) -> bool:
+    """Return True if a BUY record had every ticket refunded (stake=0, refunded_stake>0)."""
+    return (
+        rec.get("decision") == "BUY"
+        and int(rec.get("total_stake", 0)) == 0
+        and int(rec.get("refunded_stake", 0)) > 0
+    )
+
+
 def aggregate_backtest_metrics(
     records: list[dict[str, Any]],
     *,
@@ -443,7 +464,7 @@ def aggregate_backtest_metrics(
     """Compute overall, per-bet-type, confidence-band, and monthly backtest KPIs."""
     sorted_recs = sorted(records, key=lambda r: (r.get("race_date", ""), r.get("race_id", "")))
     total = len(sorted_recs)
-    buy_recs = [r for r in sorted_recs if r.get("decision") == "BUY"]
+    buy_recs = [r for r in sorted_recs if r.get("decision") == "BUY" and not _is_all_refunded(r)]
     skip_recs = [r for r in sorted_recs if r.get("decision") == "SKIP"]
 
     buy_count = len(buy_recs)
@@ -456,10 +477,12 @@ def aggregate_backtest_metrics(
     roi = _pct(total_return, total_stake)
     select_rate = _pct(buy_count, total)
 
-    # Bet-type breakdown
+    # Bet-type breakdown (skip refunded tickets)
     bt_raw: dict[str, dict[str, int]] = defaultdict(lambda: {"count": 0, "hits": 0, "stake": 0, "return": 0})
     for r in buy_recs:
         for b in r.get("bets") or []:
+            if b.get("is_refunded"):
+                continue
             bt = str(b.get("bet_type", "不明"))
             bt_raw[bt]["count"] += 1
             if b.get("is_hit"):
@@ -515,13 +538,13 @@ def aggregate_backtest_metrics(
         ym = f"{d[:4]}-{d[4:6]}" if len(d) == 8 else "不明"
         m = month_raw[ym]
         m["total"] += 1
-        if r.get("decision") == "BUY":
+        if r.get("decision") == "BUY" and not _is_all_refunded(r):
             m["buy"] += 1
             if r.get("is_hit"):
                 m["hits"] += 1
             m["stake"] += int(r.get("total_stake", 0))
             m["return"] += int(r.get("total_return", 0))
-        else:
+        elif r.get("decision") == "SKIP":
             m["skip"] += 1
 
     monthly = []
@@ -796,125 +819,284 @@ def run_backtest(
         day_buffer_results.clear()
         day_buffer_settlements.clear()
 
+    def _load_result_for_resume(race_meta: dict[str, Any]) -> RaceResult | None:
+        rid = race_meta["race_id"]
+        if use_mock:
+            pair = mock_data_map.get(rid)
+            return pair[1] if pair else None
+        # Read strictly from cache first to avoid unnecessary re-scraping on resume
+        cached_path = cache_dir / f"{rid}.json"
+        cached = load_json(cached_path)
+        if cached and isinstance(cached, dict) and cached.get("result"):
+            try:
+                return RaceResult.model_validate(cached["result"])
+            except Exception:
+                pass
+        if scraper is not None:
+            _, res = load_or_fetch_race_bundle(race_meta, cache_dir, scraper)
+            return res
+        return None
+
+    def _reconstruct_for_learning(rec: dict[str, Any], race_result: RaceResult) -> tuple[RacePrediction, RaceSettlement]:
+        raw_top3 = rec.get("specialist_top3") or {}
+        spec_reports: list[SpecialistReport] = []
+        for aid, hnos in raw_top3.items():
+            meta = SPECIALIST_MAP.get(aid, {})
+            picks = [
+                SpecialistPick(horse_no=int(h), horse_name="", score=max(50, 80 - i * 5))
+                for i, h in enumerate(hnos[:3])
+            ]
+            spec_reports.append(
+                SpecialistReport(
+                    agent_id=aid,
+                    agent_name=str(meta.get("name", aid)),
+                    top_picks=picks,
+                    confidence=int(rec.get("confidence", 50)),
+                    model_used=str(rec.get("specialist_model", specialist_model)),
+                )
+            )
+
+        rebuilt_bets: list[BetTicket] = []
+        for b in rec.get("bets") or []:
+            hs = [int(x) for x in re.findall(r"\d+", str(b.get("combination", "")))]
+            amt = int(b.get("amount", 0))
+            if hs and amt >= 100:
+                rebuilt_bets.append(
+                    BetTicket(
+                        bet_type=str(b.get("bet_type", "単勝")),
+                        horses=hs,
+                        combination=str(b.get("combination", "")),
+                        amount=amt,
+                    )
+                )
+
+        race_info = RaceInfo(
+            race_id=str(rec["race_id"]),
+            race_date=str(rec["race_date"]),
+            venue=str(rec.get("venue", "")),
+            race_no=int(rec.get("race_no", 1)),
+            race_name=str(rec.get("race_name", "")),
+            surface=str(rec.get("surface", "芝")),
+        )
+        decision = str(rec.get("decision", "SKIP"))
+        chair = ChairDecision(
+            decision="BUY" if decision == "BUY" else "SKIP",
+            confidence=int(rec.get("confidence", 50)),
+            marks=rec.get("marks") or {},
+            recommended_bets=rebuilt_bets,
+            total_stake=int(rec.get("total_stake", 0)),
+        )
+        pred = RacePrediction(
+            race=race_info,
+            phase="morning",
+            generated_at=str(rec.get("processed_at", "")),
+            specialist_reports=spec_reports,
+            chair_decision=chair,
+        )
+        top3 = sorted(
+            [r for r in race_result.finishing_order if r.get("rank") in (1, 2, 3)],
+            key=lambda r: int(r["rank"]),
+        )
+        settlement = RaceSettlement(
+            race_id=race_info.race_id,
+            race_date=race_info.race_date,
+            venue=race_info.venue,
+            race_no=race_info.race_no,
+            race_name=race_info.race_name,
+            decision=chair.decision,
+            total_stake=int(rec.get("total_stake", 0)),
+            total_return=int(rec.get("total_return", 0)),
+            profit=int(rec.get("profit", 0)),
+            is_hit=bool(rec.get("is_hit", False)),
+            refunded_stake=int(rec.get("refunded_stake", 0)),
+            finishing_top3=top3,
+        )
+        return pred, settlement
+
+    target_by_date: dict[str, set[str]] = defaultdict(set)
+    for rm in target_races:
+        target_by_date[rm["race_date"]].add(rm["race_id"])
+
     processed_now = 0
     consecutive_429 = 0
     stopped_by_429 = False
     stopped_by_max = False
+    unavailable_ids: set[str] = set()
 
-    for race_meta in pending_races:
-        if max_races is not None and processed_now >= max_races:
-            stopped_by_max = True
-            break
+    # Restore unlearned completed races on --with-learning resume
+    if with_learning:
+        learned_ids = set(learning_memory.learned_race_ids)
+        unlearned_by_date: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for rm in target_races:
+            rid = rm["race_id"]
+            if rid in completed and rid not in learned_ids:
+                unlearned_by_date[rm["race_date"]].append(rm)
 
-        rid = race_meta["race_id"]
-        ymd = race_meta["race_date"]
+        first_pending_ymd = pending_races[0]["race_date"] if pending_races else None
+        for ymd in sorted(unlearned_by_date.keys()):
+            if first_pending_ymd is not None and ymd > first_pending_ymd:
+                continue
+            restored_count = 0
+            for rm in unlearned_by_date[ymd]:
+                res = _load_result_for_resume(rm)
+                if res is None:
+                    continue
+                pred, sett = _reconstruct_for_learning(completed[rm["race_id"]], res)
+                day_buffer_preds.append(pred)
+                day_buffer_results[rm["race_id"]] = res
+                day_buffer_settlements.append(sett)
+                restored_count += 1
+            if restored_count > 0:
+                print(f"[Resume] 未学習の完了済レース {restored_count}鞍 ({format_iso_date(ymd)}) を復元しました。")
+            if first_pending_ymd is None or ymd < first_pending_ymd:
+                try:
+                    flush_learning_day()
+                except Exception as exc:
+                    if is_rate_limit_error(exc):
+                        print(f"[STOP] 復元データの振り返りAIで429エラーが発生しました: {exc}")
+                        stopped_by_429 = True
+                        break
+                    print(f"[WARN] 復元データの振り返りAI更新失敗 ({ymd}): {exc}")
+                    day_buffer_preds.clear()
+                    day_buffer_results.clear()
+                    day_buffer_settlements.clear()
+            else:
+                current_date = ymd
 
-        # Chronological day boundary: flush previous day's learning BEFORE predicting new day
-        if with_learning and current_date is not None and ymd != current_date:
+    if not stopped_by_429:
+        for race_meta in pending_races:
+            if max_races is not None and processed_now >= max_races:
+                stopped_by_max = True
+                break
+
+            rid = race_meta["race_id"]
+            ymd = race_meta["race_date"]
+
+            # Chronological day boundary: flush previous day's learning BEFORE predicting new day
+            if with_learning and current_date is not None and ymd != current_date:
+                try:
+                    flush_learning_day()
+                except Exception as exc:
+                    if is_rate_limit_error(exc):
+                        print(f"[STOP] 振り返りAIで429エラーが発生したため安全に停止します: {exc}")
+                        stopped_by_429 = True
+                        break
+                    print(f"[WARN] 振り返りAI更新失敗 ({current_date}): {exc}")
+            current_date = ymd
+
+            # Load race card & official result
+            if use_mock:
+                race_raw, race_result = mock_data_map[rid]
+            else:
+                assert scraper is not None
+                race_raw, race_result = load_or_fetch_race_bundle(race_meta, cache_dir, scraper)
+
+            if race_raw is None or race_result is None:
+                print(f"[SKIP] データ取得不可のためスキップ: {rid} ({race_meta.get('venue', '')}{race_meta.get('race_no', '')}R)")
+                unavailable_ids.add(rid)
+                continue
+
+            # Strict anti-leakage sanitization & assertion
+            clean_race = sanitize_race_for_backtest(race_raw)
+            verify_no_data_leak(clean_race)
+
             try:
-                flush_learning_day()
+                prediction = run_race_meeting(
+                    race=clean_race,
+                    client=client,
+                    learning_memory=learning_memory,
+                    phase="morning",
+                    specialist_model=specialist_model,
+                    chair_model=chair_model,
+                )
+                consecutive_429 = 0
             except Exception as exc:
                 if is_rate_limit_error(exc):
-                    print(f"[STOP] 振り返りAIで429エラーが発生したため安全に停止します: {exc}")
-                    stopped_by_429 = True
-                    break
-                print(f"[WARN] 振り返りAI更新失敗 ({current_date}): {exc}")
-        current_date = ymd
-
-        # Load race card & official result
-        if use_mock:
-            race_raw, race_result = mock_data_map[rid]
-        else:
-            assert scraper is not None
-            race_raw, race_result = load_or_fetch_race_bundle(race_meta, cache_dir, scraper)
-
-        if race_raw is None or race_result is None:
-            print(f"[SKIP] データ取得不可のためスキップ: {rid} ({race_meta.get('venue', '')}{race_meta.get('race_no', '')}R)")
-            continue
-
-        # Strict anti-leakage sanitization & assertion
-        clean_race = sanitize_race_for_backtest(race_raw)
-        verify_no_data_leak(clean_race)
-
-        try:
-            prediction = run_race_meeting(
-                race=clean_race,
-                client=client,
-                learning_memory=learning_memory,
-                phase="morning",
-                specialist_model=specialist_model,
-                chair_model=chair_model,
-            )
-            consecutive_429 = 0
-        except Exception as exc:
-            if is_rate_limit_error(exc):
-                consecutive_429 += 1
-                print(
-                    f"[429] レート制限エラー ({consecutive_429}/{stop_on_429}) race={rid}: {exc}"
-                )
-                if consecutive_429 >= stop_on_429:
-                    stopped_by_429 = True
-                    break
+                    consecutive_429 += 1
+                    print(
+                        f"[429] レート制限エラー ({consecutive_429}/{stop_on_429}) race={rid}: {exc}"
+                    )
+                    if consecutive_429 >= stop_on_429:
+                        stopped_by_429 = True
+                        break
+                    continue
+                print(f"[ERROR] 予想会議失敗 race={rid}: {exc}")
                 continue
-            print(f"[ERROR] 予想会議失敗 race={rid}: {exc}")
-            continue
 
-        settlement = settle_race(prediction, race_result)
+            settlement = settle_race(prediction, race_result)
 
-        # Capture per-ticket outcomes for bet-type aggregation
-        bet_details = []
-        for ticket in prediction.chair_decision.recommended_bets:
-            t_hit, t_ret = is_ticket_hit(ticket, race_result)
-            bet_details.append(
-                {
-                    "bet_type": ticket.bet_type,
-                    "combination": ticket.combination,
-                    "amount": ticket.amount,
-                    "is_hit": t_hit,
-                    "return": t_ret,
-                }
+            # Capture per-ticket outcomes for bet-type aggregation (including refund flag)
+            bet_details = []
+            for ticket in prediction.chair_decision.recommended_bets:
+                t_refunded = is_ticket_refunded(ticket, race_result)
+                if t_refunded:
+                    t_hit, t_ret = False, 0
+                else:
+                    t_hit, t_ret = is_ticket_hit(ticket, race_result)
+                bet_details.append(
+                    {
+                        "bet_type": ticket.bet_type,
+                        "combination": ticket.combination,
+                        "amount": ticket.amount,
+                        "is_hit": t_hit,
+                        "return": t_ret,
+                        "is_refunded": t_refunded,
+                    }
+                )
+
+            specialist_top3 = {
+                rep.agent_id: [p.horse_no for p in rep.top_picks[:3]]
+                for rep in prediction.specialist_reports
+            }
+
+            record = {
+                "race_id": rid,
+                "race_date": ymd,
+                "venue": clean_race.venue,
+                "race_no": clean_race.race_no,
+                "race_name": clean_race.race_name,
+                "surface": clean_race.surface,
+                "decision": settlement.decision,
+                "confidence": prediction.chair_decision.confidence,
+                "marks": prediction.chair_decision.marks,
+                "total_stake": settlement.total_stake,
+                "total_return": settlement.total_return,
+                "profit": settlement.profit,
+                "refunded_stake": settlement.refunded_stake,
+                "is_hit": settlement.is_hit,
+                "bets": bet_details,
+                "specialist_top3": specialist_top3,
+                "specialist_model": specialist_model,
+                "chair_model": chair_model,
+                "with_learning": with_learning,
+                "processed_at": now_jst_iso(),
+            }
+            append_result_record(jsonl_path, record)
+            completed[rid] = record
+            processed_now += 1
+
+            status_label = (
+                "SKIP"
+                if settlement.decision == "SKIP"
+                else ("HIT" if settlement.is_hit else "MISS")
+            )
+            print(
+                f"  [{processed_now}] {format_iso_date(ymd)} {clean_race.venue}{clean_race.race_no}R "
+                f"{clean_race.race_name} -> {status_label} (自信{prediction.chair_decision.confidence}%, "
+                f"投資¥{settlement.total_stake:,}, 回収¥{settlement.total_return:,})"
             )
 
-        record = {
-            "race_id": rid,
-            "race_date": ymd,
-            "venue": clean_race.venue,
-            "race_no": clean_race.race_no,
-            "race_name": clean_race.race_name,
-            "decision": settlement.decision,
-            "confidence": prediction.chair_decision.confidence,
-            "total_stake": settlement.total_stake,
-            "total_return": settlement.total_return,
-            "profit": settlement.profit,
-            "is_hit": settlement.is_hit,
-            "bets": bet_details,
-            "specialist_model": specialist_model,
-            "chair_model": chair_model,
-            "with_learning": with_learning,
-            "processed_at": now_jst_iso(),
-        }
-        append_result_record(jsonl_path, record)
-        completed[rid] = record
-        processed_now += 1
+            if with_learning:
+                day_buffer_preds.append(prediction)
+                day_buffer_results[rid] = race_result
+                day_buffer_settlements.append(settlement)
 
-        status_label = (
-            "SKIP"
-            if settlement.decision == "SKIP"
-            else ("HIT" if settlement.is_hit else "MISS")
-        )
-        print(
-            f"  [{processed_now}] {format_iso_date(ymd)} {clean_race.venue}{clean_race.race_no}R "
-            f"{clean_race.race_name} -> {status_label} (自信{prediction.chair_decision.confidence}%, "
-            f"投資¥{settlement.total_stake:,}, 回収¥{settlement.total_return:,})"
-        )
-
-        if with_learning:
-            day_buffer_preds.append(prediction)
-            day_buffer_results[rid] = race_result
-            day_buffer_settlements.append(settlement)
-
-    # Flush remaining day buffer for --with-learning (unless already stopped by 429)
-    if with_learning and not stopped_by_429 and day_buffer_settlements:
+    # Flush remaining day buffer ONLY if that race_date is fully completed
+    date_complete = (not stopped_by_max and not stopped_by_429) or (
+        current_date is not None
+        and target_by_date.get(current_date, set()).issubset(set(completed.keys()) | unavailable_ids)
+    )
+    if with_learning and not stopped_by_429 and day_buffer_settlements and date_complete:
         try:
             flush_learning_day()
         except Exception as exc:

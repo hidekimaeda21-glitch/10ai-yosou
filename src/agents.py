@@ -483,7 +483,11 @@ def run_race_meeting(
         )
 
     # Step 10: Chair AI synthesis with injected learning memory and objective consensus metrics
-    memory_text = format_learning_memory_for_prompt(learning_memory)
+    memory_text = format_learning_memory_for_prompt(
+        learning_memory,
+        venue=race.venue,
+        surface=race.surface,
+    )
     consensus_metrics = _compute_consensus_metrics(specialist_reports)
     chair_payload = {
         "race": {

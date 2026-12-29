@@ -124,3 +124,59 @@ def test_settle_win5_plans() -> None:
     assert out["plans"][1]["is_hit"] is True
     assert out["plans"][1]["return"] == 500000
     assert out["plans"][1]["profit"] == 499600
+
+
+def test_settle_race_scratched_horse_refund() -> None:
+    race = build_single_sample_race()
+    result = _sample_result()
+    result.scratched_horses = [9]
+
+    # Partial refund: 5-9 refunded (1000 yen), 2-5 hits (500 yen -> 6000 return)
+    pred_partial = RacePrediction(
+        race=race,
+        phase="morning",
+        chair_decision=ChairDecision(
+            decision="BUY",
+            confidence=78,
+            recommended_bets=[
+                BetTicket(bet_type="馬連", horses=[5, 9], combination="5-9", amount=1000),
+                BetTicket(bet_type="馬連", horses=[2, 5], combination="2-5", amount=500),
+            ],
+            total_stake=1500,
+        ),
+    )
+    sett_partial = settle_race(pred_partial, result)
+    assert sett_partial.refunded_stake == 1000
+    assert len(sett_partial.refunded_tickets) == 1
+    assert sett_partial.total_stake == 500
+    assert sett_partial.total_return == 6000
+    assert sett_partial.profit == 5500
+    assert sett_partial.is_hit is True
+
+    # All-refunded BUY race must NOT be counted as a missed BUY race in hit_rate
+    pred_all_refunded = RacePrediction(
+        race=race,
+        phase="morning",
+        chair_decision=ChairDecision(
+            decision="BUY",
+            confidence=76,
+            recommended_bets=[
+                BetTicket(bet_type="単勝", horses=[9], combination="9", amount=1000),
+            ],
+            total_stake=1000,
+        ),
+    )
+    sett_all = settle_race(pred_all_refunded, result)
+    assert sett_all.refunded_stake == 1000
+    assert sett_all.total_stake == 0
+    assert sett_all.total_return == 0
+    assert sett_all.profit == 0
+    assert sett_all.is_hit is False
+
+    stats = update_performance_stats(default_performance_stats(), [sett_partial, sett_all], None, race.race_date)
+    assert stats.total_races == 2
+    assert stats.buy_races == 1
+    assert stats.hit_races == 1
+    assert stats.hit_rate == 100.0
+    assert stats.total_stake == 500
+

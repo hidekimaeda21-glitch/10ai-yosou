@@ -153,6 +153,7 @@ class RaceResult(BaseModel):
     race_no: int
     race_name: str
     finishing_order: list[dict[str, Any]] = Field(default_factory=list)
+    scratched_horses: list[int] = Field(default_factory=list)
     lap_times: list[str] = Field(default_factory=list)
     payouts: dict[str, list[dict[str, Any]]] = Field(default_factory=dict)
 
@@ -176,6 +177,8 @@ class RaceSettlement(BaseModel):
     profit: int = 0
     is_hit: bool = False
     hit_tickets: list[dict[str, Any]] = Field(default_factory=list)
+    refunded_stake: int = 0
+    refunded_tickets: list[dict[str, Any]] = Field(default_factory=list)
     finishing_top3: list[dict[str, Any]] = Field(default_factory=list)
     reflection_summary: str = ""
     hit_agents: list[str] = Field(default_factory=list)
@@ -190,6 +193,10 @@ class LearningMemory(BaseModel):
     skip_calibration: dict[str, Any] = Field(
         default_factory=lambda: {
             "total_skips": 0,
+            "skip_count": 0,
+            "skip_conf_sum": 0.0,
+            "buy_count": 0,
+            "buy_conf_sum": 0.0,
             "avoided_losses_note": "",
             "avg_buy_confidence": 0.0,
             "avg_skip_confidence": 0.0,
@@ -197,6 +204,9 @@ class LearningMemory(BaseModel):
     )
     venue_patterns: list[str] = Field(default_factory=list)
     recent_lessons: list[dict[str, Any]] = Field(default_factory=list)
+    consolidated_lessons: list[str] = Field(default_factory=list)
+    last_consolidated_at_reflections: int = 0
+    learned_race_ids: list[str] = Field(default_factory=list)
 
 
 class PerformanceStats(BaseModel):

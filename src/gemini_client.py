@@ -401,6 +401,8 @@ class MockGeminiClient(BaseGeminiClient):
             return self._mock_win5(user_prompt)
         if "[ROLE:REFLECTION]" in system_prompt:
             return self._mock_reflection(user_prompt)
+        if "[ROLE:CONSOLIDATE]" in system_prompt:
+            return self._mock_consolidate(user_prompt)
         return self._mock_specialist(system_prompt, user_prompt, used_model)
 
     def _extract_horses(self, user_prompt: str) -> list[dict[str, Any]]:
@@ -686,4 +688,13 @@ class MockGeminiClient(BaseGeminiClient):
             "lesson": "逃げ馬が手薄なメンバー構成では、映像再現AIの前走不利評価より展開ペースAIの先行利を優先する。",
             "venue_pattern": "スロー想定日は前半の位置取りと上がり最速候補の取捨を厳格化する。",
             "key_factor": "pace_mismatch",
+        }
+
+    def _mock_consolidate(self, user_prompt: str) -> dict[str, Any]:
+        return {
+            "consolidated_lessons": [
+                "専門AI間の本命一致度が低い混戦レースは積極的にSKIPし資金を守る。",
+                "馬場・天候AIと展開・ペースAIの合意が高い条件を優先して軸馬を選定する。",
+                "単一レースの偶発的な高配当に過度に適応せず、回収率120%基準の資金配分を維持する。",
+            ]
         }

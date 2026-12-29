@@ -16,8 +16,19 @@ from src.models import (
 )
 
 
+def is_ticket_refunded(ticket: BetTicket, result: RaceResult) -> bool:
+    """Return True if any horse on the ticket was scratched/excluded (取消/除外)."""
+    if not result.scratched_horses:
+        return False
+    scratched_set = {int(h) for h in result.scratched_horses}
+    return bool(set(ticket.horses) & scratched_set)
+
+
 def is_ticket_hit(ticket: BetTicket, result: RaceResult) -> tuple[bool, int]:
     """Check whether a bet ticket hit against RaceResult payouts and return (hit, return_yen)."""
+    if is_ticket_refunded(ticket, result):
+        return False, 0
+
     entries = result.payouts.get(ticket.bet_type, [])
     if not entries:
         return False, 0
@@ -57,13 +68,27 @@ def settle_race(prediction: RacePrediction, result: RaceResult) -> RaceSettlemen
             profit=0,
             is_hit=False,
             hit_tickets=[],
+            refunded_stake=0,
+            refunded_tickets=[],
             finishing_top3=top3,
         )
 
     total_stake = 0
     total_return = 0
+    refunded_stake = 0
     hit_tickets: list[dict[str, Any]] = []
+    refunded_tickets: list[dict[str, Any]] = []
     for ticket in prediction.chair_decision.recommended_bets:
+        if is_ticket_refunded(ticket, result):
+            refunded_stake += ticket.amount
+            refunded_tickets.append(
+                {
+                    "bet_type": ticket.bet_type,
+                    "combination": ticket.combination,
+                    "amount": ticket.amount,
+                }
+            )
+            continue
         total_stake += ticket.amount
         hit, ret = is_ticket_hit(ticket, result)
         if hit:
@@ -89,6 +114,8 @@ def settle_race(prediction: RacePrediction, result: RaceResult) -> RaceSettlemen
         profit=total_return - total_stake,
         is_hit=len(hit_tickets) > 0,
         hit_tickets=hit_tickets,
+        refunded_stake=refunded_stake,
+        refunded_tickets=refunded_tickets,
         finishing_top3=top3,
     )
 
@@ -143,7 +170,12 @@ def update_performance_stats(
     else:
         history = [d for d in existing.daily_history if d.get("race_date") != race_date]
 
-    buy_list = [s for s in settlements if s.decision == "BUY"]
+    # Exclude BUY races where every ticket was refunded (stake=0, refunded_stake>0) from hit-rate denominator
+    buy_list = [
+        s
+        for s in settlements
+        if s.decision == "BUY" and not (s.total_stake == 0 and s.refunded_stake > 0)
+    ]
     skip_list = [s for s in settlements if s.decision == "SKIP"]
     day_stake = sum(s.total_stake for s in buy_list)
     day_return = sum(s.total_return for s in buy_list)

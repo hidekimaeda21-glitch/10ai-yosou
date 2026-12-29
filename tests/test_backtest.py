@@ -388,3 +388,93 @@ def test_scraper_db_archive_parser_strips_future_fields() -> None:
         {"horses": [1, 9], "payout": 850},
     ]
     assert race_result.payouts["3連単"] == [{"horses": [9, 2, 1], "payout": 9400}]
+
+
+def test_backtest_with_learning_mid_day_resume_restores_specialist_picks(tmp_path: Path) -> None:
+    bt_dir = tmp_path / "bt_midday_resume"
+
+    # Single weekend date (2026-01-10) produces 8 races on the exact same race_date
+    c1 = MockGeminiClient()
+    run_backtest(
+        start_date="2026-01-10",
+        end_date="2026-01-12",
+        max_races=1,
+        with_learning=True,
+        use_mock=True,
+        backtest_dir=bt_dir,
+        client=c1,
+    )
+    recs1 = load_completed_records(bt_dir / "results.jsonl")
+    assert len(recs1) == 1
+    first_rid, first_rec = next(iter(recs1.items()))
+    assert len(first_rec["specialist_top3"]) == 9
+    # Partial day must NOT have been prematurely flushed to learning_memory.json
+    assert not (bt_dir / "learning_memory.json").exists()
+
+    # Resume to finish remaining 7 races on 2026-01-10
+    c2 = MockGeminiClient()
+    run_backtest(
+        start_date="2026-01-10",
+        end_date="2026-01-12",
+        with_learning=True,
+        use_mock=True,
+        backtest_dir=bt_dir,
+        client=c2,
+    )
+    recs2 = load_completed_records(bt_dir / "results.jsonl")
+    assert len(recs2) == 8
+    # Prediction calls must only cover the 7 newly resumed races (not race 1)
+    chair_calls_r2 = [c for c in c2.call_history if "[ROLE:CHAIR]" in c["system_prompt"]]
+    assert len(chair_calls_r2) == 7
+
+    # All 8 races (including restored race 1) must now be learned!
+    mem = json.loads((bt_dir / "learning_memory.json").read_text(encoding="utf-8"))
+    assert first_rid in mem["learned_race_ids"]
+    assert len(mem["learned_race_ids"]) == 8
+    for entry in mem["agent_weights"].values():
+        assert entry["evaluated"] == 8
+
+
+def test_backtest_aggregation_excludes_refunded_tickets() -> None:
+    records = [
+        {
+            "race_id": "202605010109",
+            "race_date": "20260110",
+            "decision": "BUY",
+            "confidence": 75,
+            "total_stake": 500,
+            "total_return": 1500,
+            "profit": 1000,
+            "refunded_stake": 1000,
+            "is_hit": True,
+            "bets": [
+                {"bet_type": "単勝", "combination": "1", "amount": 500, "is_hit": True, "return": 1500, "is_refunded": False},
+                {"bet_type": "馬連", "combination": "1-9", "amount": 1000, "is_hit": False, "return": 0, "is_refunded": True},
+            ],
+        },
+        {
+            "race_id": "202605010110",
+            "race_date": "20260110",
+            "decision": "BUY",
+            "confidence": 72,
+            "total_stake": 0,
+            "total_return": 0,
+            "profit": 0,
+            "refunded_stake": 1000,
+            "is_hit": False,
+            "bets": [
+                {"bet_type": "ワイド", "combination": "2-9", "amount": 1000, "is_hit": False, "return": 0, "is_refunded": True},
+            ],
+        },
+    ]
+    m = aggregate_backtest_metrics(records)
+    assert m["overall"]["total_races"] == 2
+    assert m["overall"]["buy_races"] == 1
+    assert m["overall"]["hit_races"] == 1
+    assert m["overall"]["hit_rate"] == 100.0
+    assert m["overall"]["total_stake"] == 500
+    assert m["overall"]["total_return"] == 1500
+    # Refunded tickets must not appear in bet-type loss stats
+    assert len(m["by_bet_type"]) == 1
+    assert m["by_bet_type"][0]["bet_type"] == "単勝"
+
