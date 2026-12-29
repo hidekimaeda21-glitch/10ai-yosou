@@ -22,7 +22,8 @@ JST = timezone(timedelta(hours=9))
 TARGET_HIT_RATE = 30.0  # %
 TARGET_ROI = 120.0  # %
 TARGET_RACE_NUMBERS: tuple[int, ...] = (9, 10, 11, 12)
-MIN_BUY_CONFIDENCE = 63
+MIN_BUY_CONFIDENCE = 70
+MAX_RACE_STAKE = 3000
 
 # Gemini API settings (free-tier aware)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()

@@ -73,16 +73,20 @@ def test_sanitize_chair_decision_enforces_skip_and_valid_horses() -> None:
 
 
 def test_sanitize_chair_decision_forces_skip_below_confidence_threshold() -> None:
+    from src.agents import MAX_RACE_STAKE as AGENTS_MAX_RACE_STAKE
     from src.agents import MIN_BUY_CONFIDENCE as AGENTS_MIN_BUY_CONFIDENCE
+    from src.config import MAX_RACE_STAKE as CONFIG_MAX_RACE_STAKE
     from src.config import MIN_BUY_CONFIDENCE as CONFIG_MIN_BUY_CONFIDENCE
 
-    assert CONFIG_MIN_BUY_CONFIDENCE == 63
-    assert AGENTS_MIN_BUY_CONFIDENCE == 63
+    assert CONFIG_MIN_BUY_CONFIDENCE == 70
+    assert AGENTS_MIN_BUY_CONFIDENCE == 70
+    assert CONFIG_MAX_RACE_STAKE == 3000
+    assert AGENTS_MAX_RACE_STAKE == 3000
 
     race = build_single_sample_race()
     raw_low_conf_buy = {
         "decision": "BUY",
-        "confidence": 62,
+        "confidence": 69,
         "marks": {"◎": {"horse_no": 1}},
         "recommended_bets": [
             {"bet_type": "ワイド", "horses": [1, 2], "amount": 500, "rationale": "borderline"},
@@ -90,14 +94,14 @@ def test_sanitize_chair_decision_forces_skip_below_confidence_threshold() -> Non
     }
     decision_low = sanitize_chair_decision(raw_low_conf_buy, race)
     assert decision_low.decision == "SKIP"
-    assert decision_low.confidence == 62
+    assert decision_low.confidence == 69
     assert decision_low.recommended_bets == []
     assert decision_low.total_stake == 0
 
-    raw_threshold_buy = dict(raw_low_conf_buy, confidence=63)
+    raw_threshold_buy = dict(raw_low_conf_buy, confidence=70)
     decision_ok = sanitize_chair_decision(raw_threshold_buy, race)
     assert decision_ok.decision == "BUY"
-    assert decision_ok.confidence == 63
+    assert decision_ok.confidence == 70
     assert decision_ok.total_stake == 500
 
 
@@ -105,15 +109,20 @@ def test_chair_prompt_contains_skip_rubric_and_betting_guidelines() -> None:
     from src.agents import _chair_system_prompt
 
     prompt = _chair_system_prompt()
-    assert "30〜50%" in prompt
     assert "SKIP" in prompt
     assert "基本点: **50点**" in prompt
-    assert "63点未満" in prompt
+    assert "70点未満" in prompt
     assert "max_top1_agreement <= 2" in prompt
     assert "減点対象外" in prompt
-    assert "ワイド軸流し（相手3〜4点）" in prompt
-    assert "馬連流し（相手4〜5点）" in prompt
-    assert "単勝または複勝" in prompt
+    assert "2,000円前後" in prompt
+    assert "3,000円" in prompt
+    assert "ワイド（1〜2点・計600〜800円）" in prompt
+    assert "ワイド3点以上の薄利多点買いは厳禁" in prompt
+    assert "馬連（2〜3点・計600〜800円）" in prompt
+    assert "3連複（4〜6点・計400〜600円）" in prompt
+    assert "フォーメーション" in prompt
+    assert "トリガミ" in prompt
+    assert "各100円" in prompt
 
 
 def test_chair_payload_includes_consensus_metrics() -> None:
@@ -192,7 +201,7 @@ def test_specialist_role_differentiation_and_missing_data_prompt() -> None:
     assert "減点ペナルティ（40〜55への引き下げ）は絶対に行わない" in sp_prompt
     assert "新馬戦・未勝利戦" in sp_prompt
     chair_prompt = _chair_system_prompt()
-    assert "トリガミ回避" in chair_prompt
+    assert "トリガミ厳禁" in chair_prompt
     assert "合成オッズ" in chair_prompt
 
 
@@ -219,5 +228,11 @@ def test_sanitize_chair_merges_duplicate_bets_and_caps_total_stake() -> None:
     assert decision.total_stake == sum(b.amount for b in decision.recommended_bets)
     assert decision.total_stake <= 5000
     assert all(b.amount >= 100 and b.amount % 100 == 0 for b in decision.recommended_bets)
+
+    # Default cap enforces MAX_RACE_STAKE == 3000
+    default_capped = sanitize_chair_decision(raw, race)
+    assert default_capped.total_stake <= 3000
+    assert default_capped.total_stake == sum(b.amount for b in default_capped.recommended_bets)
+    assert all(b.amount >= 100 and b.amount % 100 == 0 for b in default_capped.recommended_bets)
 
 
