@@ -31,10 +31,24 @@ from src.models import (
 
 # Confidence threshold below which races are strictly forced to SKIP
 MIN_BUY_CONFIDENCE = 70
+# Maximum total recommended stake per race (yen)
+MAX_RACE_STAKE = 5000
 
 
-def _compact_horse_for_agent(h: HorseEntry, agent_id: str) -> dict[str, Any]:
-    """Select concise fields relevant to each specialist to minimize free-tier TPM."""
+def _draw_zone(frame_no: int) -> str:
+    if frame_no <= 2:
+        return "内枠"
+    if frame_no <= 5:
+        return "中枠"
+    return "外枠"
+
+
+def _compact_horse_for_agent(
+    h: HorseEntry,
+    agent_id: str,
+    race: RaceInfo | None = None,
+) -> dict[str, Any]:
+    """Select concise, role-differentiated fields per specialist; hide odds from all except odds_ev."""
     base: dict[str, Any] = {
         "horse_no": h.horse_no,
         "frame_no": h.frame_no,
@@ -42,15 +56,44 @@ def _compact_horse_for_agent(h: HorseEntry, agent_id: str) -> dict[str, Any]:
         "sex_age": h.sex_age,
         "weight_carried": h.weight_carried,
     }
-    if agent_id in ("track_weather", "course_draw", "pace_flow"):
-        base["running_style"] = h.running_style
-        base["win_odds"] = h.win_odds
-        base["past_summary"] = [
-            f"{p.surface}{p.distance}m({p.track_condition}) {p.finish_pos}着 通過:{p.passing_order} 上り:{p.last_3f}"
-            for p in h.past_runs[:3]
+    target_surface = race.surface if race else ""
+    target_venue = race.venue if race else ""
+    target_dist = race.distance if race else 0
+
+    if agent_id == "track_weather":
+        base["running_style"] = h.running_style or "不明"
+        same_surf = [p for p in h.past_runs if not target_surface or p.surface == target_surface][:4]
+        heavy = [p for p in h.past_runs if p.track_condition in ("稍重", "重", "不良")][:4]
+        base["same_surface_runs"] = [
+            f"{p.date} {p.surface}{p.distance}m({p.track_condition}) {p.finish_pos}着 差:{p.margin}"
+            for p in same_surf
         ]
+        base["heavy_track_runs"] = [
+            f"{p.date} {p.surface}{p.distance}m({p.track_condition}) {p.finish_pos}着 差:{p.margin}"
+            for p in heavy
+        ]
+    elif agent_id == "course_draw":
+        base["draw_zone"] = _draw_zone(h.frame_no)
+        base["running_style"] = h.running_style or "不明"
+        same_venue = [p for p in h.past_runs if target_venue and p.venue == target_venue][:4]
+        same_dist = [
+            p
+            for p in h.past_runs
+            if target_dist and p.distance and abs(p.distance - target_dist) <= 200
+        ][:4]
+        base["same_venue_runs"] = [
+            f"{p.surface}{p.distance}m {p.finish_pos}着 通過:{p.passing_order}"
+            for p in same_venue
+        ]
+        base["same_distance_runs"] = [
+            f"{p.venue}{p.surface}{p.distance}m {p.finish_pos}着 タイム:{p.time_str}"
+            for p in same_dist
+        ]
+    elif agent_id == "pace_flow":
+        base["running_style"] = h.running_style or "不明"
+        base["recent_passing_orders"] = [p.passing_order for p in h.past_runs[:4] if p.passing_order]
+        base["recent_last_3f"] = [p.last_3f for p in h.past_runs[:4] if p.last_3f is not None]
     elif agent_id == "form_time":
-        base["win_odds"] = h.win_odds
         base["past_runs"] = [
             {
                 "date": p.date,
@@ -67,26 +110,25 @@ def _compact_horse_for_agent(h: HorseEntry, agent_id: str) -> dict[str, Any]:
     elif agent_id == "pedigree":
         base["sire"] = h.sire
         base["damsire"] = h.damsire
-        base["win_odds"] = h.win_odds
     elif agent_id == "jockey_trainer":
+        prev_jockey = h.past_runs[0].jockey if h.past_runs else ""
         base["jockey"] = h.jockey
         base["trainer"] = h.trainer
-        base["win_odds"] = h.win_odds
-        base["prev_jockey"] = h.past_runs[0].jockey if h.past_runs else ""
+        base["prev_jockey"] = prev_jockey
+        base["jockey_changed"] = bool(prev_jockey and h.jockey and prev_jockey != h.jockey)
     elif agent_id == "training_body":
         base["horse_weight"] = h.horse_weight
         base["weight_diff"] = h.weight_diff
         base["training_eval"] = h.training_eval
         base["training_detail"] = h.training_detail
-        base["win_odds"] = h.win_odds
     elif agent_id == "odds_ev":
+        # ONLY odds_ev receives win_odds and popularity (M-1 odds-blind design)
         base["win_odds"] = h.win_odds
         base["popularity"] = h.popularity
         base["jockey"] = h.jockey
         base["recent_pos"] = [p.finish_pos for p in h.past_runs[:3]]
     elif agent_id == "race_replay":
-        base["running_style"] = h.running_style
-        base["win_odds"] = h.win_odds
+        base["running_style"] = h.running_style or "不明"
         base["replay_logs"] = [
             {
                 "race": f"{p.venue}{p.surface}{p.distance}m {p.race_name}",
@@ -104,29 +146,45 @@ def _compact_horse_for_agent(h: HorseEntry, agent_id: str) -> dict[str, Any]:
 
 def build_race_context(race: RaceInfo, agent_id: str) -> str:
     """Build a compact JSON context string tailored to a specialist AI."""
+    race_block: dict[str, Any] = {
+        "race_id": race.race_id,
+        "venue": race.venue,
+        "race_no": race.race_no,
+        "race_name": race.race_name,
+        "grade_class": race.grade_class,
+        "course": f"{race.surface}{race.distance}m ({race.direction})",
+        "post_time": race.post_time,
+        "is_win5": race.is_win5,
+        "track": race.track.model_dump(),
+    }
+    if agent_id == "pace_flow":
+        dist: dict[str, int] = {"逃げ": 0, "先行": 0, "差し": 0, "追込": 0, "不明": 0}
+        for h in race.horses:
+            key = h.running_style if h.running_style in dist else "不明"
+            dist[key] += 1
+        race_block["pace_distribution"] = dist
+
     payload = {
-        "race": {
-            "race_id": race.race_id,
-            "venue": race.venue,
-            "race_no": race.race_no,
-            "race_name": race.race_name,
-            "grade_class": race.grade_class,
-            "course": f"{race.surface}{race.distance}m ({race.direction})",
-            "post_time": race.post_time,
-            "is_win5": race.is_win5,
-            "track": race.track.model_dump(),
-        },
-        "horses": [_compact_horse_for_agent(h, agent_id) for h in race.horses],
+        "race": race_block,
+        "horses": [_compact_horse_for_agent(h, agent_id, race=race) for h in race.horses],
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
 
 
 def _specialist_system_prompt(agent: dict[str, Any]) -> str:
+    odds_note = (
+        "※単勝オッズ・人気と実力の乖離から期待値の高い馬を評価してください。\n"
+        if agent["id"] == "odds_ev"
+        else "※人気バイアス（アンカリング）を防ぐため、オッズ・人気は意図的に非公開です。純粋に担当分野の実力・適性だけで評価してください。\n"
+    )
     return (
         f"[AGENT:{agent['id']}]\n"
         f"あなたはJRA競馬予想会議に参加する専門AI「{agent['name']}」です。\n"
         f"役割: {agent['role']}\n"
         f"重点分析項目: {agent['focus']}\n"
+        f"{odds_note}"
+        "※調教・当日馬体重・クッション値・含水率・血統・過去走などの重要項目が空欄/null（前日未発表等）の場合は、"
+        "絶対に推測・創作せず中立評価とし、`confidence` を低め（40〜55）に下げ、欠損内容を `risk_flags` に明記してください。\n"
         "出力は必ず以下のJSON形式のみとしてください。\n"
         "{\n"
         '  "top_picks": [\n'
@@ -147,8 +205,10 @@ def _chair_system_prompt() -> str:
         "[ROLE:CHAIR]\n"
         "あなたは9体の専門AIの議論を統合する「議長AI」です。\n"
         f"絶対目標KPI: **的中率{TARGET_HIT_RATE:.0f}%以上・回収率{TARGET_ROI:.0f}%以上**。\n"
-        "人間側からの固定買い目ルールはありません。レース構造・9体の意見の一致/対立・"
-        "`consensus_metrics` の客観数値・過去の学習メモリ（専門AIの信頼度重み・券種別成績・最新教訓）を踏まえて、厳格に判断してください。\n\n"
+        "※オッズ担当（`odds_ev`）を除く8体の専門AIは**オッズ非公開（ブラインド）**で純粋な実力・適性のみを評価しています。"
+        "あなたはここで初めて「8体の純粋実力評価」と「`odds_ev`・`horses[].win_odds` の妙味評価」を突き合わせ、"
+        "実力上位なのにオッズが美味しい馬で勝負し、過剰人気馬は厳しく見送ってください。\n"
+        "レース構造・9体の意見の一致/対立・`consensus_metrics` の客観数値・過去の学習メモリ（専門AIの信頼度重み・券種別成績・最新教訓）を踏まえて、厳格に判断してください。\n\n"
         "【1. SKIP（見送り）基準の厳格化】\n"
         f"- 目標KPI達成のため、**全体の40〜60%程度は積極的に `SKIP`（見送り）する**前提で勝負レースを厳選してください。全レース買うような甘い判定は厳禁です。\n"
         "- 次のいずれかに該当する場合は原則 `SKIP` と判定してください:\n"
@@ -167,13 +227,15 @@ def _chair_system_prompt() -> str:
         f"  ・40〜69点: **例外なく `SKIP`**（見送り）\n"
         "  ・70〜79点: 標準 `BUY`（厳選勝負）\n"
         "  ・80〜90点: 強気 `BUY`（高確信度）\n\n"
-        "【3. 買い目戦略の最適化（相手抜け防止）】\n"
+        "【3. 買い目戦略の最適化（相手抜け防止・トリガミ回避・合成オッズ）】\n"
         f"- 券種は {allowed} から自律選択しますが、**軸馬（◎）が馬券圏内（1〜3着）に来たのに相手抜けで取りこぼすのを防ぐ**組み立てを優先してください。\n"
         "- 馬連や馬単の狭い2〜3点だけに頼らず、以下を優先して検討してください:\n"
         "  ・**ワイド軸流し（相手3〜4点）**（◎から上位評価＋映像再現AI/オッズ期待値AIが推す中穴までカバー）\n"
         "  ・**単勝または複勝＋馬連流し（相手4〜5点）**（◎が勝っても2〜3着でも確実に回収を狙える構成）\n"
+        "- **トリガミ回避**: 的中時の最低想定払戻が総投資額を下回らないよう資金傾斜をつけてください（均等買いで低オッズが赤字になる配分は禁止）。\n"
+        "- **合成オッズ意識**: 買い目全体の実質倍率（合成オッズ）が目安 **2.5〜4.0倍以上** になるよう点数と相手を厳選し、同じ券種・組み合わせの重複は絶対に出さないでください。\n"
         "- 高難度券種（馬単 / 3連複 / 3連単）は、上記の基礎買い目に上乗せする形か、confidence 80以上の高確信度レースに限定してください。\n"
-        "- 推奨合計金額は100円単位で `1,500〜4,000円` 程度を目安に資金配分してください。\n\n"
+        f"- 推奨合計金額は100円単位で `1,500〜4,000円` 程度を目安（最大 **{MAX_RACE_STAKE:,}円** 上限）に資金配分してください。\n\n"
         "【4. 出力ルール】\n"
         "- `SKIP` の場合、`recommended_bets` は空配列 `[]`、`total_stake` は `0` にしてください。\n"
         "- 根拠の要約（`summary`）は3〜5行の簡潔で読みやすい日本語にしてください（confidenceの加減点根拠とBUY/SKIP理由を明記）。\n"
@@ -237,6 +299,7 @@ def sanitize_chair_decision(
     raw: dict[str, Any],
     race: RaceInfo,
     min_buy_confidence: int = MIN_BUY_CONFIDENCE,
+    max_total_stake: int = MAX_RACE_STAKE,
 ) -> ChairDecision:
     """Validate and sanitize Chair AI output against actual race entries and bet rules."""
     valid_map = {h.horse_no: h.horse_name for h in race.horses}
@@ -262,9 +325,10 @@ def sanitize_chair_decision(
             elif isinstance(entry, int) and entry in valid_map:
                 marks[symbol] = {"horse_no": entry, "horse_name": valid_map[entry]}
 
-    # Normalize bets
+    # Normalize and deduplicate bets by (bet_type, tuple(horses))
     clean_bets: list[BetTicket] = []
     if decision == "BUY":
+        merged: dict[tuple[str, tuple[int, ...]], BetTicket] = {}
         for item in raw.get("recommended_bets") or []:
             if not isinstance(item, dict):
                 continue
@@ -292,15 +356,46 @@ def sanitize_chair_decision(
             if raw_amt < 100:
                 continue
             amount = (raw_amt // 100) * 100
-            clean_bets.append(
-                BetTicket(
+            rationale = str(item.get("rationale", "")).strip()[:120]
+            key = (btype, tuple(horses))
+            if key in merged:
+                existing = merged[key]
+                existing.amount += amount
+                if not existing.rationale and rationale:
+                    existing.rationale = rationale
+            else:
+                merged[key] = BetTicket(
                     bet_type=btype,
                     horses=horses,
                     combination=_format_combination(btype, horses),
                     amount=amount,
-                    rationale=str(item.get("rationale", "")).strip()[:120],
+                    rationale=rationale,
                 )
-            )
+        clean_bets = list(merged.values())
+
+        # Enforce maximum total stake per race in 100-yen units
+        cap = max(0, (int(max_total_stake) // 100) * 100)
+        if clean_bets and cap >= 100:
+            total = sum(b.amount for b in clean_bets)
+            if total > cap:
+                # Trim tail tickets if even 100 yen each exceeds the cap
+                max_tickets = cap // 100
+                if len(clean_bets) > max_tickets:
+                    clean_bets = clean_bets[:max_tickets]
+                    total = sum(b.amount for b in clean_bets)
+                if total > cap:
+                    scale = cap / total
+                    scaled = [max(100, (int(b.amount * scale) // 100) * 100) for b in clean_bets]
+                    # Guarantee exact sum <= cap by reducing largest tickets in 100-yen steps
+                    while sum(scaled) > cap:
+                        idx = max(range(len(scaled)), key=lambda i: scaled[i])
+                        if scaled[idx] <= 100:
+                            break
+                        scaled[idx] -= 100
+                    for b, amt in zip(clean_bets, scaled):
+                        b.amount = amt
+        elif cap < 100:
+            clean_bets = []
 
     if decision == "BUY" and not clean_bets:
         decision = "SKIP"

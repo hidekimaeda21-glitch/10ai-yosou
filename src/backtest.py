@@ -33,9 +33,9 @@ from src.gemini_client import (
     is_rate_limit_error,
 )
 from src.learning import update_learning_memory
-from src.models import LearningMemory, RaceInfo, RacePrediction, RaceResult, RaceSettlement
+from src.models import LearningMemory, PastRun, RaceInfo, RacePrediction, RaceResult, RaceSettlement
 from src.sample_data import build_sample_races, build_sample_results
-from src.scraper import NetkeibaScraper
+from src.scraper import NetkeibaScraper, classify_running_style
 from src.settlement import is_ticket_hit, settle_race
 from src.storage import default_learning_memory, load_json, save_json
 
@@ -281,6 +281,57 @@ def discover_target_races(
     return all_races
 
 
+def enrich_race_from_horse_cache(
+    race: RaceInfo,
+    cache_dir: Path,
+    scraper: NetkeibaScraper | None = None,
+    allow_network: bool = True,
+) -> RaceInfo:
+    """Enrich missing pedigree and strictly pre-race past runs from cached db.netkeiba horse profiles."""
+    race_ymd = normalize_ymd(race.race_date)
+    if not race_ymd:
+        return race
+
+    horses_cache_dir = cache_dir / "horses"
+    for horse in race.horses:
+        needs_pedigree = not horse.sire or not horse.damsire
+        needs_past = not horse.past_runs
+        if not horse.horse_id or (not needs_pedigree and not needs_past):
+            continue
+
+        profile_path = horses_cache_dir / f"{horse.horse_id}.json"
+        profile = load_json(profile_path)
+        if profile is None and allow_network and scraper is not None:
+            profile = scraper.fetch_horse_profile(horse.horse_id)
+            if profile and (profile.get("sire") or profile.get("past_runs")):
+                save_json(profile_path, profile)
+
+        if not profile:
+            continue
+
+        if not horse.sire and profile.get("sire"):
+            horse.sire = str(profile["sire"])
+        if not horse.damsire and profile.get("damsire"):
+            horse.damsire = str(profile["damsire"])
+
+        if not horse.past_runs and profile.get("past_runs"):
+            pre_race_runs: list[PastRun] = []
+            for raw_run in profile["past_runs"]:
+                run = PastRun.model_validate(raw_run)
+                run_ymd = normalize_ymd(run.date)
+                # CRITICAL anti-leakage filter: strictly before race_date only
+                if run_ymd and run_ymd < race_ymd:
+                    run.date = run_ymd
+                    pre_race_runs.append(run)
+            pre_race_runs.sort(key=lambda r: r.date, reverse=True)
+            horse.past_runs = pre_race_runs[:5]
+
+        if not horse.running_style and horse.past_runs:
+            horse.running_style = classify_running_style(horse.past_runs)
+
+    return race
+
+
 def load_or_fetch_race_bundle(
     race_meta: dict[str, Any],
     cache_dir: Path,
@@ -292,13 +343,19 @@ def load_or_fetch_race_bundle(
     race_cache = cache_dir / "races" / f"{rid}.json"
     cached = load_json(race_cache)
     if cached and cached.get("race") and cached.get("result"):
-        return (
-            RaceInfo.model_validate(cached["race"]),
-            RaceResult.model_validate(cached["result"]),
-        )
+        race_info = RaceInfo.model_validate(cached["race"])
+        race_result = RaceResult.model_validate(cached["result"])
+        # Backfill missing pedigree/past runs if cached race has horse_ids
+        if any(h.horse_id and (not h.sire or not h.past_runs) for h in race_info.horses):
+            enrich_race_from_horse_cache(race_info, cache_dir, scraper=scraper, allow_network=True)
+            save_json(
+                race_cache,
+                {"race": race_info.model_dump(), "result": race_result.model_dump()},
+            )
+        return race_info, race_result
 
-    race_info: RaceInfo | None = None
-    race_result: RaceResult | None = None
+    race_info = None
+    race_result = None
 
     try:
         race_info = scraper.fetch_race_card(rid, ymd)
@@ -317,6 +374,9 @@ def load_or_fetch_race_bundle(
             race_info = db_info
         if db_result is not None and (race_result is None or not race_result.payouts):
             race_result = db_result
+
+    if race_info is not None and race_info.horses:
+        enrich_race_from_horse_cache(race_info, cache_dir, scraper=scraper, allow_network=True)
 
     if race_info is not None and race_result is not None:
         save_json(

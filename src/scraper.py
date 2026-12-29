@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 import time
@@ -21,6 +22,47 @@ from src.config import (
     TARGET_RACE_NUMBERS,
 )
 from src.models import HorseEntry, PastRun, RaceInfo, RaceResult, TrackCondition, Win5Result
+
+_JRA_VENUE_LIST: tuple[str, ...] = tuple(JRA_VENUE_CODES.values())
+
+
+def _extract_horse_id(href: str) -> str:
+    """Extract 10-digit netkeiba horse_id from /horse/{id}/ link."""
+    if not href:
+        return ""
+    m = re.search(r"/horse/(?:ped/)?(\d{8,12})", href)
+    return m.group(1) if m else ""
+
+
+def classify_running_style(past_runs: list[PastRun]) -> str:
+    """Classify running style (逃げ/先行/差し/追込) from up to 4 recent passing orders."""
+    raw_positions: list[int] = []
+    rel_positions: list[float] = []
+
+    for run in past_runs[:4]:
+        po = (run.passing_order or "").strip()
+        if not po:
+            continue
+        nums = [int(x) for x in re.findall(r"\d+", po)]
+        if not nums:
+            continue
+        first_pos = nums[0]
+        runners = run.runners if (run.runners and run.runners > 0) else 14
+        raw_positions.append(first_pos)
+        rel_positions.append(first_pos / runners)
+
+    if not raw_positions:
+        return ""
+
+    avg_raw = sum(raw_positions) / len(raw_positions)
+    avg_rel = sum(rel_positions) / len(rel_positions)
+    if avg_raw <= 1.6:
+        return "逃げ"
+    if avg_rel <= 0.35 or avg_raw <= 4.5:
+        return "先行"
+    if avg_rel <= 0.72 or avg_raw <= 10.0:
+        return "差し"
+    return "追込"
 
 
 def _setup_scraper_logger() -> logging.Logger:
@@ -266,6 +308,18 @@ class NetkeibaScraper:
         cond_match = re.search(r"馬場\s*:\s*([^\s/]+)", data01_text)
         condition = cond_match.group(1) if cond_match else "良"
 
+        # Header-aware column index for 斤量 (prevents grabbing checkbox or sex/age td.Txt_C)
+        kinryo_col_idx: int | None = None
+        for header_tr in soup.select("table.Shutuba_Table tr"):
+            ths = header_tr.select("th")
+            if ths:
+                for idx, th in enumerate(ths):
+                    if "斤量" in th.get_text(strip=True):
+                        kinryo_col_idx = idx
+                        break
+                if kinryo_col_idx is not None:
+                    break
+
         horses: list[HorseEntry] = []
         for row in soup.select("tr.HorseList"):
             hno_el = row.select_one("td[class^='Umaban']")
@@ -275,15 +329,37 @@ class NetkeibaScraper:
             horse_no = _parse_int(hno_el.get_text(strip=True))
             if horse_no is None:
                 continue
+            horse_link = row.select_one(".HorseName a[href*='/horse/']")
+            horse_id = _extract_horse_id(horse_link.get("href", "")) if horse_link else ""
             frame_el = row.select_one("td[class^='Waku']")
             frame_no = _parse_int(frame_el.get_text(strip=True), 1) or 1
             barei_el = row.select_one(".Barei")
-            kinryo_el = row.select_one("td.Txt_C")
+
+            # Accurate 斤量 lookup: header column index first, then validated td.Txt_C scan
+            weight_carried = 55.0
+            row_tds = row.select("td")
+            kinryo_found = False
+            if kinryo_col_idx is not None and kinryo_col_idx < len(row_tds):
+                k_txt = row_tds[kinryo_col_idx].get_text(strip=True)
+                if re.fullmatch(r"\d{2}(?:\.\d)?", k_txt):
+                    val = float(k_txt)
+                    if 48.0 <= val <= 65.0:
+                        weight_carried = val
+                        kinryo_found = True
+            if not kinryo_found:
+                for td in row.select("td.Txt_C"):
+                    t_txt = td.get_text(strip=True)
+                    if re.fullmatch(r"\d{2}(?:\.\d)?", t_txt):
+                        val = float(t_txt)
+                        if 48.0 <= val <= 65.0:
+                            weight_carried = val
+                            break
+
             jockey_el = row.select_one(".Jockey a, .Jockey")
             trainer_el = row.select_one(".Trainer a, .Trainer")
             weight_el = row.select_one(".Weight")
             odds_el = row.select_one(".Popular .Odds, span[id^='odds-']")
-            pop_el = row.select_one(".Popular_Ninki")
+            pop_el = row.select_one(".Popular_Ninki, span[id^='ninki-']")
 
             horse_weight = None
             weight_diff = None
@@ -296,11 +372,12 @@ class NetkeibaScraper:
 
             horses.append(
                 HorseEntry(
+                    horse_id=horse_id,
                     horse_no=horse_no,
                     frame_no=frame_no,
                     horse_name=name_cell.get_text(" ", strip=True),
                     sex_age=barei_el.get_text(strip=True) if barei_el else "",
-                    weight_carried=_parse_float(kinryo_el.get_text(strip=True), 55.0) if kinryo_el else 55.0,
+                    weight_carried=weight_carried,
                     jockey=jockey_el.get_text(strip=True) if jockey_el else "",
                     trainer=trainer_el.get_text(strip=True) if trainer_el else "",
                     horse_weight=horse_weight,
@@ -310,14 +387,43 @@ class NetkeibaScraper:
                 )
             )
 
+        # Fetch public win odds JSON API if any horse is missing win_odds (shutuba loads odds via JS)
+        if any(h.win_odds is None for h in horses):
+            odds_map = self.fetch_jra_win_odds(race_id)
+            if odds_map:
+                for h in horses:
+                    if h.horse_no in odds_map:
+                        odds_val, pop_val = odds_map[h.horse_no]
+                        if h.win_odds is None:
+                            h.win_odds = odds_val
+                        if h.popularity is None and pop_val is not None:
+                            h.popularity = pop_val
+
         # Optional past-runs enrichment (best effort)
         try:
-            past_map = self._fetch_past_runs(race_id)
+            past_map = self._fetch_past_runs_rich(race_id)
             for h in horses:
                 if h.horse_no in past_map:
-                    h.past_runs = past_map[h.horse_no]
+                    info = past_map[h.horse_no]
+                    if info.get("past_runs"):
+                        h.past_runs = info["past_runs"]
+                    if not h.sire and info.get("sire"):
+                        h.sire = info["sire"]
+                    if not h.damsire and info.get("damsire"):
+                        h.damsire = info["damsire"]
+                    if h.win_odds is None and info.get("win_odds") is not None:
+                        h.win_odds = info["win_odds"]
+                    if h.popularity is None and info.get("popularity") is not None:
+                        h.popularity = info["popularity"]
+                    if not h.horse_id and info.get("horse_id"):
+                        h.horse_id = info["horse_id"]
         except Exception as exc:
             self.logger.warning("Past runs enrichment skipped for %s: %s", race_id, exc)
+
+        # Classify running style from past passing orders when empty
+        for h in horses:
+            if not h.running_style and h.past_runs:
+                h.running_style = classify_running_style(h.past_runs)
 
         return RaceInfo(
             race_id=race_id,
@@ -340,50 +446,197 @@ class NetkeibaScraper:
             horses=sorted(horses, key=lambda h: h.horse_no),
         )
 
-    def _fetch_past_runs(self, race_id: str) -> dict[int, list[PastRun]]:
-        url = f"{self.BASE_URL}/race/shutuba_past.html?race_id={race_id}"
-        html = self.http.get_html(url)
+    @staticmethod
+    def parse_jra_win_odds_json(raw_text: str) -> dict[int, tuple[float, int | None]]:
+        """Parse netkeiba api_get_jra_odds.html JSON into {horse_no: (win_odds, popularity)}."""
+        text = (raw_text or "").strip()
+        if not text:
+            return {}
+        try:
+            payload = json.loads(text)
+        except json.JSONDecodeError:
+            # Handle optional JSONP wrapper
+            m = re.search(r"(\{.*\})", text, re.DOTALL)
+            if not m:
+                return {}
+            try:
+                payload = json.loads(m.group(1))
+            except json.JSONDecodeError:
+                return {}
+
+        if not isinstance(payload, dict):
+            return {}
+        data = payload.get("data")
+        if isinstance(data, str):
+            try:
+                data = json.loads(data)
+            except json.JSONDecodeError:
+                return {}
+        if not isinstance(data, dict):
+            return {}
+
+        odds_root = data.get("odds")
+        if not isinstance(odds_root, dict):
+            return {}
+        win_block = odds_root.get("1")
+        if not isinstance(win_block, dict):
+            return {}
+
+        out: dict[int, tuple[float, int | None]] = {}
+        for k, val in win_block.items():
+            hno = _parse_int(str(k))
+            if hno is None or not isinstance(val, (list, tuple)) or not val:
+                continue
+            odds_val = _parse_float(str(val[0]))
+            if odds_val is None or odds_val <= 0:
+                continue
+            pop_val = _parse_int(str(val[2])) if len(val) >= 3 else None
+            out[hno] = (odds_val, pop_val)
+        return out
+
+    def fetch_jra_win_odds(self, race_id: str) -> dict[int, tuple[float, int | None]]:
+        """Fetch live/latest JRA single-win odds & popularity from netkeiba public JSON API."""
+        url = (
+            f"{self.BASE_URL}/api/api_get_jra_odds.html"
+            f"?pid=api_get_jra_odds&input=UTF-8&output=json&race_id={race_id}"
+            "&type=1&action=init&sort=odds&compress=0"
+        )
+        try:
+            raw = self.http.get_html(url)
+        except Exception as exc:
+            self.logger.warning("JRA odds API fetch failed for %s: %s", race_id, exc)
+            return {}
+        return self.parse_jra_win_odds_json(raw)
+
+    @staticmethod
+    def parse_shutuba_past(html: str) -> dict[int, dict[str, Any]]:
+        """Parse shutuba_past.html into rich past runs, optional pedigree, and odds per horse_no."""
         soup = BeautifulSoup(html, "lxml")
-        result: dict[int, list[PastRun]] = {}
+        result: dict[int, dict[str, Any]] = {}
         for row in soup.select("tr.HorseList"):
-            hno_el = row.select_one("td.Waku ~ td.Umaban, td[class^='Umaban'], td.Txt_C")
+            hno_el = row.select_one("td[class^='Umaban'], td.Waku ~ td.Umaban, td.Txt_C")
             if not hno_el:
                 continue
             hno = _parse_int(hno_el.get_text(strip=True))
             if hno is None:
                 continue
+
+            horse_link = row.select_one(".Horse02 a[href*='/horse/'], .HorseName a[href*='/horse/'], a[href*='/horse/']")
+            horse_id = _extract_horse_id(horse_link.get("href", "")) if horse_link else ""
+
+            sire_el = row.select_one(".Horse01")
+            damsire_el = row.select_one(".Horse04")
+            sire = sire_el.get_text(" ", strip=True) if sire_el else ""
+            damsire = damsire_el.get_text(" ", strip=True).strip("()") if damsire_el else ""
+            if damsire.startswith("母父"):
+                damsire = damsire.replace("母父", "").strip(":： ")
+
+            odds_el = row.select_one(".Popular .Odds, .Odds_Ninki .Odds, span[id^='odds-']")
+            pop_el = row.select_one(".Popular_Ninki, span[id^='ninki-']")
+            win_odds = _parse_float(odds_el.get_text(strip=True)) if odds_el else None
+            popularity = _parse_int(pop_el.get_text(strip=True)) if pop_el else None
+
             runs: list[PastRun] = []
-            for cell in row.select("td.Past")[:4]:
+            for cell in row.select("td.Past")[:5]:
                 txt = cell.get_text(" ", strip=True)
                 if not txt:
                     continue
-                data01_el = cell.select_one(".Data01")
-                data01_txt = data01_el.get_text(" ", strip=True) if data01_el else txt
-                date_m = re.search(r"(20\d{2})[./\-](\d{1,2})[./\-](\d{1,2})", data01_txt)
+                d1_el = cell.select_one(".Data01")
+                d1 = d1_el.get_text(" ", strip=True) if d1_el else txt
+                d2_el = cell.select_one(".Data02")
+                d2 = d2_el.get_text(" ", strip=True) if d2_el else ""
+                d3_el = cell.select_one(".Data03")
+                d3 = d3_el.get_text(" ", strip=True) if d3_el else ""
+                d5_el = cell.select_one(".Data05")
+                d5 = d5_el.get_text(" ", strip=True) if d5_el else ""
+                d6_el = cell.select_one(".Data06")
+                d6 = d6_el.get_text(" ", strip=True) if d6_el else ""
+
+                date_m = re.search(r"(20\d{2})[./\-](\d{1,2})[./\-](\d{1,2})", d1)
                 run_date = (
                     f"{date_m.group(1)}{int(date_m.group(2)):02d}{int(date_m.group(3)):02d}"
                     if date_m
                     else ""
                 )
+                venue = next((v for v in _JRA_VENUE_LIST if v in d1), "")
                 pos_el = cell.select_one(".Data01 .Num")
                 finish_pos = _parse_int(pos_el.get_text(strip=True)) if pos_el else None
-                last3f_m = re.search(r"\((\d{2}\.\d)\)", txt)
-                passing_m = re.search(r"(\d{1,2}(?:-\d{1,2})+)", txt)
-                dist_m = re.search(r"(芝|ダ|障)(\d{3,4})", txt)
+
+                runners_m = re.search(r"(\d{1,2})\s*頭", d3)
+                runners = int(runners_m.group(1)) if runners_m else None
+
+                jockey = ""
+                if d3:
+                    # Often "14頭 5番 1人気 ルメール 57.0"
+                    j_m = re.search(r"(?:\d+人気\s+)?([^\s\d]+(?:\.[^\s\d]+)?)\s+\d{2}(?:\.\d)?", d3)
+                    if j_m:
+                        jockey = j_m.group(1).strip()
+
+                dist_src = d5 or txt
+                dist_m = re.search(r"(芝|ダ|障)(\d{3,4})", dist_src)
+                surface = {"芝": "芝", "ダ": "ダート", "障": "障害"}.get(dist_m.group(1), "") if dist_m else ""
+                distance = int(dist_m.group(2)) if dist_m else 0
+
+                cond_m = re.search(r"(良|稍重|稍|重|不良|不)", d5 or txt)
+                cond_map = {"稍": "稍重", "不": "不良"}
+                track_cond = cond_map.get(cond_m.group(1), cond_m.group(1)) if cond_m else ""
+
+                time_m = re.search(r"(\d:\d{2}\.\d|\d{2}\.\d)", d5 or txt)
+                time_str = time_m.group(1) if time_m else ""
+
+                pass_src = d6 or txt
+                passing_m = re.search(r"(\d{1,2}(?:-\d{1,2})+)", pass_src)
+                passing_order = passing_m.group(1) if passing_m else ""
+
+                last3f_m = re.search(r"\((\d{2}\.\d)\)", pass_src) or re.search(r"\((\d{2}\.\d)\)", txt)
+                last_3f = float(last3f_m.group(1)) if last3f_m else None
+
+                margin = ""
+                margin_m = re.search(r"\(\s*([+\-]?\d+\.\d+)\s*\)\s*$", d6)
+                if margin_m:
+                    margin = margin_m.group(1)
+                else:
+                    alt_margin = re.search(r"差[:：]?\s*([+\-]?\d+\.\d+)", txt)
+                    if alt_margin:
+                        margin = alt_margin.group(1)
+
                 runs.append(
                     PastRun(
                         date=run_date,
-                        race_name=txt[:40],
-                        surface={"芝": "芝", "ダ": "ダート", "障": "障害"}.get(dist_m.group(1), "") if dist_m else "",
-                        distance=int(dist_m.group(2)) if dist_m else 0,
+                        venue=venue,
+                        race_name=(d2 or txt)[:40],
+                        surface=surface,
+                        distance=distance,
+                        track_condition=track_cond,
                         finish_pos=finish_pos,
-                        last_3f=float(last3f_m.group(1)) if last3f_m else None,
-                        passing_order=passing_m.group(1) if passing_m else "",
+                        runners=runners,
+                        time_str=time_str,
+                        margin=margin,
+                        last_3f=last_3f,
+                        passing_order=passing_order,
+                        jockey=jockey,
                     )
                 )
-            if runs:
-                result[hno] = runs
+
+            result[hno] = {
+                "horse_id": horse_id,
+                "sire": sire,
+                "damsire": damsire,
+                "win_odds": win_odds,
+                "popularity": popularity,
+                "past_runs": runs,
+            }
         return result
+
+    def _fetch_past_runs_rich(self, race_id: str) -> dict[int, dict[str, Any]]:
+        url = f"{self.BASE_URL}/race/shutuba_past.html?race_id={race_id}"
+        html = self.http.get_html(url)
+        return self.parse_shutuba_past(html)
+
+    def _fetch_past_runs(self, race_id: str) -> dict[int, list[PastRun]]:
+        """Backward-compatible wrapper returning {horse_no: [PastRun, ...]}."""
+        rich = self._fetch_past_runs_rich(race_id)
+        return {hno: info["past_runs"] for hno, info in rich.items() if info.get("past_runs")}
 
     def fetch_race_result(self, race_id: str, race_date: str) -> RaceResult | None:
         """Fetch race finishing order and payout table."""
@@ -671,6 +924,12 @@ class NetkeibaScraper:
             if horse_no is None or not horse_name:
                 continue
 
+            horse_id = ""
+            if idx_name is not None and idx_name < len(tds):
+                h_link = tds[idx_name].select_one("a[href*='/horse/']")
+                if h_link:
+                    horse_id = _extract_horse_id(h_link.get("href", ""))
+
             frame_no = _parse_int(cell(idx_frame), 1) or 1
             wt_txt = cell(idx_body)
             horse_weight = None
@@ -685,6 +944,7 @@ class NetkeibaScraper:
             popularity = _parse_int(cell(idx_pop))
             horses.append(
                 HorseEntry(
+                    horse_id=horse_id,
                     horse_no=horse_no,
                     frame_no=frame_no,
                     horse_name=horse_name,
@@ -793,4 +1053,120 @@ class NetkeibaScraper:
             else None
         )
         return race_info, race_result
+
+    def fetch_horse_profile(self, horse_id: str) -> dict[str, Any]:
+        """Fetch horse pedigree (sire/damsire) and past race history from db.netkeiba.com."""
+        if not horse_id:
+            return {"horse_id": "", "sire": "", "damsire": "", "past_runs": []}
+        url = f"https://db.netkeiba.com/horse/{horse_id}/"
+        try:
+            html = self.http.get_html(url)
+        except Exception as exc:
+            self.logger.warning("Failed to fetch horse profile for %s: %s", horse_id, exc)
+            return {"horse_id": horse_id, "sire": "", "damsire": "", "past_runs": []}
+        return self.parse_horse_profile(html, horse_id=horse_id)
+
+    @staticmethod
+    def parse_horse_profile(html: str, horse_id: str = "") -> dict[str, Any]:
+        """Parse db.netkeiba.com/horse/{id}/ HTML into sire, damsire, and PastRun dicts."""
+        soup = BeautifulSoup(html, "lxml")
+
+        # Pedigree from table.blood_table (row 0 td 0 = sire, row 2 td 1 = damsire)
+        sire = ""
+        damsire = ""
+        blood_table = soup.select_one("table.blood_table")
+        if blood_table:
+            rows = blood_table.select("tr")
+            if len(rows) >= 1:
+                tds0 = rows[0].select("td")
+                if tds0:
+                    sire = tds0[0].get_text(" ", strip=True)
+            if len(rows) >= 3:
+                tds2 = rows[2].select("td")
+                if len(tds2) >= 2:
+                    damsire = tds2[1].get_text(" ", strip=True)
+                elif tds2:
+                    damsire = tds2[0].get_text(" ", strip=True)
+
+        # Past runs from table.db_h_race_results (header-driven)
+        past_runs: list[dict[str, Any]] = []
+        res_table = soup.select_one("table.db_h_race_results")
+        if res_table:
+            header_tr = res_table.select_one("tr")
+            headers = [th.get_text(strip=True) for th in header_tr.select("th")] if header_tr else []
+
+            def cidx(*names: str) -> int | None:
+                for n in names:
+                    for i, h in enumerate(headers):
+                        if n == h or n in h:
+                            return i
+                return None
+
+            idx_date = cidx("日付")
+            idx_venue = cidx("開催")
+            idx_race = cidx("レース名")
+            idx_runners = cidx("頭数")
+            idx_rank = cidx("着順")
+            idx_jockey = cidx("騎手")
+            idx_dist = cidx("距離")
+            idx_cond = cidx("馬場")
+            idx_time = cidx("タイム")
+            idx_margin = cidx("着差")
+            idx_passing = cidx("通過")
+            idx_pace = cidx("ペース")
+            idx_last3f = cidx("上り", "上がり")
+            idx_wt = cidx("馬体重")
+            idx_odds = cidx("単勝")
+
+            for tr in res_table.select("tbody tr") or res_table.select("tr")[1:]:
+                tds = tr.select("td")
+                if not tds or len(tds) < 5:
+                    continue
+
+                def cell(i: int | None) -> str:
+                    if i is None or i >= len(tds):
+                        return ""
+                    return tds[i].get_text(" ", strip=True)
+
+                raw_date = cell(idx_date)
+                dm = re.search(r"(20\d{2})[/.\-](\d{1,2})[/.\-](\d{1,2})", raw_date)
+                if not dm:
+                    continue
+                run_date = f"{dm.group(1)}{int(dm.group(2)):02d}{int(dm.group(3)):02d}"
+
+                raw_dist = cell(idx_dist)
+                dist_m = re.search(r"(芝|ダ|障)(\d{3,4})", raw_dist)
+                surface = {"芝": "芝", "ダ": "ダート", "障": "障害"}.get(dist_m.group(1), "") if dist_m else ""
+                distance = int(dist_m.group(2)) if dist_m else 0
+
+                venue_raw = cell(idx_venue)
+                venue = next((v for v in _JRA_VENUE_LIST if v in venue_raw), venue_raw[:4])
+
+                run = PastRun(
+                    date=run_date,
+                    venue=venue,
+                    race_name=cell(idx_race)[:40],
+                    surface=surface,
+                    distance=distance,
+                    track_condition=cell(idx_cond),
+                    finish_pos=_parse_int(cell(idx_rank)),
+                    runners=_parse_int(cell(idx_runners)),
+                    time_str=cell(idx_time),
+                    margin=cell(idx_margin),
+                    last_3f=_parse_float(cell(idx_last3f)),
+                    passing_order=cell(idx_passing),
+                    pace_note=cell(idx_pace),
+                    horse_weight=cell(idx_wt),
+                    jockey=cell(idx_jockey),
+                    odds=_parse_float(cell(idx_odds)),
+                )
+                past_runs.append(run.model_dump())
+
+        return {
+            "horse_id": horse_id,
+            "sire": sire,
+            "damsire": damsire,
+            "past_runs": past_runs,
+        }
+
 

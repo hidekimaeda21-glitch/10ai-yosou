@@ -29,6 +29,7 @@ class PastRun(BaseModel):
 
 
 class HorseEntry(BaseModel):
+    horse_id: str = ""
     horse_no: int
     frame_no: int = 1
     horse_name: str

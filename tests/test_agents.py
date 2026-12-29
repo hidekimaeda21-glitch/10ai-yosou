@@ -128,3 +128,86 @@ def test_chair_payload_includes_consensus_metrics() -> None:
     assert "avg_specialist_confidence" in cm
     assert sum(cm["top1_vote_counts"].values()) == 9
 
+
+def test_odds_blind_for_8_specialists_only_odds_ev_and_chair_see_odds() -> None:
+    import json
+    import re
+
+    race = build_single_sample_race()
+    client = MockGeminiClient()
+    run_race_meeting(race, client, default_learning_memory(), phase="morning")
+
+    for idx, agent in enumerate(SPECIALIST_AGENTS):
+        prompt = client.call_history[idx]["user_prompt"]
+        sys_prompt = client.call_history[idx]["system_prompt"]
+        match = re.search(r"```json\s*(\{.*?\})\s*```", prompt, re.DOTALL)
+        assert match is not None
+        payload = json.loads(match.group(1))
+        if agent["id"] == "odds_ev":
+            assert any("win_odds" in h for h in payload["horses"])
+            assert any("popularity" in h for h in payload["horses"])
+        else:
+            assert all("win_odds" not in h for h in payload["horses"]), f"win_odds leaked to {agent['id']}"
+            assert all("popularity" not in h for h in payload["horses"]), f"popularity leaked to {agent['id']}"
+            assert "オッズ・人気は意図的に非公開" in sys_prompt
+
+    # Chair AI MUST receive win_odds and popularity to cross-check pure ability vs EV
+    chair_prompt = client.call_history[9]["user_prompt"]
+    match_chair = re.search(r"```json\s*(\{.*?\})\s*```", chair_prompt, re.DOTALL)
+    assert match_chair is not None
+    chair_payload = json.loads(match_chair.group(1))
+    assert any("win_odds" in h for h in chair_payload["horses"])
+
+
+def test_specialist_role_differentiation_and_missing_data_prompt() -> None:
+    import json
+    import re
+
+    from src.agents import _chair_system_prompt, _specialist_system_prompt, build_race_context
+
+    race = build_single_sample_race()
+    track_ctx = json.loads(build_race_context(race, "track_weather"))
+    course_ctx = json.loads(build_race_context(race, "course_draw"))
+    pace_ctx = json.loads(build_race_context(race, "pace_flow"))
+
+    assert "same_surface_runs" in track_ctx["horses"][0]
+    assert "heavy_track_runs" in track_ctx["horses"][0]
+    assert "draw_zone" in course_ctx["horses"][0]
+    assert "same_venue_runs" in course_ctx["horses"][0]
+    assert "same_distance_runs" in course_ctx["horses"][0]
+    assert "pace_distribution" in pace_ctx["race"]
+    assert "recent_passing_orders" in pace_ctx["horses"][0]
+
+    # Missing-data neutrality rule & anti-torigami guidance
+    sp_prompt = _specialist_system_prompt(SPECIALIST_AGENTS[0])
+    assert "推測・創作せず中立評価" in sp_prompt
+    chair_prompt = _chair_system_prompt()
+    assert "トリガミ回避" in chair_prompt
+    assert "合成オッズ" in chair_prompt
+
+
+def test_sanitize_chair_merges_duplicate_bets_and_caps_total_stake() -> None:
+    race = build_single_sample_race()
+    raw = {
+        "decision": "BUY",
+        "confidence": 82,
+        "marks": {"◎": {"horse_no": 1}},
+        "recommended_bets": [
+            {"bet_type": "ワイド", "horses": [3, 1], "amount": 2000, "rationale": "本線A"},
+            {"bet_type": "ワイド", "horses": [1, 3], "amount": 1500, "rationale": "重複B"},
+            {"bet_type": "馬連", "horses": [1, 2], "amount": 2500, "rationale": "馬連本線"},
+            {"bet_type": "単勝", "horses": [1], "amount": 2000, "rationale": "単勝"},
+        ],
+    }
+    decision = sanitize_chair_decision(raw, race, max_total_stake=5000)
+    assert decision.decision == "BUY"
+    # Duplicate ワイド 1-3 merged -> total 3 unique tickets
+    assert len(decision.recommended_bets) == 3
+    combos = [(b.bet_type, b.combination) for b in decision.recommended_bets]
+    assert combos == [("ワイド", "1-3"), ("馬連", "1-2"), ("単勝", "1")]
+    # Total capped <= 5000 and exact multiple of 100
+    assert decision.total_stake == sum(b.amount for b in decision.recommended_bets)
+    assert decision.total_stake <= 5000
+    assert all(b.amount >= 100 and b.amount % 100 == 0 for b in decision.recommended_bets)
+
+
