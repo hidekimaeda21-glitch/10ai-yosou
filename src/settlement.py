@@ -206,7 +206,7 @@ def update_performance_stats(
 
     # Aggregate WIN5 stats
     w5_days = 0
-    w5_hits = {"compact": 0, "standard": 0, "wide": 0}
+    w5_hits = {"compact": 0, "select16": 0, "standard": 0, "wide": 0}
     w5_stake = 0
     w5_return = 0
     for d in history:
@@ -239,6 +239,7 @@ def update_performance_stats(
         win5_stats={
             "total_days": w5_days,
             "compact_hits": w5_hits["compact"],
+            "select16_hits": w5_hits["select16"],
             "standard_hits": w5_hits["standard"],
             "wide_hits": w5_hits["wide"],
             "total_stake": w5_stake,

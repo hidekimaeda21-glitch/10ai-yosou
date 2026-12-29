@@ -111,18 +111,19 @@ def _win5_system_prompt() -> str:
     return (
         "[ROLE:WIN5]\n"
         "あなたはJRAのWIN5予想プランナーAIです。\n"
-        "5レースそれぞれの10AI会議結果・自信度・候補馬をもとに、予算別・点数別の3プランを作成してください。\n"
-        "1. `compact`（少点数プラン）: 目安 1,000円前後（4〜16点）。自信度が高いレースを1点固定。\n"
-        "2. `standard`（標準プラン）: 目安 3,000円前後（18〜42点）。バランス重視。\n"
-        "3. `wide`（広めプラン）: 目安 5,000円〜10,000円前後（45〜108点）。穴・波乱まで網羅。\n"
+        "5レースそれぞれの10AI会議結果・自信度・候補馬をもとに、予算別・点数別の4プランを作成してください。\n"
+        "1. `compact`（少点数プラン）: 目安 800円前後（4〜16点）。自信度が高い2鞍を1点固定。\n"
+        "2. `select16`（厳選16点プラン）: 固定 1,600円（16点）。最も自信度の高い1鞍を1頭固定、残り4鞍を2頭ずつ（1×2×2×2×2=16点）。コスパ重視。\n"
+        "3. `standard`（標準プラン）: 目安 3,200円前後（18〜42点）。バランス重視。\n"
+        "4. `wide`（広めプラン）: 目安 7,200円前後（45〜108点）。穴・波乱まで網羅。\n"
         "点数は 5レースそれぞれの選定頭数の積 × 100円 です。\n"
         "出力は必ず以下のJSON形式のみとしてください。\n"
         "{\n"
         '  "plans": [\n'
         "    {\n"
-        '      "plan_id": "compact" | "standard" | "wide",\n'
+        '      "plan_id": "compact" | "select16" | "standard" | "wide",\n'
         '      "name": "プラン名",\n'
-        '      "strategy_label": "本命寄り / バランス重視 / 穴狙い 等",\n'
+        '      "strategy_label": "本命寄り / コスパ重視 / バランス重視 / 穴狙い 等",\n'
         '      "concept": "狙いの簡潔な説明（60字以内）",\n'
         '      "legs": [\n'
         '        {"leg_no": 1, "race_id": "...", "horses": [{"horse_no": 整数, "horse_name": "馬名"}]}\n'
@@ -141,12 +142,23 @@ def _normalize_plan(
 ) -> Win5Plan:
     defaults = {
         "compact": ("少点数プラン", "本命寄り", "自信度の高い軸を固定し少点数で的中を狙う。"),
+        "select16": (
+            "厳選16点プラン",
+            "コスパ重視",
+            "最も自信度の高い1鞍を1頭固定し、残り4鞍を2頭ずつカバーする実戦・コスパ重視プラン。",
+        ),
         "standard": ("標準プラン", "バランス重視", "軸と混戦を見極めて配分する王道プラン。"),
         "wide": ("広めプラン", "穴狙い・波乱対応", "伏兵まで押さえて高配当決着を取り切る。"),
     }
     def_name, def_label, def_concept = defaults[plan_id]
     bounds = WIN5_PLAN_BOUNDS[plan_id]
     raw_legs = {int(l.get("leg_no", i + 1)): l for i, l in enumerate(raw_plan.get("legs") or []) if isinstance(l, dict)}
+
+    fixed_idx = (
+        max(range(len(win5_preds)), key=lambda i: (win5_preds[i].chair_decision.confidence, -i))
+        if (plan_id == "select16" and win5_preds)
+        else -1
+    )
 
     legs: list[Win5LegPick] = []
     for idx, pred in enumerate(win5_preds):
@@ -173,8 +185,19 @@ def _normalize_plan(
                         "mark": marks.get(no, ""),
                     }
                 )
-        if not selected and candidates_per_leg[idx]:
+
+        if plan_id == "select16":
+            target_n = min(len(valid_horses), 1 if idx == fixed_idx else 2)
+            for cand in candidates_per_leg[idx]:
+                if len(selected) >= target_n:
+                    break
+                if cand["horse_no"] not in seen:
+                    seen.add(cand["horse_no"])
+                    selected.append(cand)
+            selected = selected[:target_n]
+        elif not selected and candidates_per_leg[idx]:
             selected.append(candidates_per_leg[idx][0])
+
         legs.append(
             Win5LegPick(
                 leg_no=idx + 1,
@@ -190,40 +213,50 @@ def _normalize_plan(
     def combos(ls: list[Win5LegPick]) -> int:
         return math.prod(len(l.horses) for l in ls) if ls else 0
 
-    while combos(legs) * 100 > bounds["max_cost"]:
-        # Trim 1 horse from the leg with the most selections (keeping >= 1)
-        trimmable = [l for l in legs if len(l.horses) > 1]
-        if not trimmable:
-            break
-        target = max(
-            trimmable,
-            key=lambda l: (len(l.horses), win5_preds[l.leg_no - 1].chair_decision.confidence),
-        )
-        target.horses.pop()
-
-    while combos(legs) * 100 < bounds["min_cost"]:
-        # Add 1 candidate to the lowest-confidence leg with room
-        expandable = [
-            l for l in legs if len(l.horses) < min(4, len(candidates_per_leg[l.leg_no - 1]))
-        ]
-        if not expandable:
-            break
-        target = min(
-            expandable,
-            key=lambda l: (len(l.horses), win5_preds[l.leg_no - 1].chair_decision.confidence),
-        )
-        existing_nos = {h["horse_no"] for h in target.horses}
-        for cand in candidates_per_leg[target.leg_no - 1]:
-            if cand["horse_no"] not in existing_nos:
-                target.horses.append(cand)
+    if plan_id != "select16":
+        while combos(legs) * 100 > bounds["max_cost"]:
+            # Trim 1 horse from the leg with the most selections (keeping >= 1)
+            trimmable = [l for l in legs if len(l.horses) > 1]
+            if not trimmable:
                 break
+            target = max(
+                trimmable,
+                key=lambda l: (len(l.horses), win5_preds[l.leg_no - 1].chair_decision.confidence),
+            )
+            target.horses.pop()
+
+        while combos(legs) * 100 < bounds["min_cost"]:
+            # Add 1 candidate to the lowest-confidence leg with room
+            expandable = [
+                l for l in legs if len(l.horses) < min(4, len(candidates_per_leg[l.leg_no - 1]))
+            ]
+            if not expandable:
+                break
+            target = min(
+                expandable,
+                key=lambda l: (len(l.horses), win5_preds[l.leg_no - 1].chair_decision.confidence),
+            )
+            existing_nos = {h["horse_no"] for h in target.horses}
+            for cand in candidates_per_leg[target.leg_no - 1]:
+                if cand["horse_no"] not in existing_nos:
+                    target.horses.append(cand)
+                    break
 
     total_combos = combos(legs)
+    if plan_id == "select16":
+        plan_name = def_name
+        plan_label = def_label
+        plan_concept = def_concept
+    else:
+        plan_name = str(raw_plan.get("name") or def_name)
+        plan_label = str(raw_plan.get("strategy_label") or def_label)
+        plan_concept = str(raw_plan.get("concept") or def_concept)
+
     return Win5Plan(
         plan_id=plan_id,  # type: ignore[arg-type]
-        name=str(raw_plan.get("name") or def_name),
-        strategy_label=str(raw_plan.get("strategy_label") or def_label),
-        concept=str(raw_plan.get("concept") or def_concept),
+        name=plan_name,
+        strategy_label=plan_label,
+        concept=plan_concept,
         legs=legs,
         combinations=total_combos,
         total_cost=total_combos * 100,
@@ -238,7 +271,7 @@ def generate_win5_plans(
     learning_memory: LearningMemory,
     model: str = GEMINI_CHAIR_MODEL,
 ) -> Win5Prediction:
-    """Generate 3 WIN5 budget/combination plans from 5 race predictions."""
+    """Generate 4 WIN5 budget/combination plans from 5 race predictions."""
     if len(win5_predictions) != 5:
         raise ValueError(f"WIN5 requires exactly 5 predictions, got {len(win5_predictions)}")
 
@@ -271,7 +304,7 @@ def generate_win5_plans(
         )
 
     user_prompt = (
-        "以下のWIN5対象5レースの10AI会議結果をもとに、3プランを作成してください。\n\n"
+        "以下のWIN5対象5レースの10AI会議結果をもとに、4プランを作成してください。\n\n"
         f"{format_learning_memory_for_prompt(learning_memory)}\n\n"
         f"```json\n{json.dumps({'race_date': race_date, 'legs': legs_payload}, ensure_ascii=False, indent=2)}\n```"
     )
@@ -279,7 +312,7 @@ def generate_win5_plans(
         system_prompt=_win5_system_prompt(),
         user_prompt=user_prompt,
         model=model,
-        max_output_tokens=1500,
+        max_output_tokens=1800,
     )
     raw_plans_map = {
         str(p.get("plan_id", "")): p
@@ -289,7 +322,7 @@ def generate_win5_plans(
 
     plans = [
         _normalize_plan(raw_plans_map.get(pid, {}), pid, win5_predictions, candidates_per_leg)
-        for pid in ("compact", "standard", "wide")
+        for pid in ("compact", "select16", "standard", "wide")
     ]
     return Win5Prediction(
         race_date=race_date,

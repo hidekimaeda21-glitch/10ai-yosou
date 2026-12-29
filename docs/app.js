@@ -424,11 +424,20 @@
     const win5 = data && data.win5;
     const frameColors = (data && data.frame_colors) || DEFAULT_FRAME_COLORS;
     const container = document.getElementById("win5-container");
+    const tabCountEl = document.getElementById("tab-win5-count");
 
     if (!win5 || !win5.plans || win5.plans.length === 0) {
+      if (tabCountEl) tabCountEl.textContent = "4プラン";
       container.innerHTML = `<div class="empty-state">この開催日のWIN5予想データはまだありません。</div>`;
       return;
     }
+
+    const PLAN_ORDER = { compact: 0, select16: 1, standard: 2, wide: 3 };
+    const sortedPlans = [...win5.plans].sort(
+      (a, b) => (PLAN_ORDER[a.plan_id] ?? 99) - (PLAN_ORDER[b.plan_id] ?? 99)
+    );
+    if (tabCountEl) tabCountEl.textContent = `${sortedPlans.length}プラン`;
+    const gridModClass = sortedPlans.length >= 4 ? "win5-plans-grid--4" : "win5-plans-grid--3";
 
     const predMeta = buildPredictionHorseMeta(data);
 
@@ -443,7 +452,7 @@
       )
       .join("");
 
-    const plansHtml = win5.plans
+    const plansHtml = sortedPlans
       .map((plan) => {
         const legsHtml = (plan.legs || [])
           .map((leg) => {
@@ -495,7 +504,7 @@
 
     container.innerHTML = `
       <div class="win5-targets">${targetsHtml}</div>
-      <div class="win5-plans-grid">${plansHtml}</div>
+      <div class="win5-plans-grid ${gridModClass}">${plansHtml}</div>
     `;
   }
 
@@ -624,12 +633,13 @@
           <div class="win5-kpi-tile">
             <div class="win5-kpi-label">WIN5 累計収支</div>
             <div class="win5-kpi-value tabular ${w5ProfitCls}">${formatSignedYen(w5Profit)}</div>
-            <div class="win5-kpi-sub">3プラン合計ベース</div>
+            <div class="win5-kpi-sub">全プラン合計ベース</div>
           </div>
           <div class="win5-kpi-tile">
             <div class="win5-kpi-label">プラン別 的中数</div>
             <div class="win5-kpi-hits tabular">
               <span>少点数 <strong>${esc(w5s.compact_hits || 0)}</strong></span>
+              <span>厳選16点 <strong>${esc(w5s.select16_hits || 0)}</strong></span>
               <span>標準 <strong>${esc(w5s.standard_hits || 0)}</strong></span>
               <span>広め <strong>${esc(w5s.wide_hits || 0)}</strong></span>
             </div>

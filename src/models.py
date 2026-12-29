@@ -129,7 +129,7 @@ class Win5LegPick(BaseModel):
 
 
 class Win5Plan(BaseModel):
-    plan_id: Literal["compact", "standard", "wide"]
+    plan_id: Literal["compact", "select16", "standard", "wide"]
     name: str
     strategy_label: str
     concept: str
@@ -227,6 +227,7 @@ class PerformanceStats(BaseModel):
         default_factory=lambda: {
             "total_days": 0,
             "compact_hits": 0,
+            "select16_hits": 0,
             "standard_hits": 0,
             "wide_hits": 0,
             "total_stake": 0,

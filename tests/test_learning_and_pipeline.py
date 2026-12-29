@@ -91,7 +91,7 @@ def test_end_to_end_demo_pipeline_writes_valid_json(tmp_path: Path, monkeypatch)
     dash = json.loads((docs_data_dir / "dashboard.json").read_text(encoding="utf-8"))
     assert dash["is_sample"] is True
     assert len(dash["predictions"]["races"]) == 8
-    assert len(dash["win5"]["plans"]) == 3
+    assert len(dash["win5"]["plans"]) == 4
     assert dash["performance"]["total_races"] == 8
     assert dash["learning_memory"]["total_reflections"] >= 1
     assert dash["learning_memory"]["is_sample"] is True

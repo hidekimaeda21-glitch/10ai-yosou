@@ -5,7 +5,7 @@
     "race_date": "20270109",
     "phase": "morning",
     "is_sample": true,
-    "updated_at": "2026-12-29T14:29:19+09:00",
+    "updated_at": "2026-12-29T20:09:58+09:00",
     "races": [
       {
         "race": {
@@ -31,6 +31,7 @@
           },
           "horses": [
             {
+              "horse_id": "",
               "horse_no": 1,
               "frame_no": 1,
               "horse_name": "アルタイルクロス",
@@ -91,6 +92,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 2,
               "frame_no": 2,
               "horse_name": "ヴァイスリージェント",
@@ -151,6 +153,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 3,
               "frame_no": 3,
               "horse_name": "カランドゥーラ",
@@ -211,6 +214,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 4,
               "frame_no": 4,
               "horse_name": "グロリアスマインド",
@@ -271,6 +275,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 5,
               "frame_no": 5,
               "horse_name": "サザンライト",
@@ -331,6 +336,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 6,
               "frame_no": 6,
               "horse_name": "スターダストメモリー",
@@ -391,6 +397,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 7,
               "frame_no": 7,
               "horse_name": "ディープフロンティア",
@@ -451,6 +458,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 8,
               "frame_no": 8,
               "horse_name": "ネビュラレイン",
@@ -513,33 +521,33 @@
           ]
         },
         "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "generated_at": "2026-12-29T20:09:58+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
             "agent_name": "馬場・天候AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "サザンライト",
+                "score": 92,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "アルタイルクロス",
-                "score": 92,
+                "score": 86,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "スターダストメモリー",
+                "score": 80,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ヴァイスリージェント",
-                "score": 86,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
-                "score": 80,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "サザンライト",
                 "score": 74,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               }
@@ -594,8 +602,8 @@
             "agent_name": "血統AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 8,
+                "horse_name": "ネビュラレイン",
                 "score": 92,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
@@ -606,14 +614,14 @@
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 5,
+                "horse_name": "サザンライト",
                 "score": 80,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 1,
+                "horse_name": "アルタイルクロス",
                 "score": 74,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               }
@@ -631,26 +639,26 @@
             "agent_name": "展開・ペースAI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "サザンライト",
+                "score": 92,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "アルタイルクロス",
-                "score": 92,
+                "score": 86,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "スターダストメモリー",
+                "score": 80,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ヴァイスリージェント",
-                "score": 86,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
-                "score": 80,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "サザンライト",
                 "score": 74,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               }
@@ -674,20 +682,20 @@
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 7,
+                "horse_name": "ディープフロンティア",
                 "score": 86,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 1,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 3,
+                "horse_name": "カランドゥーラ",
                 "score": 80,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 4,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 8,
+                "horse_name": "ネビュラレイン",
                 "score": 74,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               }
@@ -705,26 +713,26 @@
             "agent_name": "コース・枠順AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "サザンライト",
+                "score": 92,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "アルタイルクロス",
-                "score": 92,
+                "score": 86,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "スターダストメモリー",
+                "score": 80,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ヴァイスリージェント",
-                "score": 86,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
-                "score": 80,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "サザンライト",
                 "score": 74,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               }
@@ -742,8 +750,8 @@
             "agent_name": "調教・馬体AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 8,
+                "horse_name": "ネビュラレイン",
                 "score": 92,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
@@ -754,14 +762,14 @@
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 5,
+                "horse_name": "サザンライト",
                 "score": 80,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 1,
+                "horse_name": "アルタイルクロス",
                 "score": 74,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               }
@@ -822,20 +830,20 @@
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 4,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 7,
+                "horse_name": "ディープフロンティア",
                 "score": 86,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 4,
+                "horse_name": "グロリアスマインド",
                 "score": 80,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 8,
+                "horse_name": "ネビュラレイン",
                 "score": 74,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               }
@@ -858,8 +866,8 @@
               "horse_name": "アルタイルクロス"
             },
             "○": {
-              "horse_no": 3,
-              "horse_name": "カランドゥーラ"
+              "horse_no": 5,
+              "horse_name": "サザンライト"
             },
             "▲": {
               "horse_no": 2,
@@ -870,8 +878,8 @@
               "horse_name": "グロリアスマインド"
             },
             "☆": {
-              "horse_no": 5,
-              "horse_name": "サザンライト"
+              "horse_no": 8,
+              "horse_name": "ネビュラレイン"
             }
           },
           "recommended_bets": [
@@ -888,9 +896,9 @@
               "bet_type": "馬連",
               "horses": [
                 1,
-                3
+                5
               ],
-              "combination": "1-3",
+              "combination": "1-5",
               "amount": 600,
               "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
             },
@@ -906,10 +914,10 @@
             }
           ],
           "total_stake": 1700,
-          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○3番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
           "consensus_points": [
             "◎1番が複数の専門領域で上位評価",
-            "○3番の安定感に対する高評価が一致"
+            "○5番の安定感に対する高評価が一致"
           ],
           "conflict_points": [
             "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"
@@ -940,6 +948,7 @@
           },
           "horses": [
             {
+              "horse_id": "",
               "horse_no": 1,
               "frame_no": 1,
               "horse_name": "ヴァイスリージェント",
@@ -1000,6 +1009,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 2,
               "frame_no": 2,
               "horse_name": "カランドゥーラ",
@@ -1060,6 +1070,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 3,
               "frame_no": 3,
               "horse_name": "グロリアスマインド",
@@ -1120,6 +1131,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 4,
               "frame_no": 4,
               "horse_name": "サザンライト",
@@ -1180,6 +1192,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 5,
               "frame_no": 5,
               "horse_name": "スターダストメモリー",
@@ -1240,6 +1253,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 6,
               "frame_no": 6,
               "horse_name": "ディープフロンティア",
@@ -1300,6 +1314,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 7,
               "frame_no": 7,
               "horse_name": "ネビュラレイン",
@@ -1360,6 +1375,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 8,
               "frame_no": 8,
               "horse_name": "アルタイルクロス",
@@ -1422,33 +1438,33 @@
           ]
         },
         "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "generated_at": "2026-12-29T20:09:58+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
             "agent_name": "馬場・天候AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "スターダストメモリー",
+                "score": 92,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ヴァイスリージェント",
-                "score": 92,
+                "score": 86,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ディープフロンティア",
+                "score": 80,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               },
               {
                 "horse_no": 2,
                 "horse_name": "カランドゥーラ",
-                "score": 86,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
-                "score": 80,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "スターダストメモリー",
                 "score": 74,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               }
@@ -1503,8 +1519,8 @@
             "agent_name": "血統AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 8,
+                "horse_name": "アルタイルクロス",
                 "score": 92,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
@@ -1515,14 +1531,14 @@
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 2,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 5,
+                "horse_name": "スターダストメモリー",
                 "score": 80,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 1,
+                "horse_name": "ヴァイスリージェント",
                 "score": 74,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               }
@@ -1540,26 +1556,26 @@
             "agent_name": "展開・ペースAI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "スターダストメモリー",
+                "score": 92,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ヴァイスリージェント",
-                "score": 92,
+                "score": 86,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ディープフロンティア",
+                "score": 80,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               },
               {
                 "horse_no": 2,
                 "horse_name": "カランドゥーラ",
-                "score": 86,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
-                "score": 80,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "スターダストメモリー",
                 "score": 74,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               }
@@ -1583,20 +1599,20 @@
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 7,
+                "horse_name": "ネビュラレイン",
                 "score": 86,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 1,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 3,
+                "horse_name": "グロリアスマインド",
                 "score": 80,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 4,
-                "horse_name": "サザンライト",
+                "horse_no": 8,
+                "horse_name": "アルタイルクロス",
                 "score": 74,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               }
@@ -1614,26 +1630,26 @@
             "agent_name": "コース・枠順AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "スターダストメモリー",
+                "score": 92,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ヴァイスリージェント",
-                "score": 92,
+                "score": 86,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ディープフロンティア",
+                "score": 80,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               },
               {
                 "horse_no": 2,
                 "horse_name": "カランドゥーラ",
-                "score": 86,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
-                "score": 80,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "スターダストメモリー",
                 "score": 74,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               }
@@ -1651,8 +1667,8 @@
             "agent_name": "調教・馬体AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 8,
+                "horse_name": "アルタイルクロス",
                 "score": 92,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
@@ -1663,14 +1679,14 @@
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 2,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 5,
+                "horse_name": "スターダストメモリー",
                 "score": 80,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 1,
+                "horse_name": "ヴァイスリージェント",
                 "score": 74,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               }
@@ -1731,20 +1747,20 @@
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 4,
-                "horse_name": "サザンライト",
+                "horse_no": 7,
+                "horse_name": "ネビュラレイン",
                 "score": 86,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 4,
+                "horse_name": "サザンライト",
                 "score": 80,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 2,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 8,
+                "horse_name": "アルタイルクロス",
                 "score": 74,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               }
@@ -1759,16 +1775,16 @@
           }
         ],
         "chair_decision": {
-          "decision": "BUY",
-          "confidence": 74,
+          "decision": "SKIP",
+          "confidence": 46,
           "marks": {
             "◎": {
               "horse_no": 1,
               "horse_name": "ヴァイスリージェント"
             },
             "○": {
-              "horse_no": 3,
-              "horse_name": "グロリアスマインド"
+              "horse_no": 5,
+              "horse_name": "スターダストメモリー"
             },
             "▲": {
               "horse_no": 2,
@@ -1779,49 +1795,18 @@
               "horse_name": "サザンライト"
             },
             "☆": {
-              "horse_no": 5,
-              "horse_name": "スターダストメモリー"
+              "horse_no": 8,
+              "horse_name": "アルタイルクロス"
             }
           },
-          "recommended_bets": [
-            {
-              "bet_type": "単勝",
-              "horses": [
-                1
-              ],
-              "combination": "1",
-              "amount": 600,
-              "rationale": "9体の合意度が高い本命馬の単勝で基礎回収を狙う"
-            },
-            {
-              "bet_type": "馬連",
-              "horses": [
-                1,
-                3
-              ],
-              "combination": "1-3",
-              "amount": 600,
-              "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
-            },
-            {
-              "bet_type": "ワイド",
-              "horses": [
-                1,
-                2
-              ],
-              "combination": "1-2",
-              "amount": 500,
-              "rationale": "映像再現AI・オッズ期待値AIが推す相手との保険兼妙味"
-            }
-          ],
-          "total_stake": 1700,
-          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○3番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+          "recommended_bets": [],
+          "total_stake": 0,
+          "summary": "専門AI間で本命候補の評価が大きく割れ、展開次第で波乱度が高い一戦。\n人気馬と穴馬の期待値差が小さく、的中率30%・回収率120%の目標に対して優位性が不十分。\n無理に手を出さず資金温存を優先し、今回は見送り（SKIP）と判断する。",
           "consensus_points": [
-            "◎1番が複数の専門領域で上位評価",
-            "○3番の安定感に対する高評価が一致"
+            "混戦模様で上位陣の能力差が小さい"
           ],
           "conflict_points": [
-            "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"
+            "馬場・展開派とオッズ期待値派で軸馬の評価が不一致"
           ]
         }
       },
@@ -1849,6 +1834,7 @@
           },
           "horses": [
             {
+              "horse_id": "",
               "horse_no": 1,
               "frame_no": 1,
               "horse_name": "カランドゥーラ",
@@ -1909,6 +1895,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 2,
               "frame_no": 2,
               "horse_name": "グロリアスマインド",
@@ -1969,6 +1956,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 3,
               "frame_no": 3,
               "horse_name": "サザンライト",
@@ -2029,6 +2017,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 4,
               "frame_no": 4,
               "horse_name": "スターダストメモリー",
@@ -2089,6 +2078,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 5,
               "frame_no": 5,
               "horse_name": "ディープフロンティア",
@@ -2149,6 +2139,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 6,
               "frame_no": 6,
               "horse_name": "ネビュラレイン",
@@ -2209,6 +2200,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 7,
               "frame_no": 7,
               "horse_name": "アルタイルクロス",
@@ -2269,6 +2261,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 8,
               "frame_no": 8,
               "horse_name": "ヴァイスリージェント",
@@ -2331,33 +2324,33 @@
           ]
         },
         "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "generated_at": "2026-12-29T20:09:58+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
             "agent_name": "馬場・天候AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
+                "score": 92,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "カランドゥーラ",
-                "score": 92,
+                "score": 86,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ネビュラレイン",
+                "score": 80,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               },
               {
                 "horse_no": 2,
                 "horse_name": "グロリアスマインド",
-                "score": 86,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
-                "score": 80,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ディープフロンティア",
                 "score": 74,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               }
@@ -2412,8 +2405,8 @@
             "agent_name": "血統AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 8,
+                "horse_name": "ヴァイスリージェント",
                 "score": 92,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
@@ -2424,14 +2417,14 @@
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 2,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
                 "score": 80,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
+                "horse_no": 1,
+                "horse_name": "カランドゥーラ",
                 "score": 74,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               }
@@ -2449,26 +2442,26 @@
             "agent_name": "展開・ペースAI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
+                "score": 92,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "カランドゥーラ",
-                "score": 92,
+                "score": 86,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ネビュラレイン",
+                "score": 80,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               },
               {
                 "horse_no": 2,
                 "horse_name": "グロリアスマインド",
-                "score": 86,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
-                "score": 80,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ディープフロンティア",
                 "score": 74,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               }
@@ -2492,20 +2485,20 @@
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
+                "horse_no": 7,
+                "horse_name": "アルタイルクロス",
                 "score": 86,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 1,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 3,
+                "horse_name": "サザンライト",
                 "score": 80,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 4,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 8,
+                "horse_name": "ヴァイスリージェント",
                 "score": 74,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               }
@@ -2523,26 +2516,26 @@
             "agent_name": "コース・枠順AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
+                "score": 92,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "カランドゥーラ",
-                "score": 92,
+                "score": 86,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ネビュラレイン",
+                "score": 80,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               },
               {
                 "horse_no": 2,
                 "horse_name": "グロリアスマインド",
-                "score": 86,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
-                "score": 80,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ディープフロンティア",
                 "score": 74,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               }
@@ -2560,8 +2553,8 @@
             "agent_name": "調教・馬体AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 8,
+                "horse_name": "ヴァイスリージェント",
                 "score": 92,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
@@ -2572,14 +2565,14 @@
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 2,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
                 "score": 80,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
+                "horse_no": 1,
+                "horse_name": "カランドゥーラ",
                 "score": 74,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               }
@@ -2640,20 +2633,20 @@
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 4,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 7,
+                "horse_name": "アルタイルクロス",
                 "score": 86,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
+                "horse_no": 4,
+                "horse_name": "スターダストメモリー",
                 "score": 80,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 2,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 8,
+                "horse_name": "ヴァイスリージェント",
                 "score": 74,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               }
@@ -2676,8 +2669,8 @@
               "horse_name": "カランドゥーラ"
             },
             "○": {
-              "horse_no": 3,
-              "horse_name": "サザンライト"
+              "horse_no": 5,
+              "horse_name": "ディープフロンティア"
             },
             "▲": {
               "horse_no": 2,
@@ -2688,8 +2681,8 @@
               "horse_name": "スターダストメモリー"
             },
             "☆": {
-              "horse_no": 5,
-              "horse_name": "ディープフロンティア"
+              "horse_no": 8,
+              "horse_name": "ヴァイスリージェント"
             }
           },
           "recommended_bets": [
@@ -2706,9 +2699,9 @@
               "bet_type": "馬連",
               "horses": [
                 1,
-                3
+                5
               ],
-              "combination": "1-3",
+              "combination": "1-5",
               "amount": 600,
               "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
             },
@@ -2726,19 +2719,19 @@
               "bet_type": "3連複",
               "horses": [
                 1,
-                3,
-                4
+                4,
+                5
               ],
-              "combination": "1-3-4",
+              "combination": "1-4-5",
               "amount": 300,
               "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ"
             }
           ],
           "total_stake": 2000,
-          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○3番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
           "consensus_points": [
             "◎1番が複数の専門領域で上位評価",
-            "○3番の安定感に対する高評価が一致"
+            "○5番の安定感に対する高評価が一致"
           ],
           "conflict_points": [
             "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"
@@ -2769,6 +2762,7 @@
           },
           "horses": [
             {
+              "horse_id": "",
               "horse_no": 1,
               "frame_no": 1,
               "horse_name": "グロリアスマインド",
@@ -2829,6 +2823,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 2,
               "frame_no": 2,
               "horse_name": "サザンライト",
@@ -2889,6 +2884,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 3,
               "frame_no": 3,
               "horse_name": "スターダストメモリー",
@@ -2949,6 +2945,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 4,
               "frame_no": 4,
               "horse_name": "ディープフロンティア",
@@ -3009,6 +3006,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 5,
               "frame_no": 5,
               "horse_name": "ネビュラレイン",
@@ -3069,6 +3067,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 6,
               "frame_no": 6,
               "horse_name": "アルタイルクロス",
@@ -3129,6 +3128,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 7,
               "frame_no": 7,
               "horse_name": "ヴァイスリージェント",
@@ -3189,6 +3189,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 8,
               "frame_no": 8,
               "horse_name": "カランドゥーラ",
@@ -3251,33 +3252,33 @@
           ]
         },
         "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "generated_at": "2026-12-29T20:09:58+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
             "agent_name": "馬場・天候AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ネビュラレイン",
+                "score": 92,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "グロリアスマインド",
-                "score": 92,
+                "score": 86,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "アルタイルクロス",
+                "score": 80,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               },
               {
                 "horse_no": 2,
                 "horse_name": "サザンライト",
-                "score": 86,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "スターダストメモリー",
-                "score": 80,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ネビュラレイン",
                 "score": 74,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               }
@@ -3332,8 +3333,8 @@
             "agent_name": "血統AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 8,
+                "horse_name": "カランドゥーラ",
                 "score": 92,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
@@ -3344,14 +3345,14 @@
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 2,
-                "horse_name": "サザンライト",
+                "horse_no": 5,
+                "horse_name": "ネビュラレイン",
                 "score": 80,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 3,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 1,
+                "horse_name": "グロリアスマインド",
                 "score": 74,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               }
@@ -3369,26 +3370,26 @@
             "agent_name": "展開・ペースAI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ネビュラレイン",
+                "score": 92,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "グロリアスマインド",
-                "score": 92,
+                "score": 86,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "アルタイルクロス",
+                "score": 80,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               },
               {
                 "horse_no": 2,
                 "horse_name": "サザンライト",
-                "score": 86,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "スターダストメモリー",
-                "score": 80,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ネビュラレイン",
                 "score": 74,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               }
@@ -3412,20 +3413,20 @@
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 3,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 7,
+                "horse_name": "ヴァイスリージェント",
                 "score": 86,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 1,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 3,
+                "horse_name": "スターダストメモリー",
                 "score": 80,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 4,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 8,
+                "horse_name": "カランドゥーラ",
                 "score": 74,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               }
@@ -3443,26 +3444,26 @@
             "agent_name": "コース・枠順AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ネビュラレイン",
+                "score": 92,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "グロリアスマインド",
-                "score": 92,
+                "score": 86,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "アルタイルクロス",
+                "score": 80,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               },
               {
                 "horse_no": 2,
                 "horse_name": "サザンライト",
-                "score": 86,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "スターダストメモリー",
-                "score": 80,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ネビュラレイン",
                 "score": 74,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               }
@@ -3480,8 +3481,8 @@
             "agent_name": "調教・馬体AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "グロリアスマインド",
+                "horse_no": 8,
+                "horse_name": "カランドゥーラ",
                 "score": 92,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
@@ -3492,14 +3493,14 @@
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 2,
-                "horse_name": "サザンライト",
+                "horse_no": 5,
+                "horse_name": "ネビュラレイン",
                 "score": 80,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 3,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 1,
+                "horse_name": "グロリアスマインド",
                 "score": 74,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               }
@@ -3560,20 +3561,20 @@
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 4,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 7,
+                "horse_name": "ヴァイスリージェント",
                 "score": 86,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 3,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 4,
+                "horse_name": "ディープフロンティア",
                 "score": 80,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 2,
-                "horse_name": "サザンライト",
+                "horse_no": 8,
+                "horse_name": "カランドゥーラ",
                 "score": 74,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               }
@@ -3596,8 +3597,8 @@
               "horse_name": "グロリアスマインド"
             },
             "○": {
-              "horse_no": 3,
-              "horse_name": "スターダストメモリー"
+              "horse_no": 5,
+              "horse_name": "ネビュラレイン"
             },
             "▲": {
               "horse_no": 2,
@@ -3608,8 +3609,8 @@
               "horse_name": "ディープフロンティア"
             },
             "☆": {
-              "horse_no": 5,
-              "horse_name": "ネビュラレイン"
+              "horse_no": 8,
+              "horse_name": "カランドゥーラ"
             }
           },
           "recommended_bets": [
@@ -3626,9 +3627,9 @@
               "bet_type": "馬連",
               "horses": [
                 1,
-                3
+                5
               ],
-              "combination": "1-3",
+              "combination": "1-5",
               "amount": 600,
               "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
             },
@@ -3646,19 +3647,19 @@
               "bet_type": "3連複",
               "horses": [
                 1,
-                3,
-                4
+                4,
+                5
               ],
-              "combination": "1-3-4",
+              "combination": "1-4-5",
               "amount": 300,
               "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ"
             }
           ],
           "total_stake": 2000,
-          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○3番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
           "consensus_points": [
             "◎1番が複数の専門領域で上位評価",
-            "○3番の安定感に対する高評価が一致"
+            "○5番の安定感に対する高評価が一致"
           ],
           "conflict_points": [
             "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"
@@ -3689,6 +3690,7 @@
           },
           "horses": [
             {
+              "horse_id": "",
               "horse_no": 1,
               "frame_no": 1,
               "horse_name": "サザンライト",
@@ -3749,6 +3751,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 2,
               "frame_no": 2,
               "horse_name": "スターダストメモリー",
@@ -3809,6 +3812,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 3,
               "frame_no": 3,
               "horse_name": "ディープフロンティア",
@@ -3869,6 +3873,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 4,
               "frame_no": 4,
               "horse_name": "ネビュラレイン",
@@ -3929,6 +3934,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 5,
               "frame_no": 5,
               "horse_name": "アルタイルクロス",
@@ -3989,6 +3995,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 6,
               "frame_no": 6,
               "horse_name": "ヴァイスリージェント",
@@ -4049,6 +4056,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 7,
               "frame_no": 7,
               "horse_name": "カランドゥーラ",
@@ -4109,6 +4117,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 8,
               "frame_no": 8,
               "horse_name": "グロリアスマインド",
@@ -4171,33 +4180,33 @@
           ]
         },
         "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "generated_at": "2026-12-29T20:09:58+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
             "agent_name": "馬場・天候AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "アルタイルクロス",
+                "score": 92,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "サザンライト",
-                "score": 92,
+                "score": 86,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ヴァイスリージェント",
+                "score": 80,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               },
               {
                 "horse_no": 2,
                 "horse_name": "スターダストメモリー",
-                "score": 86,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ディープフロンティア",
-                "score": 80,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "アルタイルクロス",
                 "score": 74,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               }
@@ -4252,8 +4261,8 @@
             "agent_name": "血統AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "サザンライト",
+                "horse_no": 8,
+                "horse_name": "グロリアスマインド",
                 "score": 92,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
@@ -4264,14 +4273,14 @@
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 2,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 5,
+                "horse_name": "アルタイルクロス",
                 "score": 80,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 1,
+                "horse_name": "サザンライト",
                 "score": 74,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               }
@@ -4289,26 +4298,26 @@
             "agent_name": "展開・ペースAI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "アルタイルクロス",
+                "score": 92,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "サザンライト",
-                "score": 92,
+                "score": 86,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ヴァイスリージェント",
+                "score": 80,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               },
               {
                 "horse_no": 2,
                 "horse_name": "スターダストメモリー",
-                "score": 86,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ディープフロンティア",
-                "score": 80,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "アルタイルクロス",
                 "score": 74,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               }
@@ -4332,20 +4341,20 @@
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 7,
+                "horse_name": "カランドゥーラ",
                 "score": 86,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 1,
-                "horse_name": "サザンライト",
+                "horse_no": 3,
+                "horse_name": "ディープフロンティア",
                 "score": 80,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 4,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 8,
+                "horse_name": "グロリアスマインド",
                 "score": 74,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               }
@@ -4363,26 +4372,26 @@
             "agent_name": "コース・枠順AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "アルタイルクロス",
+                "score": 92,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "サザンライト",
-                "score": 92,
+                "score": 86,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "ヴァイスリージェント",
+                "score": 80,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               },
               {
                 "horse_no": 2,
                 "horse_name": "スターダストメモリー",
-                "score": 86,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ディープフロンティア",
-                "score": 80,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "アルタイルクロス",
                 "score": 74,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               }
@@ -4400,8 +4409,8 @@
             "agent_name": "調教・馬体AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "サザンライト",
+                "horse_no": 8,
+                "horse_name": "グロリアスマインド",
                 "score": 92,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
@@ -4412,14 +4421,14 @@
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 2,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 5,
+                "horse_name": "アルタイルクロス",
                 "score": 80,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 1,
+                "horse_name": "サザンライト",
                 "score": 74,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               }
@@ -4480,20 +4489,20 @@
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 4,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 7,
+                "horse_name": "カランドゥーラ",
                 "score": 86,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 4,
+                "horse_name": "ネビュラレイン",
                 "score": 80,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 2,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 8,
+                "horse_name": "グロリアスマインド",
                 "score": 74,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               }
@@ -4516,8 +4525,8 @@
               "horse_name": "サザンライト"
             },
             "○": {
-              "horse_no": 3,
-              "horse_name": "ディープフロンティア"
+              "horse_no": 5,
+              "horse_name": "アルタイルクロス"
             },
             "▲": {
               "horse_no": 2,
@@ -4528,8 +4537,8 @@
               "horse_name": "ネビュラレイン"
             },
             "☆": {
-              "horse_no": 5,
-              "horse_name": "アルタイルクロス"
+              "horse_no": 8,
+              "horse_name": "グロリアスマインド"
             }
           },
           "recommended_bets": [
@@ -4546,9 +4555,9 @@
               "bet_type": "馬連",
               "horses": [
                 1,
-                3
+                5
               ],
-              "combination": "1-3",
+              "combination": "1-5",
               "amount": 600,
               "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
             },
@@ -4564,10 +4573,10 @@
             }
           ],
           "total_stake": 1700,
-          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○3番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
           "consensus_points": [
             "◎1番が複数の専門領域で上位評価",
-            "○3番の安定感に対する高評価が一致"
+            "○5番の安定感に対する高評価が一致"
           ],
           "conflict_points": [
             "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"
@@ -4598,6 +4607,7 @@
           },
           "horses": [
             {
+              "horse_id": "",
               "horse_no": 1,
               "frame_no": 1,
               "horse_name": "スターダストメモリー",
@@ -4658,6 +4668,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 2,
               "frame_no": 2,
               "horse_name": "ディープフロンティア",
@@ -4718,6 +4729,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 3,
               "frame_no": 3,
               "horse_name": "ネビュラレイン",
@@ -4778,6 +4790,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 4,
               "frame_no": 4,
               "horse_name": "アルタイルクロス",
@@ -4838,6 +4851,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 5,
               "frame_no": 5,
               "horse_name": "ヴァイスリージェント",
@@ -4898,6 +4912,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 6,
               "frame_no": 6,
               "horse_name": "カランドゥーラ",
@@ -4958,6 +4973,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 7,
               "frame_no": 7,
               "horse_name": "グロリアスマインド",
@@ -5018,6 +5034,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 8,
               "frame_no": 8,
               "horse_name": "サザンライト",
@@ -5080,33 +5097,33 @@
           ]
         },
         "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "generated_at": "2026-12-29T20:09:58+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
             "agent_name": "馬場・天候AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
+                "score": 92,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "スターダストメモリー",
-                "score": 92,
+                "score": 86,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "カランドゥーラ",
+                "score": 80,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ディープフロンティア",
-                "score": 86,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
-                "score": 80,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ヴァイスリージェント",
                 "score": 74,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               }
@@ -5161,8 +5178,8 @@
             "agent_name": "血統AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 8,
+                "horse_name": "サザンライト",
                 "score": 92,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
@@ -5173,14 +5190,14 @@
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
                 "score": 80,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 1,
+                "horse_name": "スターダストメモリー",
                 "score": 74,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               }
@@ -5198,26 +5215,26 @@
             "agent_name": "展開・ペースAI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
+                "score": 92,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "スターダストメモリー",
-                "score": 92,
+                "score": 86,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "カランドゥーラ",
+                "score": 80,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ディープフロンティア",
-                "score": 86,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
-                "score": 80,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ヴァイスリージェント",
                 "score": 74,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               }
@@ -5241,20 +5258,20 @@
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 7,
+                "horse_name": "グロリアスマインド",
                 "score": 86,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 1,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 3,
+                "horse_name": "ネビュラレイン",
                 "score": 80,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 4,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 8,
+                "horse_name": "サザンライト",
                 "score": 74,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               }
@@ -5272,26 +5289,26 @@
             "agent_name": "コース・枠順AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
+                "score": 92,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "スターダストメモリー",
-                "score": 92,
+                "score": 86,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "カランドゥーラ",
+                "score": 80,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ディープフロンティア",
-                "score": 86,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
-                "score": 80,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "ヴァイスリージェント",
                 "score": 74,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               }
@@ -5309,8 +5326,8 @@
             "agent_name": "調教・馬体AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "スターダストメモリー",
+                "horse_no": 8,
+                "horse_name": "サザンライト",
                 "score": 92,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
@@ -5321,14 +5338,14 @@
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
                 "score": 80,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 1,
+                "horse_name": "スターダストメモリー",
                 "score": 74,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               }
@@ -5389,20 +5406,20 @@
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 4,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 7,
+                "horse_name": "グロリアスマインド",
                 "score": 86,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 4,
+                "horse_name": "アルタイルクロス",
                 "score": 80,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 8,
+                "horse_name": "サザンライト",
                 "score": 74,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               }
@@ -5425,8 +5442,8 @@
               "horse_name": "スターダストメモリー"
             },
             "○": {
-              "horse_no": 3,
-              "horse_name": "ネビュラレイン"
+              "horse_no": 5,
+              "horse_name": "ヴァイスリージェント"
             },
             "▲": {
               "horse_no": 2,
@@ -5437,8 +5454,8 @@
               "horse_name": "アルタイルクロス"
             },
             "☆": {
-              "horse_no": 5,
-              "horse_name": "ヴァイスリージェント"
+              "horse_no": 8,
+              "horse_name": "サザンライト"
             }
           },
           "recommended_bets": [],
@@ -5476,6 +5493,7 @@
           },
           "horses": [
             {
+              "horse_id": "",
               "horse_no": 1,
               "frame_no": 1,
               "horse_name": "ディープフロンティア",
@@ -5536,6 +5554,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 2,
               "frame_no": 2,
               "horse_name": "ネビュラレイン",
@@ -5596,6 +5615,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 3,
               "frame_no": 3,
               "horse_name": "アルタイルクロス",
@@ -5656,6 +5676,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 4,
               "frame_no": 4,
               "horse_name": "ヴァイスリージェント",
@@ -5716,6 +5737,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 5,
               "frame_no": 5,
               "horse_name": "カランドゥーラ",
@@ -5776,6 +5798,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 6,
               "frame_no": 6,
               "horse_name": "グロリアスマインド",
@@ -5836,6 +5859,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 7,
               "frame_no": 7,
               "horse_name": "サザンライト",
@@ -5896,6 +5920,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 8,
               "frame_no": 8,
               "horse_name": "スターダストメモリー",
@@ -5958,33 +5983,33 @@
           ]
         },
         "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "generated_at": "2026-12-29T20:09:58+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
             "agent_name": "馬場・天候AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "カランドゥーラ",
+                "score": 92,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ディープフロンティア",
-                "score": 92,
+                "score": 86,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "グロリアスマインド",
+                "score": 80,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ネビュラレイン",
-                "score": 86,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
-                "score": 80,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "カランドゥーラ",
                 "score": 74,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               }
@@ -6039,8 +6064,8 @@
             "agent_name": "血統AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 8,
+                "horse_name": "スターダストメモリー",
                 "score": 92,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
@@ -6051,14 +6076,14 @@
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 5,
+                "horse_name": "カランドゥーラ",
                 "score": 80,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 1,
+                "horse_name": "ディープフロンティア",
                 "score": 74,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               }
@@ -6076,26 +6101,26 @@
             "agent_name": "展開・ペースAI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "カランドゥーラ",
+                "score": 92,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ディープフロンティア",
-                "score": 92,
+                "score": 86,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "グロリアスマインド",
+                "score": 80,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ネビュラレイン",
-                "score": 86,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
-                "score": 80,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "カランドゥーラ",
                 "score": 74,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               }
@@ -6119,20 +6144,20 @@
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 7,
+                "horse_name": "サザンライト",
                 "score": 86,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 1,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 3,
+                "horse_name": "アルタイルクロス",
                 "score": 80,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 4,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 8,
+                "horse_name": "スターダストメモリー",
                 "score": 74,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               }
@@ -6150,26 +6175,26 @@
             "agent_name": "コース・枠順AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "カランドゥーラ",
+                "score": 92,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ディープフロンティア",
-                "score": 92,
+                "score": 86,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "グロリアスマインド",
+                "score": 80,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ネビュラレイン",
-                "score": 86,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
-                "score": 80,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "カランドゥーラ",
                 "score": 74,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               }
@@ -6187,8 +6212,8 @@
             "agent_name": "調教・馬体AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "ディープフロンティア",
+                "horse_no": 8,
+                "horse_name": "スターダストメモリー",
                 "score": 92,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
@@ -6199,14 +6224,14 @@
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 5,
+                "horse_name": "カランドゥーラ",
                 "score": 80,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 1,
+                "horse_name": "ディープフロンティア",
                 "score": 74,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               }
@@ -6267,20 +6292,20 @@
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 4,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 7,
+                "horse_name": "サザンライト",
                 "score": 86,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 4,
+                "horse_name": "ヴァイスリージェント",
                 "score": 80,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 2,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 8,
+                "horse_name": "スターダストメモリー",
                 "score": 74,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               }
@@ -6303,8 +6328,8 @@
               "horse_name": "ディープフロンティア"
             },
             "○": {
-              "horse_no": 3,
-              "horse_name": "アルタイルクロス"
+              "horse_no": 5,
+              "horse_name": "カランドゥーラ"
             },
             "▲": {
               "horse_no": 2,
@@ -6315,8 +6340,8 @@
               "horse_name": "ヴァイスリージェント"
             },
             "☆": {
-              "horse_no": 5,
-              "horse_name": "カランドゥーラ"
+              "horse_no": 8,
+              "horse_name": "スターダストメモリー"
             }
           },
           "recommended_bets": [
@@ -6333,9 +6358,9 @@
               "bet_type": "馬連",
               "horses": [
                 1,
-                3
+                5
               ],
-              "combination": "1-3",
+              "combination": "1-5",
               "amount": 600,
               "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
             },
@@ -6353,19 +6378,19 @@
               "bet_type": "3連複",
               "horses": [
                 1,
-                3,
-                4
+                4,
+                5
               ],
-              "combination": "1-3-4",
+              "combination": "1-4-5",
               "amount": 300,
               "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ"
             }
           ],
           "total_stake": 2000,
-          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○3番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
           "consensus_points": [
             "◎1番が複数の専門領域で上位評価",
-            "○3番の安定感に対する高評価が一致"
+            "○5番の安定感に対する高評価が一致"
           ],
           "conflict_points": [
             "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"
@@ -6396,6 +6421,7 @@
           },
           "horses": [
             {
+              "horse_id": "",
               "horse_no": 1,
               "frame_no": 1,
               "horse_name": "ネビュラレイン",
@@ -6456,6 +6482,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 2,
               "frame_no": 2,
               "horse_name": "アルタイルクロス",
@@ -6516,6 +6543,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 3,
               "frame_no": 3,
               "horse_name": "ヴァイスリージェント",
@@ -6576,6 +6604,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 4,
               "frame_no": 4,
               "horse_name": "カランドゥーラ",
@@ -6636,6 +6665,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 5,
               "frame_no": 5,
               "horse_name": "グロリアスマインド",
@@ -6696,6 +6726,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 6,
               "frame_no": 6,
               "horse_name": "サザンライト",
@@ -6756,6 +6787,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 7,
               "frame_no": 7,
               "horse_name": "スターダストメモリー",
@@ -6816,6 +6848,7 @@
               ]
             },
             {
+              "horse_id": "",
               "horse_no": 8,
               "frame_no": 8,
               "horse_name": "ディープフロンティア",
@@ -6878,33 +6911,33 @@
           ]
         },
         "phase": "morning",
-        "generated_at": "2026-12-29T14:29:19+09:00",
+        "generated_at": "2026-12-29T20:09:58+09:00",
         "specialist_reports": [
           {
             "agent_id": "track_weather",
             "agent_name": "馬場・天候AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "グロリアスマインド",
+                "score": 92,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ネビュラレイン",
-                "score": 92,
+                "score": 86,
+                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "サザンライト",
+                "score": 80,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               },
               {
                 "horse_no": 2,
                 "horse_name": "アルタイルクロス",
-                "score": 86,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ヴァイスリージェント",
-                "score": 80,
-                "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "グロリアスマインド",
                 "score": 74,
                 "reason": "当日の馬場状態と内外バイアスに最も合致する脚質・走法"
               }
@@ -6959,8 +6992,8 @@
             "agent_name": "血統AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 8,
+                "horse_name": "ディープフロンティア",
                 "score": 92,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
@@ -6971,14 +7004,14 @@
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 2,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 5,
+                "horse_name": "グロリアスマインド",
                 "score": 80,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 1,
+                "horse_name": "ネビュラレイン",
                 "score": 74,
                 "reason": "父・母父のコース適性と距離適性が舞台設定と高相性"
               }
@@ -6996,26 +7029,26 @@
             "agent_name": "展開・ペースAI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "グロリアスマインド",
+                "score": 92,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ネビュラレイン",
-                "score": 92,
+                "score": 86,
+                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "サザンライト",
+                "score": 80,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               },
               {
                 "horse_no": 2,
                 "horse_name": "アルタイルクロス",
-                "score": 86,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ヴァイスリージェント",
-                "score": 80,
-                "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "グロリアスマインド",
                 "score": 74,
                 "reason": "想定ペースで最もロスなく脚を伸ばせるポジション取りが可能"
               }
@@ -7039,20 +7072,20 @@
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 7,
+                "horse_name": "スターダストメモリー",
                 "score": 86,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 1,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 3,
+                "horse_name": "ヴァイスリージェント",
                 "score": 80,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               },
               {
-                "horse_no": 4,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 8,
+                "horse_name": "ディープフロンティア",
                 "score": 74,
                 "reason": "コース得意騎手とのコンビで勝負気配が濃厚"
               }
@@ -7070,26 +7103,26 @@
             "agent_name": "コース・枠順AI",
             "top_picks": [
               {
+                "horse_no": 5,
+                "horse_name": "グロリアスマインド",
+                "score": 92,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
                 "horse_no": 1,
                 "horse_name": "ネビュラレイン",
-                "score": 92,
+                "score": 86,
+                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
+              },
+              {
+                "horse_no": 6,
+                "horse_name": "サザンライト",
+                "score": 80,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               },
               {
                 "horse_no": 2,
                 "horse_name": "アルタイルクロス",
-                "score": 86,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 3,
-                "horse_name": "ヴァイスリージェント",
-                "score": 80,
-                "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
-              },
-              {
-                "horse_no": 5,
-                "horse_name": "グロリアスマインド",
                 "score": 74,
                 "reason": "枠順の利を活かしてコーナーで距離ロスを抑えられる配置"
               }
@@ -7107,8 +7140,8 @@
             "agent_name": "調教・馬体AI",
             "top_picks": [
               {
-                "horse_no": 1,
-                "horse_name": "ネビュラレイン",
+                "horse_no": 8,
+                "horse_name": "ディープフロンティア",
                 "score": 92,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
@@ -7119,14 +7152,14 @@
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 2,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 5,
+                "horse_name": "グロリアスマインド",
                 "score": 80,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 1,
+                "horse_name": "ネビュラレイン",
                 "score": 74,
                 "reason": "最終追い切りの伸びが抜群で馬体も理想的な仕上がり"
               }
@@ -7187,20 +7220,20 @@
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 4,
-                "horse_name": "カランドゥーラ",
+                "horse_no": 7,
+                "horse_name": "スターダストメモリー",
                 "score": 86,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ヴァイスリージェント",
+                "horse_no": 4,
+                "horse_name": "カランドゥーラ",
                 "score": 80,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               },
               {
-                "horse_no": 2,
-                "horse_name": "アルタイルクロス",
+                "horse_no": 8,
+                "horse_name": "ディープフロンティア",
                 "score": 74,
                 "reason": "前走はラップに逆らう強い差し足で不利もあり着順以上の評価"
               }
@@ -7223,8 +7256,8 @@
               "horse_name": "ネビュラレイン"
             },
             "○": {
-              "horse_no": 3,
-              "horse_name": "ヴァイスリージェント"
+              "horse_no": 5,
+              "horse_name": "グロリアスマインド"
             },
             "▲": {
               "horse_no": 2,
@@ -7235,8 +7268,8 @@
               "horse_name": "カランドゥーラ"
             },
             "☆": {
-              "horse_no": 5,
-              "horse_name": "グロリアスマインド"
+              "horse_no": 8,
+              "horse_name": "ディープフロンティア"
             }
           },
           "recommended_bets": [
@@ -7253,9 +7286,9 @@
               "bet_type": "馬連",
               "horses": [
                 1,
-                3
+                5
               ],
-              "combination": "1-3",
+              "combination": "1-5",
               "amount": 600,
               "rationale": "時計・展開の両面で上位評価の本線組み合わせ"
             },
@@ -7273,19 +7306,19 @@
               "bet_type": "3連複",
               "horses": [
                 1,
-                3,
-                4
+                4,
+                5
               ],
-              "combination": "1-3-4",
+              "combination": "1-4-5",
               "amount": 300,
               "rationale": "中穴の突っ込みまで押さえて回収率120%超を上乗せ"
             }
           ],
           "total_stake": 2000,
-          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○3番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
+          "summary": "過去成績・馬場・展開の各AIが◎1番を高評価で一致。\n対抗○5番は調教・騎手面の裏付けがあり連対軸として信頼できる。\n映像再現AIが前走の不利から巻き返しを示唆した▲2番を相手に加え妙味を確保。\n単勝と馬連を本線にワイドで下振れを抑え、期待値重視の配分で購入（BUY）する。",
           "consensus_points": [
             "◎1番が複数の専門領域で上位評価",
-            "○3番の安定感に対する高評価が一致"
+            "○5番の安定感に対する高評価が一致"
           ],
           "conflict_points": [
             "ハイペース想定派と平均ペース想定派で差し馬の重みに若干の差あり"
@@ -7297,7 +7330,7 @@
   "win5": {
     "race_date": "20270109",
     "phase": "morning",
-    "generated_at": "2026-12-29T14:29:19+09:00",
+    "generated_at": "2026-12-29T20:09:58+09:00",
     "plans": [
       {
         "plan_id": "compact",
@@ -7316,7 +7349,9 @@
                 "horse_no": 1,
                 "horse_name": "アルタイルクロス",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               }
             ]
           },
@@ -7331,13 +7366,17 @@
                 "horse_no": 1,
                 "horse_name": "スターダストメモリー",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7352,7 +7391,9 @@
                 "horse_no": 1,
                 "horse_name": "ヴァイスリージェント",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               }
             ]
           },
@@ -7367,13 +7408,17 @@
                 "horse_no": 1,
                 "horse_name": "ディープフロンティア",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "カランドゥーラ",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7388,19 +7433,150 @@
                 "horse_no": 1,
                 "horse_name": "カランドゥーラ",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           }
         ],
         "combinations": 8,
         "total_cost": 800
+      },
+      {
+        "plan_id": "select16",
+        "name": "厳選16点プラン",
+        "strategy_label": "コスパ重視",
+        "concept": "最も自信度の高い1鞍を1頭固定し、残り4鞍を2頭ずつカバーする実戦・コスパ重視プラン。",
+        "legs": [
+          {
+            "leg_no": 1,
+            "race_id": "202706010109",
+            "venue": "中山",
+            "race_no": 9,
+            "race_name": "黒竹賞",
+            "horses": [
+              {
+                "horse_no": 1,
+                "horse_name": "アルタイルクロス",
+                "frame_no": 1,
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
+              },
+              {
+                "horse_no": 5,
+                "horse_name": "サザンライト",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
+              }
+            ]
+          },
+          {
+            "leg_no": 2,
+            "race_id": "202708010110",
+            "venue": "京都",
+            "race_no": 10,
+            "race_name": "寿ステークス",
+            "horses": [
+              {
+                "horse_no": 1,
+                "horse_name": "スターダストメモリー",
+                "frame_no": 1,
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
+              },
+              {
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
+              }
+            ]
+          },
+          {
+            "leg_no": 3,
+            "race_id": "202706010110",
+            "venue": "中山",
+            "race_no": 10,
+            "race_name": "迎春ステークス",
+            "horses": [
+              {
+                "horse_no": 1,
+                "horse_name": "ヴァイスリージェント",
+                "frame_no": 1,
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
+              },
+              {
+                "horse_no": 5,
+                "horse_name": "スターダストメモリー",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
+              }
+            ]
+          },
+          {
+            "leg_no": 4,
+            "race_id": "202708010111",
+            "venue": "京都",
+            "race_no": 11,
+            "race_name": "淀短距離S (L)",
+            "horses": [
+              {
+                "horse_no": 1,
+                "horse_name": "ディープフロンティア",
+                "frame_no": 1,
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
+              }
+            ]
+          },
+          {
+            "leg_no": 5,
+            "race_id": "202706010111",
+            "venue": "中山",
+            "race_no": 11,
+            "race_name": "フェアリーS (GIII)",
+            "horses": [
+              {
+                "horse_no": 1,
+                "horse_name": "カランドゥーラ",
+                "frame_no": 1,
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
+              },
+              {
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
+              }
+            ]
+          }
+        ],
+        "combinations": 16,
+        "total_cost": 1600
       },
       {
         "plan_id": "standard",
@@ -7419,13 +7595,17 @@
                 "horse_no": 1,
                 "horse_name": "アルタイルクロス",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "サザンライト",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7440,13 +7620,17 @@
                 "horse_no": 1,
                 "horse_name": "スターダストメモリー",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7461,13 +7645,17 @@
                 "horse_no": 1,
                 "horse_name": "ヴァイスリージェント",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "スターダストメモリー",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7482,13 +7670,17 @@
                 "horse_no": 1,
                 "horse_name": "ディープフロンティア",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "カランドゥーラ",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7503,13 +7695,17 @@
                 "horse_no": 1,
                 "horse_name": "カランドゥーラ",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           }
@@ -7534,13 +7730,17 @@
                 "horse_no": 1,
                 "horse_name": "アルタイルクロス",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "カランドゥーラ",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "サザンライト",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7555,19 +7755,25 @@
                 "horse_no": 1,
                 "horse_name": "スターダストメモリー",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "ネビュラレイン",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "ヴァイスリージェント",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               },
               {
                 "horse_no": 2,
                 "horse_name": "ディープフロンティア",
                 "frame_no": 2,
-                "win_odds": 4.1
+                "win_odds": 4.1,
+                "popularity": 2,
+                "mark": "▲"
               }
             ]
           },
@@ -7582,13 +7788,17 @@
                 "horse_no": 1,
                 "horse_name": "ヴァイスリージェント",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "グロリアスマインド",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "スターダストメモリー",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7603,13 +7813,17 @@
                 "horse_no": 1,
                 "horse_name": "ディープフロンティア",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "アルタイルクロス",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "カランドゥーラ",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               }
             ]
           },
@@ -7624,19 +7838,25 @@
                 "horse_no": 1,
                 "horse_name": "カランドゥーラ",
                 "frame_no": 1,
-                "win_odds": 2.4
+                "win_odds": 2.4,
+                "popularity": 1,
+                "mark": "◎"
               },
               {
-                "horse_no": 3,
-                "horse_name": "サザンライト",
-                "frame_no": 3,
-                "win_odds": 6.2
+                "horse_no": 5,
+                "horse_name": "ディープフロンティア",
+                "frame_no": 5,
+                "win_odds": 12.5,
+                "popularity": 5,
+                "mark": "○"
               },
               {
                 "horse_no": 2,
                 "horse_name": "グロリアスマインド",
                 "frame_no": 2,
-                "win_odds": 4.1
+                "win_odds": 4.1,
+                "popularity": 2,
+                "mark": "▲"
               }
             ]
           }
@@ -7671,7 +7891,7 @@
         "race_no": 10,
         "race_name": "迎春ステークス",
         "course": "芝2200m",
-        "confidence": 74
+        "confidence": 46
       },
       {
         "leg_no": 4,
@@ -7697,7 +7917,7 @@
   "results": {
     "race_date": "20270109",
     "is_sample": true,
-    "updated_at": "2026-12-29T14:29:19+09:00",
+    "updated_at": "2026-12-29T20:09:59+09:00",
     "results": [
       {
         "race_id": "202706010109",
@@ -7787,6 +8007,7 @@
             "popularity": 8
           }
         ],
+        "scratched_horses": [],
         "lap_times": [
           "12.4",
           "11.0",
@@ -7975,6 +8196,7 @@
             "popularity": 8
           }
         ],
+        "scratched_horses": [],
         "lap_times": [
           "12.4",
           "11.0",
@@ -8163,6 +8385,7 @@
             "popularity": 8
           }
         ],
+        "scratched_horses": [],
         "lap_times": [
           "12.4",
           "11.0",
@@ -8351,6 +8574,7 @@
             "popularity": 8
           }
         ],
+        "scratched_horses": [],
         "lap_times": [
           "12.4",
           "11.0",
@@ -8539,6 +8763,7 @@
             "popularity": 8
           }
         ],
+        "scratched_horses": [],
         "lap_times": [
           "12.4",
           "11.0",
@@ -8727,6 +8952,7 @@
             "popularity": 8
           }
         ],
+        "scratched_horses": [],
         "lap_times": [
           "12.4",
           "11.0",
@@ -8915,6 +9141,7 @@
             "popularity": 8
           }
         ],
+        "scratched_horses": [],
         "lap_times": [
           "12.4",
           "11.0",
@@ -9103,6 +9330,7 @@
             "popularity": 8
           }
         ],
+        "scratched_horses": [],
         "lap_times": [
           "12.4",
           "11.0",
@@ -9230,6 +9458,8 @@
             "return": 1850
           }
         ],
+        "refunded_stake": 0,
+        "refunded_tickets": [],
         "finishing_top3": [
           {
             "rank": 1,
@@ -9281,19 +9511,14 @@
         "venue": "中山",
         "race_no": 10,
         "race_name": "迎春ステークス",
-        "decision": "BUY",
-        "total_stake": 1700,
-        "total_return": 2200,
-        "profit": 500,
-        "is_hit": true,
-        "hit_tickets": [
-          {
-            "bet_type": "ワイド",
-            "combination": "1-2",
-            "amount": 500,
-            "return": 2200
-          }
-        ],
+        "decision": "SKIP",
+        "total_stake": 0,
+        "total_return": 0,
+        "profit": 0,
+        "is_hit": false,
+        "hit_tickets": [],
+        "refunded_stake": 0,
+        "refunded_tickets": [],
         "finishing_top3": [
           {
             "rank": 1,
@@ -9326,7 +9551,7 @@
             "popularity": 5
           }
         ],
-        "reflection_summary": "複数の専門AIが一致して高評価した馬が期待通りに好走。馬場バイアスと展開読みが機能した。",
+        "reflection_summary": "見送り判定（SKIP）として資金を温存。",
         "hit_agents": [
           "馬場・天候AI",
           "過去成績・タイムAI",
@@ -9347,8 +9572,8 @@
         "race_name": "フェアリーS (GIII)",
         "decision": "BUY",
         "total_stake": 2000,
-        "total_return": 11680,
-        "profit": 9680,
+        "total_return": 4960,
+        "profit": 2960,
         "is_hit": true,
         "hit_tickets": [
           {
@@ -9358,18 +9583,14 @@
             "return": 1860
           },
           {
-            "bet_type": "馬連",
-            "combination": "1-3",
-            "amount": 600,
-            "return": 6720
-          },
-          {
             "bet_type": "ワイド",
             "combination": "1-2",
             "amount": 500,
             "return": 3100
           }
         ],
+        "refunded_stake": 0,
+        "refunded_tickets": [],
         "finishing_top3": [
           {
             "rank": 1,
@@ -9406,11 +9627,9 @@
         "hit_agents": [
           "馬場・天候AI",
           "過去成績・タイムAI",
-          "血統AI",
           "展開・ペースAI",
           "騎手・調教師AI",
           "コース・枠順AI",
-          "調教・馬体AI",
           "オッズ・期待値AI",
           "レース映像再現AI"
         ]
@@ -9434,6 +9653,8 @@
             "return": 6450
           }
         ],
+        "refunded_stake": 0,
+        "refunded_tickets": [],
         "finishing_top3": [
           {
             "rank": 1,
@@ -9487,17 +9708,12 @@
         "race_name": "五条坂特別",
         "decision": "BUY",
         "total_stake": 1700,
-        "total_return": 10680,
-        "profit": 8980,
-        "is_hit": true,
-        "hit_tickets": [
-          {
-            "bet_type": "馬連",
-            "combination": "1-3",
-            "amount": 600,
-            "return": 10680
-          }
-        ],
+        "total_return": 0,
+        "profit": -1700,
+        "is_hit": false,
+        "hit_tickets": [],
+        "refunded_stake": 0,
+        "refunded_tickets": [],
         "finishing_top3": [
           {
             "rank": 1,
@@ -9530,7 +9746,7 @@
             "popularity": 4
           }
         ],
-        "reflection_summary": "複数の専門AIが一致して高評価した馬が期待通りに好走。馬場バイアスと展開読みが機能した。",
+        "reflection_summary": "想定よりペースが緩み前残りの展開となったことで、差し馬寄りの評価が裏目に出た。",
         "hit_agents": [
           "馬場・天候AI",
           "過去成績・タイムAI",
@@ -9555,6 +9771,8 @@
         "profit": 0,
         "is_hit": false,
         "hit_tickets": [],
+        "refunded_stake": 0,
+        "refunded_tickets": [],
         "finishing_top3": [
           {
             "rank": 1,
@@ -9593,7 +9811,6 @@
           "過去成績・タイムAI",
           "血統AI",
           "展開・ペースAI",
-          "騎手・調教師AI",
           "コース・枠順AI",
           "調教・馬体AI",
           "オッズ・期待値AI",
@@ -9619,6 +9836,8 @@
             "return": 1700
           }
         ],
+        "refunded_stake": 0,
+        "refunded_tickets": [],
         "finishing_top3": [
           {
             "rank": 1,
@@ -9655,11 +9874,9 @@
         "hit_agents": [
           "馬場・天候AI",
           "過去成績・タイムAI",
-          "血統AI",
           "展開・ペースAI",
           "騎手・調教師AI",
           "コース・枠順AI",
-          "調教・馬体AI",
           "オッズ・期待値AI",
           "レース映像再現AI"
         ]
@@ -9676,6 +9893,8 @@
         "profit": -2000,
         "is_hit": false,
         "hit_tickets": [],
+        "refunded_stake": 0,
+        "refunded_tickets": [],
         "finishing_top3": [
           {
             "rank": 1,
@@ -9823,6 +10042,15 @@
           "is_hit": false,
           "return": 0,
           "profit": -800
+        },
+        {
+          "plan_id": "select16",
+          "name": "厳選16点プラン",
+          "cost": 1600,
+          "matched_legs": 2,
+          "is_hit": false,
+          "return": 0,
+          "profit": -1600
         },
         {
           "plan_id": "standard",

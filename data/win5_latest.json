@@ -1,7 +1,7 @@
 {
-  "race_date": "20261230",
-  "phase": "eve",
-  "generated_at": "2026-12-29T14:44:28+09:00",
+  "race_date": "20270109",
+  "phase": "morning",
+  "generated_at": "2026-12-29T20:09:58+09:00",
   "plans": [
     {
       "plan_id": "compact",
@@ -11,7 +11,7 @@
       "legs": [
         {
           "leg_no": 1,
-          "race_id": "202606010109",
+          "race_id": "202706010109",
           "venue": "中山",
           "race_no": 9,
           "race_name": "黒竹賞",
@@ -20,13 +20,15 @@
               "horse_no": 1,
               "horse_name": "アルタイルクロス",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             }
           ]
         },
         {
           "leg_no": 2,
-          "race_id": "202608010110",
+          "race_id": "202708010110",
           "venue": "京都",
           "race_no": 10,
           "race_name": "寿ステークス",
@@ -35,19 +37,23 @@
               "horse_no": 1,
               "horse_name": "スターダストメモリー",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "ネビュラレイン",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "ヴァイスリージェント",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 3,
-          "race_id": "202606010110",
+          "race_id": "202706010110",
           "venue": "中山",
           "race_no": 10,
           "race_name": "迎春ステークス",
@@ -56,13 +62,15 @@
               "horse_no": 1,
               "horse_name": "ヴァイスリージェント",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             }
           ]
         },
         {
           "leg_no": 4,
-          "race_id": "202608010111",
+          "race_id": "202708010111",
           "venue": "京都",
           "race_no": 11,
           "race_name": "淀短距離S (L)",
@@ -71,19 +79,23 @@
               "horse_no": 1,
               "horse_name": "ディープフロンティア",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "アルタイルクロス",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 5,
-          "race_id": "202606010111",
+          "race_id": "202706010111",
           "venue": "中山",
           "race_no": 11,
           "race_name": "フェアリーS (GIII)",
@@ -92,19 +104,150 @@
               "horse_no": 1,
               "horse_name": "カランドゥーラ",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "サザンライト",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         }
       ],
       "combinations": 8,
       "total_cost": 800
+    },
+    {
+      "plan_id": "select16",
+      "name": "厳選16点プラン",
+      "strategy_label": "コスパ重視",
+      "concept": "最も自信度の高い1鞍を1頭固定し、残り4鞍を2頭ずつカバーする実戦・コスパ重視プラン。",
+      "legs": [
+        {
+          "leg_no": 1,
+          "race_id": "202706010109",
+          "venue": "中山",
+          "race_no": 9,
+          "race_name": "黒竹賞",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "アルタイルクロス",
+              "frame_no": 1,
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
+            },
+            {
+              "horse_no": 5,
+              "horse_name": "サザンライト",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
+            }
+          ]
+        },
+        {
+          "leg_no": 2,
+          "race_id": "202708010110",
+          "venue": "京都",
+          "race_no": 10,
+          "race_name": "寿ステークス",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "スターダストメモリー",
+              "frame_no": 1,
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
+            },
+            {
+              "horse_no": 5,
+              "horse_name": "ヴァイスリージェント",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
+            }
+          ]
+        },
+        {
+          "leg_no": 3,
+          "race_id": "202706010110",
+          "venue": "中山",
+          "race_no": 10,
+          "race_name": "迎春ステークス",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "ヴァイスリージェント",
+              "frame_no": 1,
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
+            },
+            {
+              "horse_no": 5,
+              "horse_name": "スターダストメモリー",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
+            }
+          ]
+        },
+        {
+          "leg_no": 4,
+          "race_id": "202708010111",
+          "venue": "京都",
+          "race_no": 11,
+          "race_name": "淀短距離S (L)",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 1,
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
+            }
+          ]
+        },
+        {
+          "leg_no": 5,
+          "race_id": "202706010111",
+          "venue": "中山",
+          "race_no": 11,
+          "race_name": "フェアリーS (GIII)",
+          "horses": [
+            {
+              "horse_no": 1,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 1,
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
+            },
+            {
+              "horse_no": 5,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
+            }
+          ]
+        }
+      ],
+      "combinations": 16,
+      "total_cost": 1600
     },
     {
       "plan_id": "standard",
@@ -114,7 +257,7 @@
       "legs": [
         {
           "leg_no": 1,
-          "race_id": "202606010109",
+          "race_id": "202706010109",
           "venue": "中山",
           "race_no": 9,
           "race_name": "黒竹賞",
@@ -123,19 +266,23 @@
               "horse_no": 1,
               "horse_name": "アルタイルクロス",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "カランドゥーラ",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "サザンライト",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 2,
-          "race_id": "202608010110",
+          "race_id": "202708010110",
           "venue": "京都",
           "race_no": 10,
           "race_name": "寿ステークス",
@@ -144,19 +291,23 @@
               "horse_no": 1,
               "horse_name": "スターダストメモリー",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "ネビュラレイン",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "ヴァイスリージェント",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 3,
-          "race_id": "202606010110",
+          "race_id": "202706010110",
           "venue": "中山",
           "race_no": 10,
           "race_name": "迎春ステークス",
@@ -165,19 +316,23 @@
               "horse_no": 1,
               "horse_name": "ヴァイスリージェント",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "グロリアスマインド",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "スターダストメモリー",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 4,
-          "race_id": "202608010111",
+          "race_id": "202708010111",
           "venue": "京都",
           "race_no": 11,
           "race_name": "淀短距離S (L)",
@@ -186,19 +341,23 @@
               "horse_no": 1,
               "horse_name": "ディープフロンティア",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "アルタイルクロス",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 5,
-          "race_id": "202606010111",
+          "race_id": "202706010111",
           "venue": "中山",
           "race_no": 11,
           "race_name": "フェアリーS (GIII)",
@@ -207,13 +366,17 @@
               "horse_no": 1,
               "horse_name": "カランドゥーラ",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "サザンライト",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         }
@@ -229,7 +392,7 @@
       "legs": [
         {
           "leg_no": 1,
-          "race_id": "202606010109",
+          "race_id": "202706010109",
           "venue": "中山",
           "race_no": 9,
           "race_name": "黒竹賞",
@@ -238,19 +401,23 @@
               "horse_no": 1,
               "horse_name": "アルタイルクロス",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "カランドゥーラ",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "サザンライト",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 2,
-          "race_id": "202608010110",
+          "race_id": "202708010110",
           "venue": "京都",
           "race_no": 10,
           "race_name": "寿ステークス",
@@ -259,25 +426,31 @@
               "horse_no": 1,
               "horse_name": "スターダストメモリー",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "ネビュラレイン",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "ヴァイスリージェント",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             },
             {
               "horse_no": 2,
               "horse_name": "ディープフロンティア",
               "frame_no": 2,
-              "win_odds": 4.1
+              "win_odds": 4.1,
+              "popularity": 2,
+              "mark": "▲"
             }
           ]
         },
         {
           "leg_no": 3,
-          "race_id": "202606010110",
+          "race_id": "202706010110",
           "venue": "中山",
           "race_no": 10,
           "race_name": "迎春ステークス",
@@ -286,19 +459,23 @@
               "horse_no": 1,
               "horse_name": "ヴァイスリージェント",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "グロリアスマインド",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "スターダストメモリー",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 4,
-          "race_id": "202608010111",
+          "race_id": "202708010111",
           "venue": "京都",
           "race_no": 11,
           "race_name": "淀短距離S (L)",
@@ -307,19 +484,23 @@
               "horse_no": 1,
               "horse_name": "ディープフロンティア",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "アルタイルクロス",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "カランドゥーラ",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             }
           ]
         },
         {
           "leg_no": 5,
-          "race_id": "202606010111",
+          "race_id": "202706010111",
           "venue": "中山",
           "race_no": 11,
           "race_name": "フェアリーS (GIII)",
@@ -328,19 +509,25 @@
               "horse_no": 1,
               "horse_name": "カランドゥーラ",
               "frame_no": 1,
-              "win_odds": 2.4
+              "win_odds": 2.4,
+              "popularity": 1,
+              "mark": "◎"
             },
             {
-              "horse_no": 3,
-              "horse_name": "サザンライト",
-              "frame_no": 3,
-              "win_odds": 6.2
+              "horse_no": 5,
+              "horse_name": "ディープフロンティア",
+              "frame_no": 5,
+              "win_odds": 12.5,
+              "popularity": 5,
+              "mark": "○"
             },
             {
               "horse_no": 2,
               "horse_name": "グロリアスマインド",
               "frame_no": 2,
-              "win_odds": 4.1
+              "win_odds": 4.1,
+              "popularity": 2,
+              "mark": "▲"
             }
           ]
         }
@@ -352,7 +539,7 @@
   "target_races": [
     {
       "leg_no": 1,
-      "race_id": "202606010109",
+      "race_id": "202706010109",
       "venue": "中山",
       "race_no": 9,
       "race_name": "黒竹賞",
@@ -361,7 +548,7 @@
     },
     {
       "leg_no": 2,
-      "race_id": "202608010110",
+      "race_id": "202708010110",
       "venue": "京都",
       "race_no": 10,
       "race_name": "寿ステークス",
@@ -370,7 +557,7 @@
     },
     {
       "leg_no": 3,
-      "race_id": "202606010110",
+      "race_id": "202706010110",
       "venue": "中山",
       "race_no": 10,
       "race_name": "迎春ステークス",
@@ -379,7 +566,7 @@
     },
     {
       "leg_no": 4,
-      "race_id": "202608010111",
+      "race_id": "202708010111",
       "venue": "京都",
       "race_no": 11,
       "race_name": "淀短距離S (L)",
@@ -388,7 +575,7 @@
     },
     {
       "leg_no": 5,
-      "race_id": "202606010111",
+      "race_id": "202706010111",
       "venue": "中山",
       "race_no": 11,
       "race_name": "フェアリーS (GIII)",

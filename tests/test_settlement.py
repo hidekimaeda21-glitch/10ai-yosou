@@ -180,3 +180,50 @@ def test_settle_race_scratched_horse_refund() -> None:
     assert stats.hit_rate == 100.0
     assert stats.total_stake == 500
 
+
+def test_update_performance_stats_tracks_select16_and_legacy_3plan_history() -> None:
+    legacy_stats = default_performance_stats()
+    legacy_stats.daily_history = [
+        {
+            "race_date": "20270102",
+            "total_races": 4,
+            "buy_races": 2,
+            "skip_races": 2,
+            "hit_races": 1,
+            "stake": 2000,
+            "return": 3000,
+            "profit": 1000,
+            "win5": {
+                "race_date": "20270102",
+                "payout": 500000,
+                "winning_horses": [],
+                "plans": [
+                    {"plan_id": "compact", "name": "少点数プラン", "cost": 800, "matched_legs": 4, "is_hit": False, "return": 0, "profit": -800},
+                    {"plan_id": "standard", "name": "標準プラン", "cost": 3200, "matched_legs": 5, "is_hit": True, "return": 500000, "profit": 496800},
+                    {"plan_id": "wide", "name": "広めプラン", "cost": 7200, "matched_legs": 5, "is_hit": True, "return": 500000, "profit": 492800},
+                ],
+            },
+        }
+    ]
+    new_win5_settlement = {
+        "race_date": "20270109",
+        "payout": 250000,
+        "winning_horses": [],
+        "plans": [
+            {"plan_id": "compact", "name": "少点数プラン", "cost": 800, "matched_legs": 4, "is_hit": False, "return": 0, "profit": -800},
+            {"plan_id": "select16", "name": "厳選16点プラン", "cost": 1600, "matched_legs": 5, "is_hit": True, "return": 250000, "profit": 248400},
+            {"plan_id": "standard", "name": "標準プラン", "cost": 3200, "matched_legs": 5, "is_hit": True, "return": 250000, "profit": 246800},
+            {"plan_id": "wide", "name": "広めプラン", "cost": 7200, "matched_legs": 5, "is_hit": True, "return": 250000, "profit": 242800},
+        ],
+    }
+    updated = update_performance_stats(legacy_stats, [], new_win5_settlement, "20270109")
+    w5s = updated.win5_stats
+    assert w5s["total_days"] == 2
+    assert w5s["compact_hits"] == 0
+    assert w5s["select16_hits"] == 1
+    assert w5s["standard_hits"] == 2
+    assert w5s["wide_hits"] == 2
+    assert w5s["total_stake"] == (800 + 3200 + 7200) + (800 + 1600 + 3200 + 7200)
+    assert w5s["total_return"] == 1000000 + 750000
+
+

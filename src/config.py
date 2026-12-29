@@ -176,8 +176,9 @@ WEIGHT_MAX = 1.80
 
 # WIN5 budget targets (for reference and validation)
 WIN5_PLAN_BOUNDS: dict[str, dict[str, int]] = {
-    "compact": {"min_cost": 400, "max_cost": 1600, "target_cost": 1000},
-    "standard": {"min_cost": 1800, "max_cost": 4200, "target_cost": 3000},
+    "compact": {"min_cost": 400, "max_cost": 1600, "target_cost": 800},
+    "select16": {"min_cost": 1600, "max_cost": 1600, "target_cost": 1600},
+    "standard": {"min_cost": 1800, "max_cost": 4200, "target_cost": 3200},
     "wide": {"min_cost": 4500, "max_cost": 10800, "target_cost": 7200},
 }
 

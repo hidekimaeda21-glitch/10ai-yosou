@@ -648,6 +648,13 @@ class MockGeminiClient(BaseGeminiClient):
                 "legs": legs,
             }
 
+        fixed_idx = (
+            max(range(len(legs_meta)), key=lambda i: (int(legs_meta[i].get("confidence", 0)), -i))
+            if legs_meta
+            else 0
+        )
+        select16_counts = [1 if i == fixed_idx else 2 for i in range(5)]
+
         return {
             "plans": [
                 build_plan(
@@ -656,6 +663,13 @@ class MockGeminiClient(BaseGeminiClient):
                     "本命・絞り込み",
                     "自信度の高い2鞍を1頭固定し、混戦3鞍を2頭に絞って低投資で的中を狙う堅実プラン。",
                     [1, 2, 1, 2, 2],
+                ),
+                build_plan(
+                    "select16",
+                    "厳選16点プラン",
+                    "コスパ重視",
+                    "最も自信度の高い1鞍を1頭固定し、残り4鞍を2頭ずつカバーする実戦・コスパ重視プラン。",
+                    select16_counts,
                 ),
                 build_plan(
                     "standard",
