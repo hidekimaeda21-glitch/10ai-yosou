@@ -1,6 +1,7 @@
 {
   "dates": [
     "20270109",
+    "20270104",
     "20261230"
   ],
   "date_summaries": [
@@ -11,6 +12,14 @@
       "has_results": true,
       "has_win5": true,
       "is_sample": true
+    },
+    {
+      "race_date": "20270104",
+      "phase": "eve",
+      "race_count": 8,
+      "has_results": false,
+      "has_win5": false,
+      "is_sample": false
     },
     {
       "race_date": "20261230",

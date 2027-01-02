@@ -1,225 +1,86 @@
 {
-  "updated_at": "2026-12-30T02:28:24+09:00",
-  "is_sample": true,
-  "total_reflections": 6,
+  "updated_at": "2026-12-30T11:51:56+09:00",
+  "is_sample": false,
+  "total_reflections": 0,
   "agent_weights": {
     "track_weather": {
       "name": "馬場・天候AI",
-      "weight": 0.977,
-      "evaluated": 8,
+      "weight": 1.0,
+      "evaluated": 0,
       "top1_hits": 0,
-      "top3_hits": 4,
-      "win_stake": 800,
-      "win_return": 0,
-      "place_stake": 2400,
-      "place_return": 730,
-      "roi": 22.8
+      "top3_hits": 0
     },
     "form_time": {
       "name": "過去成績・タイムAI",
-      "weight": 0.977,
-      "evaluated": 8,
+      "weight": 1.0,
+      "evaluated": 0,
       "top1_hits": 0,
-      "top3_hits": 4,
-      "win_stake": 800,
-      "win_return": 0,
-      "place_stake": 2400,
-      "place_return": 730,
-      "roi": 22.8
+      "top3_hits": 0
     },
     "pedigree": {
       "name": "血統AI",
-      "weight": 0.98,
-      "evaluated": 8,
+      "weight": 1.0,
+      "evaluated": 0,
       "top1_hits": 0,
-      "top3_hits": 4,
-      "win_stake": 800,
-      "win_return": 0,
-      "place_stake": 2400,
-      "place_return": 770,
-      "roi": 24.1
+      "top3_hits": 0
     },
     "pace_flow": {
       "name": "展開・ペースAI",
-      "weight": 0.977,
-      "evaluated": 8,
+      "weight": 1.0,
+      "evaluated": 0,
       "top1_hits": 0,
-      "top3_hits": 4,
-      "win_stake": 800,
-      "win_return": 0,
-      "place_stake": 2400,
-      "place_return": 730,
-      "roi": 22.8
+      "top3_hits": 0
     },
     "jockey_trainer": {
       "name": "騎手・調教師AI",
-      "weight": 1.064,
-      "evaluated": 8,
-      "top1_hits": 1,
-      "top3_hits": 4,
-      "win_stake": 800,
-      "win_return": 310,
-      "place_stake": 2400,
-      "place_return": 730,
-      "roi": 32.5
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "course_draw": {
       "name": "コース・枠順AI",
-      "weight": 0.977,
-      "evaluated": 8,
+      "weight": 1.0,
+      "evaluated": 0,
       "top1_hits": 0,
-      "top3_hits": 4,
-      "win_stake": 800,
-      "win_return": 0,
-      "place_stake": 2400,
-      "place_return": 730,
-      "roi": 22.8
+      "top3_hits": 0
     },
     "training_body": {
       "name": "調教・馬体AI",
-      "weight": 0.98,
-      "evaluated": 8,
+      "weight": 1.0,
+      "evaluated": 0,
       "top1_hits": 0,
-      "top3_hits": 4,
-      "win_stake": 800,
-      "win_return": 0,
-      "place_stake": 2400,
-      "place_return": 770,
-      "roi": 24.1
+      "top3_hits": 0
     },
     "odds_ev": {
       "name": "オッズ・期待値AI",
-      "weight": 1.078,
-      "evaluated": 8,
-      "top1_hits": 1,
-      "top3_hits": 3,
-      "win_stake": 800,
-      "win_return": 1100,
-      "place_stake": 2400,
-      "place_return": 1050,
-      "roi": 67.2
+      "weight": 1.0,
+      "evaluated": 0,
+      "top1_hits": 0,
+      "top3_hits": 0
     },
     "race_replay": {
       "name": "レース映像再現AI",
-      "weight": 0.992,
-      "evaluated": 8,
+      "weight": 1.0,
+      "evaluated": 0,
       "top1_hits": 0,
-      "top3_hits": 3,
-      "win_stake": 800,
-      "win_return": 0,
-      "place_stake": 2400,
-      "place_return": 940,
-      "roi": 29.4
+      "top3_hits": 0
     }
   },
-  "bet_type_stats": {
-    "単勝": {
-      "count": 6,
-      "hits": 0,
-      "stake": 3600,
-      "return": 0,
-      "roi": 0.0
-    },
-    "馬連": {
-      "count": 6,
-      "hits": 0,
-      "stake": 3600,
-      "return": 0,
-      "roi": 0.0
-    },
-    "ワイド": {
-      "count": 6,
-      "hits": 0,
-      "stake": 3000,
-      "return": 0,
-      "roi": 0.0
-    },
-    "3連複": {
-      "count": 4,
-      "hits": 0,
-      "stake": 1200,
-      "return": 0,
-      "roi": 0.0
-    }
-  },
+  "bet_type_stats": {},
   "skip_calibration": {
-    "total_skips": 2,
-    "skip_count": 2,
-    "skip_conf_sum": 92.0,
-    "buy_count": 6,
-    "buy_conf_sum": 458.0,
-    "avoided_losses_note": "累計見送り 2鞍。BUY平均自信度 76.3 / SKIP平均自信度 46.0。",
-    "avg_buy_confidence": 76.3,
-    "avg_skip_confidence": 46.0
+    "total_skips": 0,
+    "skip_count": 0,
+    "skip_conf_sum": 0.0,
+    "buy_count": 0,
+    "buy_conf_sum": 0.0,
+    "avoided_losses_note": "",
+    "avg_buy_confidence": 0.0,
+    "avg_skip_confidence": 0.0
   },
-  "venue_patterns": [
-    "[京都/芝] 京都芝1600m外回りは外枠からの差し・追い込み馬の台頭に厳重警戒が必要である。",
-    "[京都/芝] 京都芝1200mは外枠や差し馬の台頭に警戒が必要。",
-    "[京都/ダート] 京都ダート1900mは外枠の優位性が高く、人気薄でも警戒が必要。",
-    "[中山/ダート] 中山ダ1200mは外枠圧倒的有利。内枠の先行馬は過信禁物。",
-    "[中山/芝] 中山マイルは外枠や人気薄の立ち回りで一変するケースに厳重警戒が必要。",
-    "[中山/ダート] 中山ダート1800mは波乱傾向が高く、馬場適性と穴馬の激走に注意が必要。"
-  ],
-  "recent_lessons": [
-    {
-      "race_date": "20261230",
-      "race": "京都12R 4歳上1勝クラス",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "人気薄の外枠差し馬の激走条件を見落とさないよう、展開AIの枠順バイアス分析を強化する。",
-      "key_factor": "wide_draw_bias"
-    },
-    {
-      "race_date": "20261230",
-      "race": "京都11R 淀短距離S (L)",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "京都芝1200mのリステッド競走では、外枠の馬場利得や妙味を再重視する。",
-      "key_factor": "outside_frame_bias"
-    },
-    {
-      "race_date": "20261230",
-      "race": "京都9R 五条坂特別",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "京都ダート中距離では外枠の好走率・馬場適性を重視し、印を広く見直すこと。",
-      "key_factor": "outside_frame_bias"
-    },
-    {
-      "race_date": "20261230",
-      "race": "中山12R 4歳上2勝クラス",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "中山ダ1200mでは枠順のバイアスを最優先し、外枠の好走血統・調教馬を厚く評価する。",
-      "key_factor": "track_bias_and_post_position"
-    },
-    {
-      "race_date": "20261230",
-      "race": "中山11R フェアリーS (GIII)",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "オッズ・期待値AIの警鐘を無視せず、人気薄の激走要因を多角的に再検証する。",
-      "key_factor": "underdog_upset"
-    },
-    {
-      "race_date": "20261230",
-      "race": "中山9R 黒竹賞",
-      "decision": "BUY",
-      "is_hit": false,
-      "lesson": "中山ダート戦では人気上位の信頼度を下げ、穴馬の適性を厳しく再評価する。",
-      "key_factor": "nakayama_dirt_long"
-    }
-  ],
+  "venue_patterns": [],
+  "recent_lessons": [],
   "consolidated_lessons": [],
   "last_consolidated_at_reflections": 0,
-  "learned_race_ids": [
-    "202606010109",
-    "202606010110",
-    "202606010111",
-    "202606010112",
-    "202608010109",
-    "202608010110",
-    "202608010111",
-    "202608010112"
-  ]
+  "learned_race_ids": []
 }

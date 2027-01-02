@@ -1,0 +1,1155 @@
+{
+  "race_date": "20270104",
+  "phase": "eve",
+  "is_sample": false,
+  "updated_at": "2027-01-03T01:21:59+09:00",
+  "races": [
+    {
+      "race": {
+        "race_id": "202706010109",
+        "race_date": "20270104",
+        "venue": "中山",
+        "race_no": 9,
+        "race_name": "招福S",
+        "grade_class": "1回 中山 1日目 サラ系４歳以上 ３勝クラス (混)(特指) 定量 16頭 本賞金:1890,760,470,280,",
+        "surface": "ダート",
+        "distance": 1800,
+        "direction": "右",
+        "post_time": "14:30",
+        "is_win5": true,
+        "win5_leg": 1,
+        "track": {
+          "surface": "ダート",
+          "condition": "良",
+          "weather": "晴",
+          "cushion_value": null,
+          "moisture_rate": null,
+          "bias_note": ""
+        },
+        "horses": []
+      },
+      "phase": "eve",
+      "generated_at": "2027-01-03T01:02:59+09:00",
+      "specialist_reports": [
+        {
+          "agent_id": "track_weather",
+          "agent_name": "馬場・天候AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、馬場状態やコース適性の分析が不可能です。",
+          "risk_flags": [
+            "出走馬データが空欄です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "form_time",
+          "agent_name": "過去成績・タイムAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、持ち時計やクラス実績の分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pedigree",
+          "agent_name": "血統AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空欄のため、中山ダート1800mの血統適性分析は対象馬確定後に実施します。",
+          "risk_flags": [
+            "出走馬データが提供されていません"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pace_flow",
+          "agent_name": "展開・ペースAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、展開およびペースの分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データが未提供です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "jockey_trainer",
+          "agent_name": "騎手・調教師AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、専門分析の対象が存在しません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "course_draw",
+          "agent_name": "コース・枠順AI",
+          "top_picks": [],
+          "key_insight": "中山ダート1800mは直線の急坂とコーナー4回の小回りコース。出走馬データが未提供のため枠順や適性の評価は保留します。",
+          "risk_flags": [
+            "出走馬データが未登録のため評価不能",
+            "コース適性及び枠順の有利不利の算出が不可"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "training_body",
+          "agent_name": "調教・馬体AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため分析を保留します。",
+          "risk_flags": [
+            "出走馬データが空のため評価不能"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "odds_ev",
+          "agent_name": "オッズ・期待値AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、オッズおよび実力評価の算出が不可能な状態です。",
+          "risk_flags": [
+            "出走馬データが空のため分析対象が存在しない",
+            "オッズ・期待値の評価が算出不可能"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "race_replay",
+          "agent_name": "レース映像再現AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、レース映像の再現および展開分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      ],
+      "chair_decision": {
+        "decision": "SKIP",
+        "confidence": 40,
+        "marks": {},
+        "recommended_bets": [],
+        "total_stake": 0,
+        "summary": "出走馬データが提供されておらず、全専門AIが分析不能と判定しています。基本点50点からデータ不足・評価不能減点（-10点）を適用し、confidenceは40点となります。勝負基準である70点を大幅に下回るため、例外なく見送り（SKIP）と判断します。",
+        "consensus_points": [
+          "全専門AIが出走馬データ不在により分析不能と一致"
+        ],
+        "conflict_points": [
+          "出走馬およびオッズデータが存在しないため対立点なし"
+        ]
+      }
+    },
+    {
+      "race": {
+        "race_id": "202706010110",
+        "race_date": "20270104",
+        "venue": "中山",
+        "race_no": 10,
+        "race_name": "ジュニアC",
+        "grade_class": "1回 中山 1日目 サラ系３歳 オープン (国際)(特指) 馬齢 14頭 本賞金:2500,1000,630,380,2",
+        "surface": "芝",
+        "distance": 1600,
+        "direction": "右",
+        "post_time": "15:05",
+        "is_win5": true,
+        "win5_leg": 3,
+        "track": {
+          "surface": "芝",
+          "condition": "良",
+          "weather": "晴",
+          "cushion_value": null,
+          "moisture_rate": null,
+          "bias_note": ""
+        },
+        "horses": []
+      },
+      "phase": "eve",
+      "generated_at": "2027-01-03T01:05:30+09:00",
+      "specialist_reports": [
+        {
+          "agent_id": "track_weather",
+          "agent_name": "馬場・天候AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため分析対象外です。正確な馬場適性評価には出走馬情報が必要です。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "form_time",
+          "agent_name": "過去成績・タイムAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、タイムや過去成績に基づく分析・評価を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pedigree",
+          "agent_name": "血統AI",
+          "top_picks": [],
+          "key_insight": "中山芝1600mは機動力と持続力が問われる舞台。該当レースの出馬表データが未登録のため、適性評価を保留します。",
+          "risk_flags": [
+            "出馬表データ未登録による分析不能"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pace_flow",
+          "agent_name": "展開・ペースAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、展開・ペースの予測および評価を行うことが不可能です。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "jockey_trainer",
+          "agent_name": "騎手・調教師AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、騎手・調教師の適性評価を算出できません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "course_draw",
+          "agent_name": "コース・枠順AI",
+          "top_picks": [],
+          "key_insight": "中山芝1600mは外回りからスタートし直線の急坂を2度超えるトリッキーなコース。出走馬データ未定のため詳細分析不可。",
+          "risk_flags": [
+            "出走馬データが提供されていません"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "training_body",
+          "agent_name": "調教・馬体AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "odds_ev",
+          "agent_name": "オッズ・期待値AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため分析不能です。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "race_replay",
+          "agent_name": "レース映像再現AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、レース展開および各馬の評価を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      ],
+      "chair_decision": {
+        "decision": "SKIP",
+        "confidence": 40,
+        "marks": {},
+        "recommended_bets": [],
+        "total_stake": 0,
+        "summary": "出走馬データが提供されておらず、9体の専門AI全員が分析不能と判断しています。基本点50点から合意形成不能・情報皆無による減点（-12点以上）が適用され、算出ルール上最低値のconfidence40点となります。BUY基準の70点に遠く及ばないため、例外なく見送り（SKIP）とします。",
+        "consensus_points": [
+          "出走馬データが未登録のため全専門AIが評価・分析を保留"
+        ],
+        "conflict_points": [
+          "なし（全AIが分析不能という結論で一致）"
+        ]
+      }
+    },
+    {
+      "race": {
+        "race_id": "202706010111",
+        "race_date": "20270104",
+        "venue": "中山",
+        "race_no": 11,
+        "race_name": "中山金杯",
+        "grade_class": "1回 中山 1日目 サラ系４歳以上 オープン (国際)(特指) ハンデ 18頭 本賞金:4500,1800,1100,6",
+        "surface": "芝",
+        "distance": 2000,
+        "direction": "右",
+        "post_time": "15:45",
+        "is_win5": true,
+        "win5_leg": 5,
+        "track": {
+          "surface": "芝",
+          "condition": "良",
+          "weather": "晴",
+          "cushion_value": null,
+          "moisture_rate": null,
+          "bias_note": ""
+        },
+        "horses": []
+      },
+      "phase": "eve",
+      "generated_at": "2027-01-03T01:06:31+09:00",
+      "specialist_reports": [
+        {
+          "agent_id": "track_weather",
+          "agent_name": "馬場・天候AI",
+          "top_picks": [],
+          "key_insight": "中山芝2000m良馬場。出走馬データが提供されていないため分析を保留します。",
+          "risk_flags": [
+            "出走馬データが空のため評価不能"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "form_time",
+          "agent_name": "過去成績・タイムAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、過去成績やタイムの分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pedigree",
+          "agent_name": "血統AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため血統分析を行えません。出走馬情報が提供され次第、中山芝2000mの適性馬を評価します。",
+          "risk_flags": [
+            "出走馬データが提供されていません"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pace_flow",
+          "agent_name": "展開・ペースAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、展開・ペースの予測および評価を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 50,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "jockey_trainer",
+          "agent_name": "騎手・調教師AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため分析不能。次回のデータ入力をお待ちください。",
+          "risk_flags": [
+            "出走馬データが空のため分析対象なし"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "course_draw",
+          "agent_name": "コース・枠順AI",
+          "top_picks": [],
+          "key_insight": "中山芝2000mは直線の急坂とコーナー4回の小回りコース。内枠や機動力が有利に働く舞台。",
+          "risk_flags": [
+            "出走馬データが提供されていないため評価不能",
+            "ハンデ戦による斤量影響と枠順の確定を待つ必要がある"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "training_body",
+          "agent_name": "調教・馬体AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、分析および上位馬の選定が不可能です。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "odds_ev",
+          "agent_name": "オッズ・期待値AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため分析対象が存在しません。",
+          "risk_flags": [
+            "出走馬データが提供されていません"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "race_replay",
+          "agent_name": "レース映像再現AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、レース再現および評価を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      ],
+      "chair_decision": {
+        "decision": "SKIP",
+        "confidence": 40,
+        "marks": {},
+        "recommended_bets": [],
+        "total_stake": 0,
+        "summary": "出走馬データが提供されていないため、全9体の専門AIが分析不能として評価を保留しています。1位支持馬が皆無であり、基本点50点からデータ欠損・支持馬不在による減点（-12点）を適用し自信度は40点となります。自信度70点未満の基準に従い、本レースは例外なく見送り（SKIP）と判定します。",
+        "consensus_points": [
+          "出走馬データが存在しないため全専門AIが分析保留で一致"
+        ],
+        "conflict_points": [
+          "対立なし（全AIがデータ未提供による分析不能で一致）"
+        ]
+      }
+    },
+    {
+      "race": {
+        "race_id": "202706010112",
+        "race_date": "20270104",
+        "venue": "中山",
+        "race_no": 12,
+        "race_name": "4歳以上2勝クラス",
+        "grade_class": "1回 中山 1日目 16頭 本賞金:1210,480,300,180,121万円",
+        "surface": "ダート",
+        "distance": 1200,
+        "direction": "右",
+        "post_time": "16:25",
+        "is_win5": false,
+        "win5_leg": null,
+        "track": {
+          "surface": "ダート",
+          "condition": "良",
+          "weather": "晴",
+          "cushion_value": null,
+          "moisture_rate": null,
+          "bias_note": ""
+        },
+        "horses": []
+      },
+      "phase": "eve",
+      "generated_at": "2027-01-03T01:14:22+09:00",
+      "specialist_reports": [
+        {
+          "agent_id": "track_weather",
+          "agent_name": "馬場・天候AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、馬場・天候面からの詳細な分析を行うことが不可能です。",
+          "risk_flags": [
+            "出走馬データが空のため分析対象が存在しない"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "form_time",
+          "agent_name": "過去成績・タイムAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、タイム分析や過去成績の評価を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空のため分析不能"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pedigree",
+          "agent_name": "血統AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、血統的な適性評価を行うことができません。馬番データを含む正確な情報が必要です。",
+          "risk_flags": [
+            "出走馬データが空欄です",
+            "血統分析に必要なデータが不足しています"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pace_flow",
+          "agent_name": "展開・ペースAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、展開およびペースの分析は不可能です。",
+          "risk_flags": [
+            "出走馬データが提供されていません"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "jockey_trainer",
+          "agent_name": "騎手・調教師AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため分析を保留します。",
+          "risk_flags": [
+            "出走馬データなし"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "course_draw",
+          "agent_name": "コース・枠順AI",
+          "top_picks": [],
+          "key_insight": "中山ダート1200mは急坂スタートと小回りで先行内枠が有利ですが、出走馬データが未提供のため評価不能です。",
+          "risk_flags": [
+            "出走馬データ未提供のため分析不可"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "training_body",
+          "agent_name": "調教・馬体AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データが未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "odds_ev",
+          "agent_name": "オッズ・期待値AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため評価を算出できません。",
+          "risk_flags": [
+            "出走馬データが空のため分析不能"
+          ],
+          "confidence": 50,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "race_replay",
+          "agent_name": "レース映像再現AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、レース映像や過去走の再現および評価の算出が不可能な状態です。",
+          "risk_flags": [
+            "出走馬データが空（horses: []）のため評価不能",
+            "過去走データが存在しないため映像再現を実施できません"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      ],
+      "chair_decision": {
+        "decision": "SKIP",
+        "confidence": 40,
+        "marks": {},
+        "recommended_bets": [],
+        "total_stake": 0,
+        "summary": "出走馬データが一切提供されておらず（horses: []）、全専門AIにおいて分析・評価の算出が不可能な状態です。基本点50点から分析不能による減点（-10点）を適用し自信度は40点となり、厳格なSKIP基準（70点未満）に該当するため例外なく見送り（SKIP）と判定します。",
+        "consensus_points": [
+          "全専門AIが出走馬データ未提供のため分析・評価不能と判定"
+        ],
+        "conflict_points": [
+          "出走馬情報が存在しないため意見の対立以前の段階"
+        ]
+      }
+    },
+    {
+      "race": {
+        "race_id": "202708010109",
+        "race_date": "20270104",
+        "venue": "京都",
+        "race_no": 9,
+        "race_name": "寿S",
+        "grade_class": "1回 京都 1日目 サラ系４歳以上 ３勝クラス (混)(特指) 定量 9頭 本賞金:1890,760,470,280,1",
+        "surface": "芝",
+        "distance": 2000,
+        "direction": "右",
+        "post_time": "14:15",
+        "is_win5": false,
+        "win5_leg": null,
+        "track": {
+          "surface": "芝",
+          "condition": "良",
+          "weather": "晴",
+          "cushion_value": null,
+          "moisture_rate": null,
+          "bias_note": ""
+        },
+        "horses": []
+      },
+      "phase": "eve",
+      "generated_at": "2027-01-03T01:15:53+09:00",
+      "specialist_reports": [
+        {
+          "agent_id": "track_weather",
+          "agent_name": "馬場・天候AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、馬場状態やバイアスの分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供",
+            "分析データ不足"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "form_time",
+          "agent_name": "過去成績・タイムAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、タイムや過去成績に基づく分析を行うことが不可能です。",
+          "risk_flags": [
+            "出走馬データが空欄です",
+            "分析対象の馬が存在しません"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pedigree",
+          "agent_name": "血統AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、血統的な適性評価や分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pace_flow",
+          "agent_name": "展開・ペースAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、展開およびペースの予測を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "jockey_trainer",
+          "agent_name": "騎手・調教師AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、騎手・調教師の適性評価を算出できません。",
+          "risk_flags": [
+            "出走馬データが空のため分析不能"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "course_draw",
+          "agent_name": "コース・枠順AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空欄のため、京都芝2000mのコース形態および枠順の有利不利についての評価を算出できません。",
+          "risk_flags": [
+            "出走馬データが未取得"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "training_body",
+          "agent_name": "調教・馬体AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、調教・馬体およびレース分析を実施できません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "odds_ev",
+          "agent_name": "オッズ・期待値AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、オッズおよび実力評価を算出できません。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "race_replay",
+          "agent_name": "レース映像再現AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、展開再現および評価対象馬を選定できません。",
+          "risk_flags": [
+            "出走馬データが未入力です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      ],
+      "chair_decision": {
+        "decision": "SKIP",
+        "confidence": 40,
+        "marks": {},
+        "recommended_bets": [],
+        "total_stake": 0,
+        "summary": "出走馬データが提供されておらず、専門AI各体の分析データが完全に欠損しているため評価不能です。基準を満たさないため、ルールに則り厳格にSKIP（見送り）と判定します。",
+        "consensus_points": [
+          "全専門AIが出走馬データの未提供により分析不能と判断"
+        ],
+        "conflict_points": []
+      }
+    },
+    {
+      "race": {
+        "race_id": "202708010110",
+        "race_date": "20270104",
+        "venue": "京都",
+        "race_no": 10,
+        "race_name": "初夢S",
+        "grade_class": "1回 京都 1日目 サラ系４歳以上 オープン (国際)(特指) 別定 12頭 本賞金:2200,880,550,330,",
+        "surface": "ダート",
+        "distance": 1800,
+        "direction": "右",
+        "post_time": "14:50",
+        "is_win5": true,
+        "win5_leg": 2,
+        "track": {
+          "surface": "ダート",
+          "condition": "良",
+          "weather": "晴",
+          "cushion_value": null,
+          "moisture_rate": null,
+          "bias_note": ""
+        },
+        "horses": []
+      },
+      "phase": "eve",
+      "generated_at": "2027-01-03T01:17:40+09:00",
+      "specialist_reports": [
+        {
+          "agent_id": "track_weather",
+          "agent_name": "馬場・天候AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、馬場・天候分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "form_time",
+          "agent_name": "過去成績・タイムAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため分析不能です。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pedigree",
+          "agent_name": "血統AI",
+          "top_picks": [],
+          "key_insight": "対象レースの出走馬データが空欄のため、血統的アプローチによる具体的な適性評価および推奨馬の選定が不可能です。",
+          "risk_flags": [
+            "出走馬データ未提供",
+            "血統分析に必要な情報が不足"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pace_flow",
+          "agent_name": "展開・ペースAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、展開やペースの予測を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "jockey_trainer",
+          "agent_name": "騎手・調教師AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため分析対象が存在しません。",
+          "risk_flags": [
+            "出走馬データが未提供です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "course_draw",
+          "agent_name": "コース・枠順AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、コース形態からの枠順有利不利の分析を保留します。",
+          "risk_flags": [
+            "出走馬データが未入力です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "training_body",
+          "agent_name": "調教・馬体AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、調教・馬体およびレース分析を実施できません。",
+          "risk_flags": [
+            "出走馬データが未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "odds_ev",
+          "agent_name": "オッズ・期待値AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空欄のため、オッズや期待値に基づく具体的な評価および分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供",
+            "オッズ・過去走情報の欠落"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "race_replay",
+          "agent_name": "レース映像再現AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、レース展開の再現および評価の算出が不可能です。",
+          "risk_flags": [
+            "出走馬データが未提供です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      ],
+      "chair_decision": {
+        "decision": "SKIP",
+        "confidence": 40,
+        "marks": {},
+        "recommended_bets": [],
+        "total_stake": 0,
+        "summary": "出走馬データが提供されておらず、9体すべての専門AIが分析不能と判定しています。基礎点50点から情報不足により減点され、自信度は最低水準の40点となりました。勝負条件を全く満たさないため、明確に見送り（SKIP）と判断します。",
+        "consensus_points": [
+          "出走馬データが存在せず全AIが分析不能で一致"
+        ],
+        "conflict_points": [
+          "なし"
+        ]
+      }
+    },
+    {
+      "race": {
+        "race_id": "202708010111",
+        "race_date": "20270104",
+        "venue": "京都",
+        "race_no": 11,
+        "race_name": "京都金杯",
+        "grade_class": "1回 京都 1日目 サラ系４歳以上 オープン (国際)(特指) ハンデ 18頭 本賞金:4500,1800,1100,6",
+        "surface": "芝",
+        "distance": 1600,
+        "direction": "右",
+        "post_time": "15:30",
+        "is_win5": true,
+        "win5_leg": 4,
+        "track": {
+          "surface": "芝",
+          "condition": "良",
+          "weather": "晴",
+          "cushion_value": null,
+          "moisture_rate": null,
+          "bias_note": ""
+        },
+        "horses": []
+      },
+      "phase": "eve",
+      "generated_at": "2027-01-03T01:20:23+09:00",
+      "specialist_reports": [
+        {
+          "agent_id": "track_weather",
+          "agent_name": "馬場・天候AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、馬場状態やバイアスの分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供",
+            "馬場・天候分析不能"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "form_time",
+          "agent_name": "過去成績・タイムAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、タイムや過去成績の評価・分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pedigree",
+          "agent_name": "血統AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため血統分析を行えません。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pace_flow",
+          "agent_name": "展開・ペースAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、ペースや展開の予測、および有力馬の選定を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空のため分析不能"
+          ],
+          "confidence": 50,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "jockey_trainer",
+          "agent_name": "騎手・調教師AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため分析不能です。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "course_draw",
+          "agent_name": "コース・枠順AI",
+          "top_picks": [],
+          "key_insight": "京都芝1600m外回り。直線が長く瞬発力勝負になりやすいが、ハンデ戦で枠順のバイアスはフラット。",
+          "risk_flags": [
+            "出走馬データが提供されていません",
+            "枠順確定前の仮定となります"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "training_body",
+          "agent_name": "調教・馬体AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため分析不能。次走以降の情報を待ちます。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "odds_ev",
+          "agent_name": "オッズ・期待値AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、オッズや期待値に基づく具体的な分析や推奨馬の選定を行うことはできません。",
+          "risk_flags": [
+            "出走馬データが未入力です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "race_replay",
+          "agent_name": "レース映像再現AI",
+          "top_picks": [],
+          "key_insight": "対象レースの出走馬データが空欄のため、レース映像の再現および評価を行うことができません。",
+          "risk_flags": [
+            "出走馬データが未入力です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      ],
+      "chair_decision": {
+        "decision": "SKIP",
+        "confidence": 40,
+        "marks": {},
+        "recommended_bets": [],
+        "total_stake": 0,
+        "summary": "出走馬データおよび枠順・オッズ等の必須データが未登録であり、全専門AIが分析不能と判定しました。基本点50点から出走馬データ欠如（-12点）およびハンデ戦・不確定要素過大（-5点）により自信度は最低値の40点となります。勝負基準である自信度70点に遠く及ばないため、見送り（SKIP）と判定します。",
+        "consensus_points": [
+          "全9体の専門AIが出走馬データ未提供のため分析不能と判断",
+          "推奨馬の選定およびオッズ・期待値の算出が不可能な状態"
+        ],
+        "conflict_points": [
+          "特になし（全AIがデータ欠如により分析不能で一致）"
+        ]
+      }
+    },
+    {
+      "race": {
+        "race_id": "202708010112",
+        "race_date": "20270104",
+        "venue": "京都",
+        "race_no": 12,
+        "race_name": "4歳以上2勝クラス",
+        "grade_class": "1回 京都 1日目 18頭 本賞金:1210,480,300,180,121万円",
+        "surface": "芝",
+        "distance": 1400,
+        "direction": "右",
+        "post_time": "16:10",
+        "is_win5": false,
+        "win5_leg": null,
+        "track": {
+          "surface": "芝",
+          "condition": "良",
+          "weather": "晴",
+          "cushion_value": null,
+          "moisture_rate": null,
+          "bias_note": ""
+        },
+        "horses": []
+      },
+      "phase": "eve",
+      "generated_at": "2027-01-03T01:21:59+09:00",
+      "specialist_reports": [
+        {
+          "agent_id": "track_weather",
+          "agent_name": "馬場・天候AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、馬場・天候分析を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "form_time",
+          "agent_name": "過去成績・タイムAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、持ち時計やクラス実績の比較評価が不可能です。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pedigree",
+          "agent_name": "血統AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、京都芝1400mの血統適性およびトレンドの一般論に基づく分析は対象馬不在のため保留します。",
+          "risk_flags": [
+            "出走馬データが未入力",
+            "血統評価を行う対象が存在しない"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "pace_flow",
+          "agent_name": "展開・ペースAI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、展開やペースの予測を行うことができません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "jockey_trainer",
+          "agent_name": "騎手・調教師AI",
+          "top_picks": [],
+          "key_insight": "対象レースの出走馬データが空であるため、騎手・調教師の適性評価を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "course_draw",
+          "agent_name": "コース・枠順AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため、コース形態や枠順に基づく評価を算出し得ません。",
+          "risk_flags": [
+            "出走馬データが空です"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "training_body",
+          "agent_name": "調教・馬体AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが提供されていないため分析不能です。",
+          "risk_flags": [
+            "出走馬データなし"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "odds_ev",
+          "agent_name": "オッズ・期待値AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、オッズや期待値に基づく分析を行うことが不可能です。",
+          "risk_flags": [
+            "出走馬データが提供されていない"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        },
+        {
+          "agent_id": "race_replay",
+          "agent_name": "レース映像再現AI",
+          "top_picks": [],
+          "key_insight": "出走馬データが空のため、レース展開の再現および評価を行うことができません。",
+          "risk_flags": [
+            "出走馬データ未提供"
+          ],
+          "confidence": 40,
+          "model_used": "gemini-3.5-flash-lite"
+        }
+      ],
+      "chair_decision": {
+        "decision": "SKIP",
+        "confidence": 40,
+        "marks": {},
+        "recommended_bets": [],
+        "total_stake": 0,
+        "summary": "出走馬データが提供されておらず、全9体の専門AIが分析不能と報告しているレースです。一致票および推奨馬が存在しないため、基本点50点から大混戦・データ欠如による減点を適用し、自信度は下限の40%となります。購入基準である70%に遠く及ばないため、本レースは文句なしに見送り（SKIP）と判定します。",
+        "consensus_points": [
+          "出走馬データが未提供であり、全専門AIが実力・適性・期待値の評価不能で一致"
+        ],
+        "conflict_points": [
+          "なし（出走馬不在のため分析対立なし）"
+        ]
+      }
+    }
+  ]
+}
